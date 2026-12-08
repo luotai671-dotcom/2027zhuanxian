@@ -1,0 +1,108 @@
+---
+import { ChevronRight, FolderOpen, FileText } from 'lucide-astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import { type PillarConfig } from '@/config/site';
+import { getArticleUrl, type AnyArticleEntry } from '@/utils/content';
+
+export interface Props {
+  pillar: PillarConfig;
+  articles: AnyArticleEntry[];
+}
+
+const { pillar, articles } = Astro.props;
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: pillar.name, url: pillar.path },
+];
+
+const itemList = articles.map((a) => ({
+  name: a.data.title,
+  url: getArticleUrl(a),
+}));
+---
+
+<BaseLayout
+  title={`${pillar.name} — ${pillar.englishName}`}
+  description={pillar.description}
+  schemaType="CollectionPage"
+  breadcrumbs={breadcrumbs}
+  itemList={itemList}
+>
+  <section class="border-b border-[var(--border-subtle)] bg-[#f3ede2]/65 py-10 sm:py-14 dark:bg-[#1a1714]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="面包屑导航" class="mb-4 flex items-center gap-1.5 text-xs text-stone-500 sm:text-sm dark:text-stone-400">
+        <a href="/" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">首页</a>
+        <ChevronRight class="h-3.5 w-3.5" />
+        <span class="font-medium text-stone-800 dark:text-stone-200">{pillar.name}</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-[#0d9488]">
+          {pillar.englishName}
+        </p>
+        <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-[#0f2942] sm:text-4xl dark:text-stone-100">
+          {pillar.name}
+        </h1>
+        <p class="mt-3 text-base leading-relaxed text-stone-600 dark:text-stone-300">
+          {pillar.description}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 子专题索引 -->
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="mb-5 flex items-center gap-2">
+      <FolderOpen class="h-5 w-5 text-[#0d9488]" />
+      <h2 class="text-lg font-bold text-[#0f2942] dark:text-stone-100">
+        研究专题与子栏目 ({pillar.subTopics.length})
+      </h2>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      {pillar.subTopics.map((sub) => (
+        <a
+          href={`/${pillar.id}/${sub.slug}/`}
+          class="research-card flex flex-col justify-between p-4"
+        >
+          <div>
+            <div class="text-sm font-bold text-[#0f2942] dark:text-stone-100">
+              {sub.label}
+            </div>
+            <p class="mt-1 text-xs leading-relaxed text-stone-500 dark:text-stone-400">
+              {sub.description}
+            </p>
+          </div>
+          <span class="mt-3 text-[11px] font-medium text-[#1d4ed8] dark:text-sky-400">
+            进入专题 →
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 本板块已发布研究文章 -->
+  <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+    <div class="mb-5 flex items-center justify-between">
+      <h2 class="flex items-center gap-2 text-lg font-bold text-[#0f2942] dark:text-stone-100">
+        <FileText class="h-5 w-5 text-[#1d4ed8] dark:text-sky-400" />
+        已发布研究资料 ({articles.length})
+      </h2>
+    </div>
+
+    {articles.length > 0 ? (
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {articles.map((article) => (
+          <ArticleCard article={article} />
+        ))}
+      </div>
+    ) : (
+      <div class="research-card p-8 text-center">
+        <p class="text-sm text-stone-600 dark:text-stone-400">
+          该板块正在按研究排期整理首批可核实资料，您可先浏览上方子专题方向或查看其他已完成板块。
+        </p>
+      </div>
+    )}
+  </section>
+</BaseLayout>

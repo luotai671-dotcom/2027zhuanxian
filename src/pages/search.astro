@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PILLARS } from '@/config/site';
+---
+
+<BaseLayout
+  title="站内全文搜索"
+  description="搜索 2027专线机场研究站的所有技术研究、品牌资料、客户端教程与网络知识文章。"
+  noindex={true}
+>
+  <section class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="mb-8">
+      <h1 class="text-2xl font-extrabold text-[#0f2942] sm:text-3xl dark:text-stone-100">
+        站内研究资料检索
+      </h1>
+      <p class="mt-2 text-sm text-stone-600 dark:text-stone-400">
+        支持标题、正文关键词、协议名称（如 IEPL、IPLC、BGP、VLESS、Hysteria2）与客户端名称全文搜索。
+      </p>
+    </div>
+
+    <div class="research-card p-5 sm:p-7">
+      <div id="pagefind-search"></div>
+      <div id="search-fallback" class="hidden rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-300">
+        静态搜索索引仅在生产构建（<code class="font-mono">npm run build</code>）后生成。当前处于开发预览或索引尚未加载状态，您可以通过下方研究板块直接浏览。
+      </div>
+    </div>
+
+    <div class="mt-10">
+      <h2 class="mb-4 text-sm font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+        按研究板块快速浏览
+      </h2>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {PILLARS.map((pillar) => (
+          <a href={pillar.path} class="research-card p-4">
+            <div class="font-bold text-[#0f2942] dark:text-stone-100">{pillar.name}</div>
+            <p class="mt-1 text-xs text-stone-500 dark:text-stone-400 line-clamp-2">
+              {pillar.description}
+            </p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      const script = document.createElement('script');
+      script.src = '/pagefind/pagefind-ui.js';
+      script.onload = () => {
+        if (window.PagefindUI) {
+          const ui = new window.PagefindUI({
+            element: '#pagefind-search',
+            showSubResults: true,
+            showImages: false,
+            resetStyles: false,
+            translations: {
+              placeholder: '输入关键词搜索（如：IEPL、中转、BGP、Clash、套餐）...',
+              zero_results: '未找到与“[SEARCH_TERM]”相关的研究资料，请尝试缩短关键词或切换分类。',
+              many_results: '共找到 [COUNT] 条相关研究结果',
+              one_result: '共找到 1 条相关研究结果',
+              clear_search: '清空',
+              load_more: '加载更多结果',
+            },
+          });
+          const params = new URLSearchParams(window.location.search);
+          const q = params.get('q');
+          if (q && typeof ui.triggerSearch === 'function') {
+            ui.triggerSearch(q);
+          }
+        }
+      };
+      script.onerror = () => {
+        document.getElementById('search-fallback')?.classList.remove('hidden');
+      };
+      document.head.appendChild(script);
+    });
+  </script>
+</BaseLayout>

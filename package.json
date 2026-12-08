@@ -1,0 +1,29 @@
+{
+  "name": "zhuanxian-research-lab-2027",
+  "version": "1.0.0",
+  "description": "2027专线机场研究站 — 专注机场线路技术研究、品牌资料分析、客户端配置与网络知识科普的独立开源研究博客。",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build && pagefind --site dist && node scripts/verify-site.mjs",
+    "build:fast": "astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "check": "astro check",
+    "verify": "node scripts/verify-site.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/mdx": "^4.2.5",
+    "@astrojs/rss": "^4.0.11",
+    "@astrojs/sitemap": "^3.3.1",
+    "@tailwindcss/typography": "^0.5.16",
+    "@tailwindcss/vite": "^4.1.4",
+    "astro": "^5.7.10",
+    "lucide-astro": "^0.503.0",
+    "pagefind": "^1.3.0",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3",
+    "zod": "^3.24.4"
+  }
+}

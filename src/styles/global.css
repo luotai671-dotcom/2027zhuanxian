@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* 暖色研究型背景体系 + 深海蓝/科技蓝主色 + 青绿色强调 */
+  --color-warm-bg: #faf7f2;
+  --color-warm-surface: #ffffff;
+  --color-warm-muted: #f3ede2;
+  --color-warm-border: #e6dfd3;
+
+  --color-deep-sea: #0f2942;
+  --color-deep-sea-900: #091a2c;
+  --color-tech-blue: #1d4ed8;
+  --color-tech-sky: #0284c7;
+  --color-teal-accent: #0d9488;
+
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-page: #faf7f2;
+    --bg-card: #ffffff;
+    --bg-subtle: #f3ede2;
+    --border-subtle: #e6dfd3;
+    --text-primary: #17202a;
+    --text-secondary: #4a5568;
+    --text-muted: #6b7280;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --bg-page: #151311;
+    --bg-card: #1e1b18;
+    --bg-subtle: #28241f;
+    --border-subtle: #35302a;
+    --text-primary: #f5f2eb;
+    --text-secondary: #c7c0b5;
+    --text-muted: #989086;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* 研究型排版细节 */
+.research-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.research-card:hover {
+  border-color: rgba(29, 78, 216, 0.35);
+  box-shadow: 0 8px 24px -12px rgba(15, 41, 66, 0.12);
+}
+
+html.dark .research-card:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.45);
+}
+
+.prose-research {
+  line-height: 1.85;
+  color: var(--text-primary);
+}
+
+.prose-research h2 {
+  scroll-margin-top: 5.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.5rem;
+  margin-top: 2.25rem;
+  margin-bottom: 1rem;
+  color: #0f2942;
+}
+
+html.dark .prose-research h2 {
+  color: #e2e8f0;
+}
+
+.prose-research h3 {
+  scroll-margin-top: 5.5rem;
+  margin-top: 1.65rem;
+  margin-bottom: 0.75rem;
+  color: #1e3a5f;
+}
+
+html.dark .prose-research h3 {
+  color: #bae6fd;
+}
+
+.prose-research table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.925rem;
+}
+
+.prose-research th {
+  background-color: var(--bg-subtle);
+  font-weight: 600;
+  text-align: left;
+}
+
+.prose-research th,
+.prose-research td {
+  border: 1px solid var(--border-subtle);
+  padding: 0.65rem 0.85rem;
+}
+
+/* Pagefind UI 暖色主题适配 */
+.pagefind-ui__search-input {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 0.625rem !important;
+}
+
+.pagefind-ui__result-link {
+  color: #1d4ed8 !important;
+}
+
+html.dark .pagefind-ui__result-link {
+  color: #38bdf8 !important;
+}

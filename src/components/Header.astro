@@ -1,0 +1,138 @@
+---
+import { Search, Sun, Moon, Menu, X } from 'lucide-astro';
+import { NAV_ITEMS, SITE_CONFIG } from '@/config/site';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[#faf7f2]/92 backdrop-blur-md dark:bg-[#151311]/92">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <!-- Brand -->
+    <a href="/" class="flex items-center gap-2.5 group shrink-0" aria-label={SITE_CONFIG.brandName}>
+      <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0f2942] text-white shadow-sm ring-1 ring-[#1d4ed8]/30 transition-transform group-hover:scale-[1.03] dark:bg-[#1d4ed8]">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 17L10 11L14 15L20 7" stroke="#14b8a6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="4" cy="17" r="2" fill="#ffffff" />
+          <circle cx="10" cy="11" r="2" fill="#ffffff" />
+          <circle cx="14" cy="15" r="2" fill="#ffffff" />
+          <circle cx="20" cy="7" r="2" fill="#14b8a6" />
+        </svg>
+      </span>
+      <div class="flex flex-col leading-tight">
+        <span class="text-sm font-bold tracking-tight text-[#0f2942] sm:text-base dark:text-stone-100">
+          {SITE_CONFIG.brandName}
+        </span>
+        <span class="hidden text-[11px] font-medium tracking-wide text-stone-500 sm:block dark:text-stone-400">
+          {SITE_CONFIG.englishName}
+        </span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden lg:flex items-center gap-1" aria-label="主导航">
+      {NAV_ITEMS.map((item) => {
+        const isActive = currentPath.startsWith(item.href);
+        return (
+          <a
+            href={item.href}
+            class:list={[
+              'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
+              isActive
+                ? 'bg-[#0f2942] text-white dark:bg-[#1d4ed8] dark:text-white'
+                : 'text-stone-700 hover:bg-[#f3ede2] hover:text-[#0f2942] dark:text-stone-300 dark:hover:bg-[#28241f] dark:hover:text-white',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-2">
+      <a
+        href="/search/"
+        class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-sm text-stone-600 transition-colors hover:border-[#1d4ed8]/40 hover:text-[#0f2942] dark:text-stone-300 dark:hover:text-white"
+        aria-label="站内搜索"
+      >
+        <Search class="h-4 w-4 text-[#0d9488]" />
+        <span class="hidden sm:inline">搜索研究</span>
+      </a>
+
+      <button
+        id="theme-toggle"
+        type="button"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-stone-700 transition-colors hover:border-[#1d4ed8]/40 hover:text-[#0f2942] dark:text-stone-300 dark:hover:text-white"
+        aria-label="切换明暗主题"
+        title="切换亮色 / 暗色模式"
+      >
+        <Sun class="h-4 w-4 hidden dark:block text-amber-400" />
+        <Moon class="h-4 w-4 block dark:hidden text-[#0f2942]" />
+      </button>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-stone-700 lg:hidden dark:text-stone-300"
+        aria-label="展开导航菜单"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <Menu id="menu-icon-open" class="h-4 w-4" />
+        <X id="menu-icon-close" class="h-4 w-4 hidden" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden border-t border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 py-3 lg:hidden"
+  >
+    <nav class="grid grid-cols-2 gap-2" aria-label="移动端导航">
+      {NAV_ITEMS.map((item) => {
+        const isActive = currentPath.startsWith(item.href);
+        return (
+          <a
+            href={item.href}
+            class:list={[
+              'rounded-lg border px-3 py-2 text-sm font-medium transition-colors',
+              isActive
+                ? 'border-[#0f2942] bg-[#0f2942] text-white dark:border-[#1d4ed8] dark:bg-[#1d4ed8]'
+                : 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-stone-700 dark:text-stone-200',
+            ]}
+          >
+            {item.fullName}
+          </a>
+        );
+      })}
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('theme-preference', isDark ? 'dark' : 'light');
+        } catch {}
+      });
+    }
+
+    const menuBtn = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const openIcon = document.getElementById('menu-icon-open');
+    const closeIcon = document.getElementById('menu-icon-close');
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = drawer.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+        openIcon?.classList.toggle('hidden', !isHidden);
+        closeIcon?.classList.toggle('hidden', isHidden);
+      });
+    }
+  })();
+</script>

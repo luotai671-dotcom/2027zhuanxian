@@ -1,0 +1,163 @@
+---
+import { render } from 'astro:content';
+import { ChevronRight } from 'lucide-astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import { PILLARS, PILLAR_MAP, type PillarId, type SubTopic } from '@/config/site';
+import {
+  getAllPublishedArticles,
+  getArticlesByCategory,
+  resolveRelatedArticles,
+  type AnyArticleEntry,
+} from '@/utils/content';
+
+export async function getStaticPaths() {
+  const allArticles = await getAllPublishedArticles();
+  const paths: Array<{
+    params: { category: string; slug: string };
+    props:
+      | { kind: 'article'; entry: AnyArticleEntry }
+      | { kind: 'subtopic'; category: PillarId; subTopic: SubTopic };
+  }> = [];
+
+  for (const pillar of PILLARS) {
+    for (const sub of pillar.subTopics) {
+      paths.push({
+        params: { category: pillar.id, slug: sub.slug },
+        props: { kind: 'subtopic', category: pillar.id, subTopic: sub },
+      });
+    }
+  }
+
+  for (const entry of allArticles) {
+    paths.push({
+      params: { category: entry.data.category, slug: entry.data.slug },
+      props: { kind: 'article', entry },
+    });
+  }
+
+  return paths;
+}
+
+const props = Astro.props;
+const allArticles = await getAllPublishedArticles();
+
+let renderedContent: Awaited<ReturnType<typeof render>> | null = null;
+let relatedArticles: AnyArticleEntry[] = [];
+let prevArticle: AnyArticleEntry | null = null;
+let nextArticle: AnyArticleEntry | null = null;
+
+let subTopicArticles: AnyArticleEntry[] = [];
+let pillarOtherArticles: AnyArticleEntry[] = [];
+
+if (props.kind === 'article') {
+  renderedContent = await render(props.entry);
+  relatedArticles = resolveRelatedArticles(props.entry, allArticles, 4);
+  const sameCategory = allArticles.filter(
+    (a) => a.data.category === props.entry.data.category
+  );
+  const idx = sameCategory.findIndex((a) => a.data.slug === props.entry.data.slug);
+  prevArticle = idx > 0 ? sameCategory[idx - 1] : null;
+  nextArticle = idx >= 0 && idx < sameCategory.length - 1 ? sameCategory[idx + 1] : null;
+} else {
+  const catArticles = await getArticlesByCategory(props.category);
+  subTopicArticles = catArticles.filter(
+    (a) =>
+      a.data.subTopic === props.subTopic.slug ||
+      a.data.tags.some((t) =>
+        t.toLowerCase().includes(props.subTopic.slug.replace('-', ''))
+      )
+  );
+  pillarOtherArticles = catArticles.filter(
+    (a) => !subTopicArticles.some((s) => s.data.slug === a.data.slug)
+  );
+}
+---
+
+{props.kind === 'article' && renderedContent ? (
+  <ArticleLayout
+    entry={props.entry}
+    headings={renderedContent.headings}
+    relatedArticles={relatedArticles}
+    prevArticle={prevArticle}
+    nextArticle={nextArticle}
+  >
+    <renderedContent.Content />
+  </ArticleLayout>
+) : props.kind === 'subtopic' ? (
+  (() => {
+    const pillar = PILLAR_MAP[props.category];
+    const sub = props.subTopic;
+    const breadcrumbs = [
+      { name: '首页', url: '/' },
+      { name: pillar.name, url: pillar.path },
+      { name: sub.label, url: `/${pillar.id}/${sub.slug}/` },
+    ];
+    return (
+      <BaseLayout
+        title={`${sub.label} — ${pillar.name}`}
+        description={`${sub.label}专题研究：${sub.description}`}
+        schemaType="CollectionPage"
+        breadcrumbs={breadcrumbs}
+      >
+        <section class="border-b border-[var(--border-subtle)] bg-[#f3ede2]/65 py-10 dark:bg-[#1a1714]">
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <nav aria-label="面包屑导航" class="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-stone-500 sm:text-sm dark:text-stone-400">
+              <a href="/" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">首页</a>
+              <ChevronRight class="h-3.5 w-3.5" />
+              <a href={pillar.path} class="hover:text-[#1d4ed8] dark:hover:text-sky-400">{pillar.name}</a>
+              <ChevronRight class="h-3.5 w-3.5" />
+              <span class="font-medium text-stone-800 dark:text-stone-200">{sub.label}</span>
+            </nav>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#0d9488]">
+              {pillar.name} · 专题索引
+            </p>
+            <h1 class="mt-2 text-2xl font-extrabold text-[#0f2942] sm:text-3xl dark:text-stone-100">
+              {sub.label}
+            </h1>
+            <p class="mt-2 max-w-3xl text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+              {sub.description}
+            </p>
+          </div>
+        </section>
+
+        <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+          <h2 class="mb-5 text-lg font-bold text-[#0f2942] dark:text-stone-100">
+            专题研究文章 ({subTopicArticles.length})
+          </h2>
+
+          {subTopicArticles.length > 0 ? (
+            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {subTopicArticles.map((article) => (
+                <ArticleCard article={article} />
+              ))}
+            </div>
+          ) : (
+            <div class="research-card p-6 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+              <p>
+                “<strong>{sub.label}</strong>”专题的独立深度稿件正在核实与编写中。本站坚持不拼凑重复内容，仅在完成技术原理与来源核实后发布。
+              </p>
+              <p class="mt-2">
+                您可以先阅读本板块已发布的相关研究，或通过<a href="/search/" class="font-medium text-[#1d4ed8] underline dark:text-sky-400">站内搜索</a>检索关联主题。
+              </p>
+            </div>
+          )}
+
+          {pillarOtherArticles.length > 0 && (
+            <div class="mt-12">
+              <h2 class="mb-5 text-lg font-bold text-[#0f2942] dark:text-stone-100">
+                {pillar.name}其他研究
+              </h2>
+              <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {pillarOtherArticles.map((article) => (
+                  <ArticleCard article={article} />
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      </BaseLayout>
+    );
+  })()
+) : null}

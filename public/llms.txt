@@ -1,0 +1,16 @@
+# 2027专线机场研究站 (2027 Dedicated Network Research Lab)
+
+> 专注机场行业的线路技术研究、品牌资料核实、套餐结构分析、客户端配置、网络知识科普与行业观察的独立开源研究资料库。
+
+- 正式域名: https://2027zhuanxiancsz.top
+- Sitemap: https://2027zhuanxiancsz.top/sitemap.xml
+- RSS: https://2027zhuanxiancsz.top/rss.xml
+
+## 六大核心研究板块
+
+- [线路技术研究](https://2027zhuanxiancsz.top/technology/): IEPL、IPLC、BGP、网络中转、直连线路、延迟、丢包、流量倍率与网络拥堵研究。
+- [机场品牌观察](https://2027zhuanxiancsz.top/providers/): 基于可核实公开来源的服务商档案、套餐结构与动态追踪。
+- [使用场景研究](https://2027zhuanxiancsz.top/use-cases/): AI 开发、跨境办公、流媒体、移动端与多设备协同需求分析。
+- [客户端实验室](https://2027zhuanxiancsz.top/clients/): Clash、Clash Verge、Shadowrocket、v2rayN、v2rayNG、sing-box、Stash 配置与排错指南。
+- [网络知识库](https://2027zhuanxiancsz.top/knowledge/): Shadowsocks、Trojan、VLESS、Hysteria2 协议原理与 DNS、TUN、分流路由知识。
+- [行业观察与实用指南](https://2027zhuanxiancsz.top/insights/): 行业趋势、选购方法论、服务风险识别与常见问题解答。

@@ -1,0 +1,17 @@
+---
+import PillarHub from '@/components/PillarHub.astro';
+import { PILLARS, PILLAR_MAP, type PillarId } from '@/config/site';
+import { getArticlesByCategory } from '@/utils/content';
+
+export function getStaticPaths() {
+  return PILLARS.map((pillar) => ({
+    params: { category: pillar.id },
+  }));
+}
+
+const category = Astro.params.category as PillarId;
+const pillar = PILLAR_MAP[category];
+const articles = await getArticlesByCategory(category);
+---
+
+<PillarHub pillar={pillar} articles={articles} />

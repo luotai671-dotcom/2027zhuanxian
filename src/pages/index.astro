@@ -1,0 +1,364 @@
+---
+import {
+  Network,
+  Building2,
+  Compass,
+  Terminal,
+  BookOpen,
+  Radar,
+  ArrowRight,
+  CheckCircle2,
+  Layers,
+} from 'lucide-astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import { PILLARS, PILLAR_MAP, SITE_CONFIG } from '@/config/site';
+import { getAllPublishedArticles, getArticleUrl } from '@/utils/content';
+
+const allArticles = await getAllPublishedArticles();
+const latestArticles = allArticles.slice(0, 6);
+const featuredArticles = allArticles.filter((a) => a.data.featured).slice(0, 4);
+const techArticles = allArticles.filter((a) => a.data.category === 'technology').slice(0, 4);
+const providerArticles = allArticles.filter((a) => a.data.category === 'providers').slice(0, 3);
+const insightArticles = allArticles
+  .filter((a) => a.data.category === 'insights' || a.data.category === 'use-cases')
+  .slice(0, 3);
+const knowledgeArticles = allArticles.filter((a) => a.data.category === 'knowledge').slice(0, 3);
+const clientArticles = allArticles.filter((a) => a.data.category === 'clients').slice(0, 3);
+
+const pillarIcons: Record<string, typeof Network> = {
+  technology: Network,
+  providers: Building2,
+  'use-cases': Compass,
+  clients: Terminal,
+  knowledge: BookOpen,
+  insights: Radar,
+};
+---
+
+<BaseLayout
+  title={SITE_CONFIG.defaultTitle}
+  description={SITE_CONFIG.defaultDescription}
+  schemaType="WebSite"
+>
+  <!-- 2. 首页主视觉区域 -->
+  <section class="relative overflow-hidden border-b border-[var(--border-subtle)] bg-gradient-to-b from-[#f3ede2]/85 via-[#faf7f2] to-[#faf7f2] py-14 sm:py-20 dark:from-[#1b1815] dark:via-[#151311] dark:to-[#151311]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2 rounded-full border border-[#0d9488]/30 bg-[#0d9488]/10 px-3 py-1 text-xs font-semibold tracking-wide text-[#0d9488] dark:text-teal-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#0d9488]" />
+            {SITE_CONFIG.hero.eyebrow}
+          </div>
+
+          <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-[#0f2942] sm:text-5xl leading-[1.15] dark:text-stone-100">
+            {SITE_CONFIG.hero.title}
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-stone-600 sm:text-lg dark:text-stone-300">
+            {SITE_CONFIG.hero.subtitle}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a
+              href={SITE_CONFIG.hero.primaryCta.href}
+              class="inline-flex items-center gap-2 rounded-lg bg-[#0f2942] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1d4ed8] dark:bg-[#1d4ed8] dark:hover:bg-[#0284c7]"
+            >
+              {SITE_CONFIG.hero.primaryCta.label}
+              <ArrowRight class="h-4 w-4" />
+            </a>
+            <a
+              href={SITE_CONFIG.hero.secondaryCta.href}
+              class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-5 py-3 text-sm font-semibold text-[#0f2942] transition-colors hover:border-[#1d4ed8]/40 dark:text-stone-100"
+            >
+              {SITE_CONFIG.hero.secondaryCta.label}
+            </a>
+          </div>
+        </div>
+
+        <!-- 研究准则速览卡片 -->
+        <div class="lg:col-span-4">
+          <div class="research-card p-6">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0d9488]">
+              <Layers class="h-4 w-4" />
+              研究站内容准则
+            </div>
+            <ul class="mt-4 space-y-3 text-sm text-stone-700 dark:text-stone-300">
+              <li class="flex items-start gap-2.5">
+                <CheckCircle2 class="mt-0.5 h-4 w-4 shrink-0 text-[#0d9488]" />
+                <span>专注 IEPL/IPLC/BGP 线路技术与网络底层机制分析</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <CheckCircle2 class="mt-0.5 h-4 w-4 shrink-0 text-[#0d9488]" />
+                <span>品牌资料标注来源与核实日期，无依据内容标注待核实</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <CheckCircle2 class="mt-0.5 h-4 w-4 shrink-0 text-[#0d9488]" />
+                <span>不虚构测速、优惠码或商业推广排名，保持客观中立</span>
+              </li>
+            </ul>
+            <div class="mt-5 border-t border-[var(--border-subtle)] pt-4 flex items-center justify-between text-xs text-stone-500 dark:text-stone-400">
+              <span>已收录研究：{allArticles.length} 篇</span>
+              <span>板块：6 大独立体系</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 六大研究板块总览导航 -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mb-6 flex items-end justify-between">
+      <div>
+        <h2 class="text-xl font-bold text-[#0f2942] sm:text-2xl dark:text-stone-100">
+          六大独立研究板块
+        </h2>
+        <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">
+          按技术架构、品牌观察、使用场景、客户端配置、协议知识与行业动态系统分类
+        </p>
+      </div>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {PILLARS.map((pillar) => {
+        const Icon = pillarIcons[pillar.id] || Network;
+        return (
+          <a href={pillar.path} class="research-card group flex flex-col justify-between p-5">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#0f2942]/8 text-[#0f2942] dark:bg-sky-950/60 dark:text-sky-300">
+                  <Icon class="h-4.5 w-4.5" />
+                </span>
+                <span class="text-[11px] font-medium text-stone-400">
+                  {pillar.subTopics.length} 个子专题
+                </span>
+              </div>
+              <h3 class="mt-4 text-base font-bold text-[#0f2942] group-hover:text-[#1d4ed8] dark:text-stone-100 dark:group-hover:text-sky-400">
+                {pillar.name}
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                {pillar.description}
+              </p>
+            </div>
+            <div class="mt-4 text-xs font-semibold text-[#1d4ed8] dark:text-sky-400">
+              进入板块 →
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- 3. 最新研究 -->
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="mb-6 flex items-center justify-between">
+      <h2 class="text-xl font-bold text-[#0f2942] sm:text-2xl dark:text-stone-100">
+        最新研究更新
+      </h2>
+      <a href="/search/" class="text-sm font-medium text-[#1d4ed8] hover:underline dark:text-sky-400">
+        检索全部资料 →
+      </a>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {latestArticles.map((article) => (
+        <ArticleCard article={article} />
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. 技术专题 -->
+  <section class="border-y border-[var(--border-subtle)] bg-[#f3ede2]/55 py-12 dark:bg-[#1a1714]/70">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-[#0f2942] sm:text-2xl dark:text-stone-100">
+            线路技术专题
+          </h2>
+          <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">
+            覆盖 IEPL、IPLC、BGP、网络中转、直连延迟与流量倍率机制
+          </p>
+        </div>
+        <a href="/technology/" class="text-sm font-medium text-[#1d4ed8] hover:underline dark:text-sky-400">
+          全部技术专题 →
+        </a>
+      </div>
+
+      <div class="mb-6 flex flex-wrap gap-2">
+        {PILLAR_MAP.technology.subTopics.map((sub) => (
+          <a
+            href={`/technology/${sub.slug}/`}
+            class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:border-[#1d4ed8] hover:text-[#1d4ed8] dark:text-stone-300 dark:hover:text-sky-400"
+          >
+            {sub.label}
+          </a>
+        ))}
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {techArticles.map((article) => (
+          <ArticleCard article={article} compact={true} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 品牌观察 & 8. 行业观察（双栏研究区） -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-2">
+      <!-- 品牌观察 -->
+      <div>
+        <div class="mb-5 flex items-center justify-between">
+          <h2 class="text-xl font-bold text-[#0f2942] dark:text-stone-100">
+            机场品牌观察与档案
+          </h2>
+          <a href="/providers/" class="text-sm font-medium text-[#1d4ed8] hover:underline dark:text-sky-400">
+            品牌资料库 →
+          </a>
+        </div>
+        <div class="mb-4 flex flex-wrap gap-2">
+          {PILLAR_MAP.providers.subTopics.map((sub) => (
+            <a
+              href={`/providers/${sub.slug}/`}
+              class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 text-xs text-stone-700 hover:border-[#1d4ed8] dark:text-stone-300"
+            >
+              {sub.label}
+            </a>
+          ))}
+        </div>
+        <div class="space-y-4">
+          {providerArticles.length > 0 ? (
+            providerArticles.map((article) => <ArticleCard article={article} />)
+          ) : (
+            <div class="research-card p-5 text-sm text-stone-600 dark:text-stone-300">
+              品牌档案库已建立核实规范，欢迎进入<a href="/providers/verification/" class="font-medium text-[#1d4ed8] underline dark:text-sky-400">资料核实标准</a>查看字段要求。
+            </div>
+          )}
+        </div>
+      </div>
+
+      <!-- 行业观察 -->
+      <div>
+        <div class="mb-5 flex items-center justify-between">
+          <h2 class="text-xl font-bold text-[#0f2942] dark:text-stone-100">
+            行业观察与选购指南
+          </h2>
+          <a href="/insights/" class="text-sm font-medium text-[#1d4ed8] hover:underline dark:text-sky-400">
+            进入行业观察 →
+          </a>
+        </div>
+        <div class="mb-4 flex flex-wrap gap-2">
+          {PILLAR_MAP.insights.subTopics.map((sub) => (
+            <a
+              href={`/insights/${sub.slug}/`}
+              class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 text-xs text-stone-700 hover:border-[#1d4ed8] dark:text-stone-300"
+            >
+              {sub.label}
+            </a>
+          ))}
+        </div>
+        <div class="space-y-4">
+          {insightArticles.map((article) => (
+            <ArticleCard article={article} />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 客户端实验室 & 7. 网络知识库 -->
+  <section class="border-t border-[var(--border-subtle)] bg-[#f3ede2]/55 py-12 dark:bg-[#1a1714]/70">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-2">
+        <!-- 客户端实验室 -->
+        <div>
+          <div class="mb-5 flex items-center justify-between">
+            <h2 class="text-xl font-bold text-[#0f2942] dark:text-stone-100">
+              客户端实验室
+            </h2>
+            <a href="/clients/" class="text-sm font-medium text-[#1d4ed8] hover:underline dark:text-sky-400">
+              全部客户端 →
+            </a>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 mb-5">
+            {PILLAR_MAP.clients.subTopics.slice(0, 6).map((sub) => (
+              <a
+                href={`/clients/${sub.slug}/`}
+                class="research-card p-3 text-center text-xs font-semibold text-[#0f2942] dark:text-stone-100"
+              >
+                {sub.label}
+              </a>
+            ))}
+          </div>
+          <div class="space-y-4">
+            {clientArticles.map((article) => (
+              <ArticleCard article={article} />
+            ))}
+          </div>
+        </div>
+
+        <!-- 网络知识库 -->
+        <div>
+          <div class="mb-5 flex items-center justify-between">
+            <h2 class="text-xl font-bold text-[#0f2942] dark:text-stone-100">
+              网络知识库
+            </h2>
+            <a href="/knowledge/" class="text-sm font-medium text-[#1d4ed8] hover:underline dark:text-sky-400">
+              全部知识词条 →
+            </a>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 mb-5">
+            {PILLAR_MAP.knowledge.subTopics.slice(0, 6).map((sub) => (
+              <a
+                href={`/knowledge/${sub.slug}/`}
+                class="research-card p-3 text-center text-xs font-semibold text-[#0f2942] dark:text-stone-100"
+              >
+                {sub.label}
+              </a>
+            ))}
+          </div>
+          <div class="space-y-4">
+            {knowledgeArticles.map((article) => (
+              <ArticleCard article={article} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. 重点文章 -->
+  {featuredArticles.length > 0 && (
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-[#0f2942] sm:text-2xl dark:text-stone-100">
+            重点推荐研究
+          </h2>
+          <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">
+            依据内容完整度与近期核实状态推荐，不以商业推广收益决定排序
+          </p>
+        </div>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {featuredArticles.map((article) => (
+          <a href={getArticleUrl(article)} class="research-card flex flex-col justify-between p-5">
+            <div>
+              <span class="text-[11px] font-semibold text-[#0d9488]">
+                {PILLAR_MAP[article.data.category].name}
+              </span>
+              <h3 class="mt-2 text-base font-bold text-[#0f2942] dark:text-stone-100">
+                {article.data.title}
+              </h3>
+              <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+                {article.data.description}
+              </p>
+            </div>
+            <span class="mt-4 text-xs font-medium text-[#1d4ed8] dark:text-sky-400">
+              阅读全文 →
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>

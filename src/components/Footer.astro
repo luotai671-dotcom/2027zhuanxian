@@ -1,0 +1,76 @@
+---
+import { PILLARS, SITE_CONFIG } from '@/config/site';
+---
+
+<footer class="mt-20 border-t border-[var(--border-subtle)] bg-[#f3ede2]/75 dark:bg-[#1a1714]">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <!-- 品牌与研究定位 -->
+      <div class="lg:col-span-5 space-y-3">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#0f2942] text-xs font-bold text-white dark:bg-[#1d4ed8]">
+            27
+          </span>
+          <span class="text-base font-bold text-[#0f2942] dark:text-stone-100">
+            {SITE_CONFIG.brandName}
+          </span>
+        </div>
+        <p class="text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+          {SITE_CONFIG.defaultDescription}
+        </p>
+        <p class="text-xs text-stone-500 dark:text-stone-500">
+          所有技术参数与品牌资料均标注来源与核实日期，拒绝虚构测速或商业软文排序。
+        </p>
+      </div>
+
+      <!-- 六大研究板块直达 -->
+      <div class="lg:col-span-4 space-y-3">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+          研究板块索引
+        </h2>
+        <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+          {PILLARS.map((pillar) => (
+            <li>
+              <a
+                href={pillar.path}
+                class="text-stone-700 transition-colors hover:text-[#1d4ed8] dark:text-stone-300 dark:hover:text-sky-400"
+              >
+                {pillar.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- 站点工具与开源规范 -->
+      <div class="lg:col-span-3 space-y-3">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+          索引与开放协议
+        </h2>
+        <ul class="space-y-2 text-sm text-stone-700 dark:text-stone-300">
+          <li>
+            <a href="/search/" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">站内全文搜索</a>
+          </li>
+          <li>
+            <a href="/rss.xml" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">RSS 订阅源</a>
+          </li>
+          <li>
+            <a href="/sitemap.xml" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">站点地图 (Sitemap)</a>
+          </li>
+          <li>
+            <a href="/llms.txt" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">LLMs.txt 索引说明</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[var(--border-subtle)] pt-6 text-xs text-stone-500 sm:flex-row sm:items-center dark:text-stone-400">
+      <p>
+        © 2026–2027 {SITE_CONFIG.brandName} ({SITE_CONFIG.englishName}). 基于 {SITE_CONFIG.license} 开源许可证构建。
+      </p>
+      <p>
+        正式域名：<a href={SITE_CONFIG.domain} class="underline decoration-stone-400/50 hover:text-[#0f2942] dark:hover:text-stone-200">{SITE_CONFIG.domain}</a>
+      </p>
+    </div>
+  </div>
+</footer>
