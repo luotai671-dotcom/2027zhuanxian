@@ -8,6 +8,9 @@ export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || 'https://2027zhuanxiancsz.top',
   output: 'static',
   trailingSlash: 'always',
+  build: {
+    inlineStylesheets: 'always',
+  },
   integrations: [mdx()],
   vite: {
     plugins: [/** @type {any} */ (tailwindcss())],

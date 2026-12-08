@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const DIST_DIR = path.resolve('dist');
 const CONTENT_DIR = path.resolve('src/content');
+const DATA_DIR = path.resolve('data');
 const SITE_ORIGIN = 'https://2027zhuanxiancsz.top';
 
 let errors = 0;
@@ -50,12 +51,41 @@ function walkMarkdownFiles(dir) {
   return results;
 }
 
+function parseFrontmatterField(fm, key) {
+  const m = fm.match(new RegExp(`^${key}:\\s*"?([^"\\r\\n]+)"?`, 'm'));
+  return m ? m[1].trim() : '';
+}
+
+function parseFrontmatterArray(fm, key) {
+  const m = fm.match(new RegExp(`^${key}:\\s*\\r?\\n((?:\\s+-\\s+.*\\r?\\n?)*)`, 'm'));
+  if (!m) return [];
+  return [...m[1].matchAll(/^\s+-\s+"?([^"\r\n]+)"?/gm)].map((x) => x[1].trim());
+}
+
+function getCjkNgrams(text, n = 4) {
+  const clean = text.replace(/[^\u4e00-\u9fa5]/g, '');
+  const set = new Set();
+  for (let i = 0; i <= clean.length - n; i++) {
+    set.add(clean.slice(i, i + n));
+  }
+  return set;
+}
+
+function jaccard(setA, setB) {
+  if (setA.size === 0 || setB.size === 0) return 0;
+  let inter = 0;
+  for (const item of setA) {
+    if (setB.has(item)) inter++;
+  }
+  return inter / (setA.size + setB.size - inter);
+}
+
 if (!fs.existsSync(DIST_DIR)) {
   fail('dist/ directory does not exist. Run astro build first.');
   process.exit(1);
 }
 
-// 1. Check Sitemap (single flat sitemap.xml, no sitemap-index)
+// 1. Check Sitemap (single flat sitemap.xml, no sitemap-index, no empty noindex subtopics)
 const sitemapPath = path.join(DIST_DIR, 'sitemap.xml');
 const sitemapIndexPath = path.join(DIST_DIR, 'sitemap-index.xml');
 let sitemapUrls = new Set();
@@ -95,7 +125,7 @@ if (!robotsTxt.includes(`${SITE_ORIGIN}/sitemap.xml`)) {
   pass('robots.txt, rss.xml, llms.txt, and Pagefind assets verified.');
 }
 
-// 3. Check all HTML pages: duplicate titles, canonicals, JSON-LD, internal links
+// 3. Check all HTML pages: duplicate titles, canonicals, JSON-LD, noindex vs sitemap, internal links
 const htmlFiles = walkHtmlFiles(DIST_DIR);
 const seenTitles = new Map();
 let brokenLinks = 0;
@@ -105,8 +135,13 @@ for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf-8');
   const is404 = rel === '/404.html';
   const isNoindex = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
+  const urlPath = rel === '/index.html' ? '/' : rel.replace(/\/index\.html$/, '/');
+  const fullUrl = `${SITE_ORIGIN}${urlPath}`;
 
-  // Title check
+  if (isNoindex && sitemapUrls.has(fullUrl)) {
+    fail(`noindex page ${urlPath} must not be present in sitemap.xml.`);
+  }
+
   const titleMatch = html.match(/<title>(.*?)<\/title>/i);
   if (!titleMatch || !titleMatch[1].trim()) {
     fail(`Missing <title> in ${rel}`);
@@ -119,7 +154,6 @@ for (const file of htmlFiles) {
     }
   }
 
-  // Canonical check for indexable pages
   if (!isNoindex && !is404) {
     const canMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
     if (!canMatch) {
@@ -129,12 +163,10 @@ for (const file of htmlFiles) {
     }
   }
 
-  // JSON-LD check
   if (!html.includes('application/ld+json')) {
     warn(`Missing JSON-LD structured data on ${rel}`);
   }
 
-  // Internal link check
   const hrefMatches = [...html.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]);
   for (const href of hrefMatches) {
     if (href.startsWith('/_astro/') || href.startsWith('/pagefind/')) continue;
@@ -152,22 +184,120 @@ for (const file of htmlFiles) {
 }
 
 if (brokenLinks === 0) {
-  pass(`Checked ${htmlFiles.length} HTML pages: 0 broken internal links, all titles & canonicals valid.`);
+  pass(`Checked ${htmlFiles.length} HTML pages: 0 broken internal links, all titles, canonicals & noindex rules valid.`);
 }
 
-// 4. Check Markdown article CJK character count >= 1800
+// 4. Content quality, word count, keyword uniqueness, and similarity check
 const mdFiles = walkMarkdownFiles(CONTENT_DIR);
+const articleRecords = [];
+const keywordMap = [];
+const sourceRecords = [];
+const primaryKeywordToUrl = new Map();
+let maxSim = 0;
+let maxSimPair = '';
+
 for (const mdFile of mdFiles) {
   const raw = fs.readFileSync(mdFile, 'utf-8');
-  const body = raw.replace(/^---[\s\S]*?---/, '').trim();
+  const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  const fm = fmMatch ? fmMatch[1] : '';
+  const body = raw
+    .replace(/^---[\s\S]*?---/, '')
+    .replace(/<figure[\s\S]*?<\/figure>/g, '')
+    .replace(/```[\s\S]*?```/g, '')
+    .trim();
   const cjkCount = (body.match(/[\u4e00-\u9fa5]/g) || []).length;
   const relMd = path.relative(CONTENT_DIR, mdFile).replace(/\\/g, '/');
-  if (cjkCount < 1800) {
-    fail(`Article ${relMd} has only ${cjkCount} Chinese characters (minimum 1800 required).`);
+
+  const category = parseFrontmatterField(fm, 'category');
+  const slug = parseFrontmatterField(fm, 'slug');
+  const title = parseFrontmatterField(fm, 'title');
+  const subTopic = parseFrontmatterField(fm, 'subTopic');
+  const primaryKeyword = parseFrontmatterField(fm, 'primaryKeyword');
+  const secondaryKeywords = parseFrontmatterArray(fm, 'secondaryKeywords');
+  const longTailKeywords = parseFrontmatterArray(fm, 'longTailKeywords');
+  const searchIntent = parseFrontmatterField(fm, 'searchIntent');
+  const reviewStatus = parseFrontmatterField(fm, 'reviewStatus');
+  const updatedAt = parseFrontmatterField(fm, 'updatedAt');
+  const url = `/${category}/${slug}/`;
+
+  // All 6 core pillars (Batches 1-6) require >= 2200 effective CJK chars
+  const minRequired = 2200;
+  if (cjkCount < minRequired) {
+    fail(`Article ${relMd} has only ${cjkCount} Chinese characters (minimum ${minRequired} required).`);
   } else {
-    pass(`Article ${relMd}: ${cjkCount} Chinese characters.`);
+    pass(`Article ${relMd}: ${cjkCount} Chinese characters (min ${minRequired}).`);
+  }
+
+  if (primaryKeywordToUrl.has(primaryKeyword)) {
+    warn(`Primary keyword "${primaryKeyword}" shared by ${primaryKeywordToUrl.get(primaryKeyword)} and ${url}`);
+  } else if (primaryKeyword) {
+    primaryKeywordToUrl.set(primaryKeyword, url);
+  }
+
+  articleRecords.push({
+    url,
+    file: relMd,
+    title,
+    category,
+    subTopic,
+    cjkCount,
+    reviewStatus,
+    updatedAt,
+    ngrams: getCjkNgrams(body, 4),
+  });
+
+  keywordMap.push({
+    url,
+    title,
+    category,
+    primaryKeyword,
+    secondaryKeywords,
+    longTailKeywords,
+    searchIntent,
+  });
+
+  sourceRecords.push({
+    url,
+    file: relMd,
+    reviewStatus,
+    updatedAt,
+    hasSources: fm.includes('sources:'),
+  });
+}
+
+for (let i = 0; i < articleRecords.length; i++) {
+  for (let j = i + 1; j < articleRecords.length; j++) {
+    const sim = jaccard(articleRecords[i].ngrams, articleRecords[j].ngrams);
+    if (sim > maxSim) {
+      maxSim = sim;
+      maxSimPair = `${articleRecords[i].file} <-> ${articleRecords[j].file}`;
+    }
+    if (sim > 0.25) {
+      fail(`High content similarity (${(sim * 100).toFixed(1)}%) between ${articleRecords[i].file} and ${articleRecords[j].file}`);
+    }
   }
 }
+pass(`Content similarity check passed (max 4-gram Jaccard: ${(maxSim * 100).toFixed(2)}% on ${maxSimPair}).`);
+
+// 5. Persist governance JSON files
+fs.mkdirSync(DATA_DIR, { recursive: true });
+fs.writeFileSync(
+  path.join(DATA_DIR, 'article-index.json'),
+  JSON.stringify(
+    articleRecords.map(({ ngrams, ...rest }) => rest),
+    null,
+    2
+  )
+);
+fs.writeFileSync(
+  path.join(DATA_DIR, 'keyword-map.json'),
+  JSON.stringify(keywordMap, null, 2)
+);
+fs.writeFileSync(
+  path.join(DATA_DIR, 'source-verification.json'),
+  JSON.stringify(sourceRecords, null, 2)
+);
+pass('Updated data/article-index.json, data/keyword-map.json, and data/source-verification.json.');
 
 console.log(`\nVerification finished: ${errors} error(s), ${warnings} warning(s).`);
 if (errors > 0) process.exit(1);

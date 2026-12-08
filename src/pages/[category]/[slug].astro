@@ -94,12 +94,22 @@ if (props.kind === 'article') {
       { name: pillar.name, url: pillar.path },
       { name: sub.label, url: `/${pillar.id}/${sub.slug}/` },
     ];
+    const isEmptySubtopic = subTopicArticles.length === 0;
+    const siblingSubtopics = pillar.subTopics
+      .filter((s) => s.slug !== sub.slug)
+      .slice(0, 6);
+    const subItemList = subTopicArticles.map((a) => ({
+      name: a.data.title,
+      url: `/${a.data.category}/${a.data.slug}/`,
+    }));
     return (
       <BaseLayout
         title={`${sub.label} — ${pillar.name}`}
         description={`${sub.label}专题研究：${sub.description}`}
+        noindex={isEmptySubtopic}
         schemaType="CollectionPage"
         breadcrumbs={breadcrumbs}
+        itemList={subItemList}
       >
         <section class="border-b border-[var(--border-subtle)] bg-[#f3ede2]/65 py-10 dark:bg-[#1a1714]">
           <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -136,7 +146,7 @@ if (props.kind === 'article') {
           ) : (
             <div class="research-card p-6 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
               <p>
-                “<strong>{sub.label}</strong>”专题的独立深度稿件正在核实与编写中。本站坚持不拼凑重复内容，仅在完成技术原理与来源核实后发布。
+                “<strong>{sub.label}</strong>”专题的独立深度稿件已列入后续批次排期（本页当前已设置 <code class="font-mono text-xs">noindex</code>，待首批核心研究发布后自动开放收录）。
               </p>
               <p class="mt-2">
                 您可以先阅读本板块已发布的相关研究，或通过<a href="/search/" class="font-medium text-[#1d4ed8] underline dark:text-sky-400">站内搜索</a>检索关联主题。
@@ -147,7 +157,7 @@ if (props.kind === 'article') {
           {pillarOtherArticles.length > 0 && (
             <div class="mt-12">
               <h2 class="mb-5 text-lg font-bold text-[#0f2942] dark:text-stone-100">
-                {pillar.name}其他研究
+                {pillar.name}延伸阅读
               </h2>
               <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {pillarOtherArticles.map((article) => (
@@ -156,6 +166,22 @@ if (props.kind === 'article') {
               </div>
             </div>
           )}
+
+          <div class="mt-12 border-t border-[var(--border-subtle)] pt-8">
+            <h2 class="mb-4 text-base font-bold text-[#0f2942] dark:text-stone-100">
+              延伸专题入口
+            </h2>
+            <div class="flex flex-wrap gap-2.5">
+              {siblingSubtopics.map((sib) => (
+                <a
+                  href={`/${pillar.id}/${sib.slug}/`}
+                  class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2 text-xs font-medium text-stone-700 hover:border-[#1d4ed8] hover:text-[#1d4ed8] dark:text-stone-300 dark:hover:text-sky-400"
+                >
+                  {sib.label}
+                </a>
+              ))}
+            </div>
+          </div>
         </section>
       </BaseLayout>
     );

@@ -1,0 +1,512 @@
+[
+  {
+    "url": "/clients/clash-mihomo-configuration-guide/",
+    "file": "clients/clash-mihomo-configuration-guide.md",
+    "title": "Clash（Mihomo 内核）入门配置指南：订阅导入、分流规则、TUN 模式与常见排错",
+    "category": "clients",
+    "subTopic": "clash",
+    "cjkCount": 2286,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/clients/clash-verge-rev-desktop-guide/",
+    "file": "clients/clash-verge-rev-desktop-guide.md",
+    "title": "Clash Verge Rev 桌面端深度指南：服务模式、全局扩展覆写与内核切换教程",
+    "category": "clients",
+    "subTopic": "clash-verge",
+    "cjkCount": 2209,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/clients/client-installation-security-verification/",
+    "file": "clients/client-installation-security-verification.md",
+    "title": "代理客户端安全下载与安装校验手册：识别假冒镜像站、SHA256 哈希核验与权限卫生",
+    "category": "clients",
+    "subTopic": "installation",
+    "cjkCount": 2207,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/clients/shadowrocket-ios-setup-guide/",
+    "file": "clients/shadowrocket-ios-setup-guide.md",
+    "title": "Shadowrocket（iOS / iPadOS）完整使用指南：延迟测试逻辑、分流配置与省电设置",
+    "category": "clients",
+    "subTopic": "shadowrocket",
+    "cjkCount": 2206,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/clients/sing-box-universal-client-guide/",
+    "file": "clients/sing-box-universal-client-guide.md",
+    "title": "sing-box 通用代理平台入门与配置架构解析：JSON 规则结构、SRS 规则集与官方客户端",
+    "category": "clients",
+    "subTopic": "sing-box",
+    "cjkCount": 2200,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/clients/stash-apple-ecosystem-guide/",
+    "file": "clients/stash-apple-ecosystem-guide.md",
+    "title": "Stash（iOS / macOS / tvOS）苹果生态全场景指南：Clash 规则兼容、覆写与客厅网关",
+    "category": "clients",
+    "subTopic": "stash",
+    "cjkCount": 2202,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/clients/subscription-management-and-conversion/",
+    "file": "clients/subscription-management-and-conversion.md",
+    "title": "机场订阅管理与订阅转换安全指南：格式差异、User-Agent 识别与自建转换防泄漏",
+    "category": "clients",
+    "subTopic": "subscription",
+    "cjkCount": 2233,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/clients/v2rayn-windows-client-guide/",
+    "file": "clients/v2rayn-windows-client-guide.md",
+    "title": "v2rayN（Windows）客户端使用指南：多内核调度、系统代理与 TUN 路由设置",
+    "category": "clients",
+    "subTopic": "v2rayn",
+    "cjkCount": 2201,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/clients/v2rayng-android-client-guide/",
+    "file": "clients/v2rayng-android-client-guide.md",
+    "title": "v2rayNG（Android）移动端配置教程：分应用代理、电池白名单与防断流设置",
+    "category": "clients",
+    "subTopic": "v2rayng",
+    "cjkCount": 2203,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/insights/cross-border-network-compliance-and-privacy-boundary/",
+    "file": "insights/cross-border-network-compliance-and-privacy-boundary.md",
+    "title": "跨境网络使用合规边界、数据安全与个人数字隐私保护原则",
+    "category": "insights",
+    "subTopic": "industry-research",
+    "cjkCount": 2203,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/insights/industry-cost-structure-and-supply-analysis/",
+    "file": "insights/industry-cost-structure-and-supply-analysis.md",
+    "title": "跨境代理行业成本结构与市场供给分析：从物理带宽到运维门槛的底层拆解",
+    "category": "insights",
+    "subTopic": "industry-research",
+    "cjkCount": 2203,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/insights/market-protocol-and-upstream-trends-2027/",
+    "file": "insights/market-protocol-and-upstream-trends-2027.md",
+    "title": "机场行业技术演进与市场变化观察：协议栈升级、上游调整与客户端统一趋势",
+    "category": "insights",
+    "subTopic": "market-changes",
+    "cjkCount": 2204,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/insights/network-proxy-terminology-and-common-faq/",
+    "file": "insights/network-proxy-terminology-and-common-faq.md",
+    "title": "专线网络与机场使用高频常见问题合集（FAQ）：概念澄清与实战答疑",
+    "category": "insights",
+    "subTopic": "faq",
+    "cjkCount": 2207,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/insights/payment-channels-and-privacy-safety-guide/",
+    "file": "insights/payment-channels-and-privacy-safety-guide.md",
+    "title": "机场付款方式、账单安全与个人隐私最小化保护实用指南",
+    "category": "insights",
+    "subTopic": "payment-methods",
+    "cjkCount": 2207,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/insights/proxy-plan-buying-guide/",
+    "file": "insights/proxy-plan-buying-guide.md",
+    "title": "机场套餐结构拆解与选购决策框架：流量周期、并发限制与服务风险识别",
+    "category": "insights",
+    "subTopic": "buying-guide",
+    "cjkCount": 2276,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/insights/service-risk-and-outage-contingency-guide/",
+    "file": "insights/service-risk-and-outage-contingency-guide.md",
+    "title": "机场服务风险识别、突发跑路预警与高可用冗余应急预案",
+    "category": "insights",
+    "subTopic": "service-risks",
+    "cjkCount": 2210,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/insights/systematic-proxy-troubleshooting-handbook/",
+    "file": "insights/systematic-proxy-troubleshooting-handbook.md",
+    "title": "代理故障系统性排查手册：断连、部分网页打不开、SSL 报错与高延迟诊断流",
+    "category": "insights",
+    "subTopic": "troubleshooting",
+    "cjkCount": 2209,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/knowledge/dns-doh-fakeip-leak-prevention/",
+    "file": "knowledge/dns-doh-fakeip-leak-prevention.md",
+    "title": "代理环境下的 DNS 机制解析：DoH/DoT 加密解析、Fake-IP 原理与 DNS 泄漏防护",
+    "category": "knowledge",
+    "subTopic": "dns",
+    "cjkCount": 2209,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/knowledge/hysteria2-quic-brutal-congestion/",
+    "file": "knowledge/hysteria2-quic-brutal-congestion.md",
+    "title": "Hysteria2 协议原理与性能边界：QUIC 传输、Brutal 拥塞控制及 UDP QoS 限制",
+    "category": "knowledge",
+    "subTopic": "hysteria2",
+    "cjkCount": 2209,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/knowledge/ip-address-residential-vs-datacenter/",
+    "file": "knowledge/ip-address-residential-vs-datacenter.md",
+    "title": "代理落地 IP 属性深度科普：数据中心 IP、住宅 IP（家宽）、原生 IP 与风控机制",
+    "category": "knowledge",
+    "subTopic": "residential-ip",
+    "cjkCount": 2201,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/knowledge/proxy-protocols-comparison/",
+    "file": "knowledge/proxy-protocols-comparison.md",
+    "title": "Shadowsocks、Trojan、VLESS 与 Hysteria2 协议架构演进与传输特性对比",
+    "category": "knowledge",
+    "subTopic": "protocols",
+    "cjkCount": 2380,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/knowledge/shadowsocks-protocol-principles/",
+    "file": "knowledge/shadowsocks-protocol-principles.md",
+    "title": "Shadowsocks 协议技术原理演进：从流加密漏洞到 AEAD 与 Shadowsocks 2022（SIP022）",
+    "category": "knowledge",
+    "subTopic": "shadowsocks",
+    "cjkCount": 2203,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/knowledge/split-routing-geosite-geoip-rules/",
+    "file": "knowledge/split-routing-geosite-geoip-rules.md",
+    "title": "代理分流路由规则原理：GeoSite、GeoIP 匹配优先级与 no-resolve 避坑指南",
+    "category": "knowledge",
+    "subTopic": "routing",
+    "cjkCount": 2203,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/knowledge/trojan-tls-camouflage-mechanism/",
+    "file": "knowledge/trojan-tls-camouflage-mechanism.md",
+    "title": "Trojan 协议伪装机制解析：TLS 1.3 通道复用、Fallback 回落与特征边界",
+    "category": "knowledge",
+    "subTopic": "trojan",
+    "cjkCount": 2201,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/knowledge/tun-mode-virtual-nic-principles/",
+    "file": "knowledge/tun-mode-virtual-nic-principles.md",
+    "title": "TUN 模式与虚拟网卡底层原理：三层流量接管、协议栈差异与系统代理对比",
+    "category": "knowledge",
+    "subTopic": "tun",
+    "cjkCount": 2207,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/knowledge/vless-reality-xtls-architecture/",
+    "file": "knowledge/vless-reality-xtls-architecture.md",
+    "title": "VLESS 与 Reality / XTLS-Vision 架构解析：无状态传输、消除嵌套 TLS 与免域名伪装",
+    "category": "knowledge",
+    "subTopic": "vless",
+    "cjkCount": 2220,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/providers/iepl-dedicated-provider-profile-benchmark/",
+    "file": "providers/iepl-dedicated-provider-profile-benchmark.md",
+    "title": "IEPL 专线型机场品牌观察档案与能力基准：结构、SLA 与成本边界",
+    "category": "providers",
+    "subTopic": "directory",
+    "cjkCount": 2207,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/providers/low-cost-direct-vs-premium-iepl-comparison/",
+    "file": "providers/low-cost-direct-vs-premium-iepl-comparison.md",
+    "title": "低价直连机场与高端专线机场全面对比：从基础设施成本到长期使用价值",
+    "category": "providers",
+    "subTopic": "comparison",
+    "cjkCount": 2200,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/providers/provider-architecture-directory-guide/",
+    "file": "providers/provider-architecture-directory-guide.md",
+    "title": "机场品牌名录与服务商定位分类指南：基础设施架构、门槛与档案标准",
+    "category": "providers",
+    "subTopic": "directory",
+    "cjkCount": 2214,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/providers/provider-evaluation-methodology/",
+    "file": "providers/provider-evaluation-methodology.md",
+    "title": "机场服务深度评测方法论：晚高峰稳定性、并发、解锁与真实速率测试标准",
+    "category": "providers",
+    "subTopic": "reviews",
+    "cjkCount": 2203,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/providers/provider-information-verification-checklist/",
+    "file": "providers/provider-information-verification-checklist.md",
+    "title": "机场品牌资料核实清单：官网真伪辨别、ASN 归属、审计条款与信息分级标准",
+    "category": "providers",
+    "subTopic": "verification",
+    "cjkCount": 2204,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/providers/provider-plan-pricing-and-billing-models/",
+    "file": "providers/provider-plan-pricing-and-billing-models.md",
+    "title": "机场套餐价格与计费模型拆解：月付、按量、重置周期与隐性倍率核算",
+    "category": "providers",
+    "subTopic": "pricing",
+    "cjkCount": 2205,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/providers/provider-updates-and-domain-tracking/",
+    "file": "providers/provider-updates-and-domain-tracking.md",
+    "title": "机场动态追踪指南：节点变更、协议升级、域名迁移与稳定性监测方法",
+    "category": "providers",
+    "subTopic": "updates",
+    "cjkCount": 2209,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/providers/relay-cost-effective-provider-benchmark/",
+    "file": "providers/relay-cost-effective-provider-benchmark.md",
+    "title": "公网中转型高性价比机场架构观察与对比分析：单线入口、三网 BGP 与混合中转",
+    "category": "providers",
+    "subTopic": "comparison",
+    "cjkCount": 2201,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/technology/bgp-anycast-routing-principles/",
+    "file": "technology/bgp-anycast-routing-principles.md",
+    "title": "多线 BGP 路由调度原理：自治系统公告、三网协同与跨境选路机制",
+    "category": "technology",
+    "subTopic": "bgp",
+    "cjkCount": 2490,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/technology/cross-border-network-routing-paths/",
+    "file": "technology/cross-border-network-routing-paths.md",
+    "title": "跨境网络去回程路由与 ASN 互联调度机制：对称路由、绕路识别与 IXP 价值",
+    "category": "technology",
+    "subTopic": "network-routing",
+    "cjkCount": 2208,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/technology/direct-connection-routing-analysis/",
+    "file": "technology/direct-connection-routing-analysis.md",
+    "title": "公网直连线路与三大运营商国际出口特性分析：163、CN2 GIA、AS9929 与 CMIN2 对比",
+    "category": "technology",
+    "subTopic": "direct-connection",
+    "cjkCount": 2418,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/technology/iepl-vs-iplc-architecture/",
+    "file": "technology/iepl-vs-iplc-architecture.md",
+    "title": "IEPL 与 IPLC 国际专线架构解析：二层以太网、物理通道与跨境传输差异",
+    "category": "technology",
+    "subTopic": "iepl",
+    "cjkCount": 2411,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/technology/latency-and-packet-loss-diagnosis/",
+    "file": "technology/latency-and-packet-loss-diagnosis.md",
+    "title": "代理节点高延迟与丢包定位手册：RTT 构成、TCP 重传与 QoS 限速排查",
+    "category": "technology",
+    "subTopic": "latency",
+    "cjkCount": 2400,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/technology/network-congestion-peak-hour-mechanism/",
+    "file": "technology/network-congestion-peak-hour-mechanism.md",
+    "title": "晚高峰跨境网络拥堵形成机制：国际出口队列饱和、Bufferbloat 与带宽争抢解析",
+    "category": "technology",
+    "subTopic": "network-congestion",
+    "cjkCount": 2223,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/technology/packet-loss-and-jitter-troubleshooting/",
+    "file": "technology/packet-loss-and-jitter-troubleshooting.md",
+    "title": "跨境链路丢包与抖动深度排查：从 ICMP 限速误判到 TCP 重传、UDP QoS 识别",
+    "category": "technology",
+    "subTopic": "packet-loss",
+    "cjkCount": 2203,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/technology/relay-vs-direct-routing/",
+    "file": "technology/relay-vs-direct-routing.md",
+    "title": "中转转发与公网直连链路对比：跨境入口架构、稳定性与成本结构分析",
+    "category": "technology",
+    "subTopic": "relay",
+    "cjkCount": 2535,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/technology/traffic-multiplier-billing-model/",
+    "file": "technology/traffic-multiplier-billing-model.md",
+    "title": "机场流量倍率计费模型拆解：专线带宽成本、倍率换算与套餐真实单价评估",
+    "category": "technology",
+    "subTopic": "traffic-multiplier",
+    "cjkCount": 2409,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/use-cases/ai-development-and-research-network/",
+    "file": "use-cases/ai-development-and-research-network.md",
+    "title": "AI 科研与交互式开发网络需求分析：长连接稳定性、IP 纯净度与固定出口策略",
+    "category": "use-cases",
+    "subTopic": "ai-work",
+    "cjkCount": 2249,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/use-cases/cross-border-office-collaboration/",
+    "file": "use-cases/cross-border-office-collaboration.md",
+    "title": "跨境办公与视频会议网络优化指南：低抖动传输、SaaS 鉴权稳定与企业 VPN 共存",
+    "category": "use-cases",
+    "subTopic": "cross-border-office",
+    "cjkCount": 2204,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/use-cases/developer-cli-and-container-proxy-workflow/",
+    "file": "use-cases/developer-cli-and-container-proxy-workflow.md",
+    "title": "开发者命令行与容器代理工作流：终端环境变量、Docker 拉取与 WSL2 镜像网络",
+    "category": "use-cases",
+    "subTopic": "ai-work",
+    "cjkCount": 2216,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/use-cases/mobile-roaming-and-5g-stability/",
+    "file": "use-cases/mobile-roaming-and-5g-stability.md",
+    "title": "移动端漫游与 5G 切换网络研究：防断流重连、低功耗协议选择与 App 分流",
+    "category": "use-cases",
+    "subTopic": "mobile",
+    "cjkCount": 2247,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/use-cases/monthly-data-usage-planning-guide/",
+    "file": "use-cases/monthly-data-usage-planning-guide.md",
+    "title": "不同工作负载下的月度代理流量规划指南：真实用量测算与倍率优化模型",
+    "category": "use-cases",
+    "subTopic": "data-usage",
+    "cjkCount": 2203,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/use-cases/multi-device-and-home-gateway-setup/",
+    "file": "use-cases/multi-device-and-home-gateway-setup.md",
+    "title": "多设备协同与家庭网络代理架构：并发 IP 限制原理、局域网共享与软路由选型",
+    "category": "use-cases",
+    "subTopic": "multi-device",
+    "cjkCount": 2214,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/use-cases/remote-work-ssh-and-git-sessions/",
+    "file": "use-cases/remote-work-ssh-and-git-sessions.md",
+    "title": "远程运维与 SSH / Git / 远程桌面网络研究：会话保活、低抖动与终端接管",
+    "category": "use-cases",
+    "subTopic": "remote-work",
+    "cjkCount": 2256,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "url": "/use-cases/streaming-cdn-and-dns-unlock-analysis/",
+    "file": "use-cases/streaming-cdn-and-dns-unlock-analysis.md",
+    "title": "高清流媒体网络传输原理：4K HDR 码率核算、ABR 自适应缓冲与低倍率分流策略",
+    "category": "use-cases",
+    "subTopic": "streaming",
+    "cjkCount": 2200,
+    "reviewStatus": "verified",
+    "updatedAt": "2026-12-09"
+  }
+]

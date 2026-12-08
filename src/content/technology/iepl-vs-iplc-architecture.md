@@ -48,12 +48,29 @@ faqs:
 
 ## 核心结论
 
+> **研究结论**：IPLC（物理层私有电路）与 IEPL（二层以太网专线）均不经过公共互联网国际出口，因此在晚高峰抗拥堵能力上处于同一梯队；二者真正的工程分界在于**OSI 协议层级与带宽计费颗粒度**——当前机场行业中绝大多数实际交付的商业专线属于 **IEPL 或合规云二层专线**。
+
 在跨境网络传输领域，**IPLC（International Private Leased Circuit，国际私有租用线路）** 与 **IEPL（International Ethernet Private Line，国际以太网专线）** 均属于运营商提供的端到端私有通信通道，二者最大的共同点在于**流量不经过公共互联网（Public Internet）路由表**，从而规避了公网国际出口在晚高峰期间的拥塞、随机丢包与跨境路由绕行问题。
 
 然而，两者在技术实现与商业交付上存在本质差异：
 1. **协议层级不同**：IPLC 工作在 OSI 模型第一层（物理层/TDM 时分复用电路），提供透明的物理比特流管道；IEPL 工作在第二层（数据链路层/以太网帧），基于运营商 MPLS-TP 或 SDH/OTN 承载的以太网虚电路（E-Line）。
 2. **带宽弹性不同**：IPLC 通常以固定颗粒度（如 E1 2Mbps、STM-1 155Mbps、1G/10G）整条租用，扩容周期长；IEPL 支持以 10Mbps、50Mbps、100Mbps 等灵活带宽阶梯按需调整。
 3. **机场行业应用现状**：由于纯物理 IPLC 采购门槛极高，当前多数标注“专线”的机场服务商，实际采购的是**基于云厂商或二级运营商的 IEPL 二层专线**，或深港/沪日/京德方向的合规云专线（CEN/Express Connect 等类似能力）。
+
+<figure class="my-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4">
+  <svg viewBox="0 0 760 210" class="w-full h-auto" role="img" aria-label="IPLC、IEPL与公网中转传输路径概念示意图">
+    <rect x="10" y="15" width="740" height="54" rx="8" fill="none" stroke="#0f2942" stroke-width="1.5" stroke-opacity="0.35"/>
+    <text x="24" y="38" font-size="12" font-weight="bold" fill="#0f2942">IPLC (L1 物理电路)</text>
+    <text x="24" y="56" font-size="11" fill="#4a5568">用户终端 → 国内BGP入口 → [ 独占TDM/OTN物理时隙通道（无公网路由） ] → 境外落地</text>
+    <rect x="10" y="80" width="740" height="54" rx="8" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-opacity="0.45"/>
+    <text x="24" y="103" font-size="12" font-weight="bold" fill="#1d4ed8">IEPL (L2 以太网专线)</text>
+    <text x="24" y="121" font-size="11" fill="#4a5568">用户终端 → 国内BGP入口 → [ MPLS-TP / EoOTN 二层透明隧道 + CIR/PIR QoS ] → 境外落地</text>
+    <rect x="10" y="145" width="740" height="54" rx="8" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-opacity="0.45"/>
+    <text x="24" y="168" font-size="12" font-weight="bold" fill="#0d9488">公网中转 (L3/L4 隧道)</text>
+    <text x="24" y="186" font-size="11" fill="#4a5568">用户终端 → 国内入口 → [ 运营商国际出口（受晚高峰拥塞与QoS影响） ] → 境外落地</text>
+  </svg>
+  <figcaption class="mt-2 text-center text-xs text-stone-500">概念示意图：IPLC、IEPL 与公网中转在跨境传输段上的层级差异（非实测拓扑）</figcaption>
+</figure>
 
 ---
 
@@ -66,15 +83,17 @@ IPLC 是传统电信运营商时代就已成熟的国际专线产品。其核心
 在 IPLC 链路中，两端设备（CPE）之间就像拉了一根跨越国境的“虚拟长网线”：
 - 运营商不对客户传输的二层 MAC 帧或三层 IP 包做深度解析；
 - 链路的可用带宽在物理层被严格锁定，理论上不受其他租户突发流量的挤占；
-- 端到端时延极其稳定，抖动（Jitter）通常控制在 1 毫秒以内。
+- 端到端时延极其稳定，抖动（Jitter）通常控制在 1 毫秒以内，但遇到海缆物理中断时，若未购买双路由保护（1+1 倒换），恢复周期可能长达数天。
 
-### 2. IEPL：基于二层以太网的逻辑专线
+### 2. IEPL：基于二层以太网的逻辑专线与 CIR/PIR 机制
 
 IEPL 是随着城域以太网（Carrier Ethernet）和 OTN 技术发展而普及的现代专线形态。运营商底层同样使用骨干光缆与传输网，但通过 **MPLS（多协议标签交换）** 或 **EoSDH/EoOTN** 技术，在两端的以太网接口（UNI）之间建立一条点对点的二层透明传输通道（对应 MEF 标准中的 EPL 业务）。
 
-对于用户侧路由器而言，IEPL 与 IPLC 的接入方式几乎一致——两端配置同一网段的互联 IP 即可互通，甚至可以透传 VLAN 标签。区别在于：
-- IEPL 的带宽控制由入口处的 **QoS 流量整形（Traffic Shaping / Policing）** 实现；
-- 多个客户的 IEPL 业务可能在运营商骨干网的同一条大容量波道内进行统计复用（Statistical Multiplexing），依赖运营商的容量规划与 SLA（服务等级协议）保证不发生拥塞。
+理解 IEPL 商业质量的关键在于两个电信级 QoS 参数：
+- **CIR（承诺信息速率，Committed Information Rate）**：运营商在 SLA 中保证无论骨干网多忙都必须优先满足的最低带宽；
+- **PIR（峰值信息速率，Peak Information Rate）**：在骨干网空闲时允许客户突发占用的上限带宽。
+
+正因如此，IEPL 的实际体验高度取决于上游专线供应商的**统计复用比**与 **CIR 保证比例**。如果二级转售商把 100Mbps 的 IEPL 通道超卖给几十家小型机场共享，即便物理上走的是 IEPL，晚高峰依然会出现队列排队与丢包。
 
 ### 3. 核心技术参数对照表
 

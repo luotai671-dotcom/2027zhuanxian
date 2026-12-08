@@ -28,7 +28,7 @@ export const GET: APIRoute = async () => {
     },
   ];
 
-  // 六大板块聚合页与子专题页
+  // 六大板块聚合页与有实质内容的子专题页（自动排除 0 篇文章的空壳子专题，避免薄内容进入索引）
   for (const pillar of PILLARS) {
     entries.push({
       loc: `${siteBase}${pillar.path}`,
@@ -37,13 +37,23 @@ export const GET: APIRoute = async () => {
       priority: '0.9',
     });
 
+    const catArticles = articles.filter((a) => a.data.category === pillar.id);
     for (const sub of pillar.subTopics) {
-      entries.push({
-        loc: `${siteBase}/${pillar.id}/${sub.slug}/`,
-        lastmod: latestDate,
-        changefreq: 'weekly',
-        priority: '0.7',
-      });
+      const hasSubArticles = catArticles.some(
+        (a) =>
+          a.data.subTopic === sub.slug ||
+          a.data.tags.some((t) =>
+            t.toLowerCase().includes(sub.slug.replace('-', ''))
+          )
+      );
+      if (hasSubArticles) {
+        entries.push({
+          loc: `${siteBase}/${pillar.id}/${sub.slug}/`,
+          lastmod: latestDate,
+          changefreq: 'weekly',
+          priority: '0.7',
+        });
+      }
     }
   }
 

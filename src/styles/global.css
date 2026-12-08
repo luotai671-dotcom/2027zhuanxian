@@ -112,6 +112,54 @@ html.dark .prose-research h3 {
   font-size: 0.925rem;
 }
 
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.5rem 0;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.table-scroll table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+
+.prose-research blockquote {
+  border-left: 3px solid #0d9488;
+  background-color: var(--bg-subtle);
+  padding: 0.85rem 1.15rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-style: normal;
+}
+
+.prose-research pre {
+  position: relative;
+  overflow-x: auto;
+  border-radius: 0.625rem;
+  padding-top: 2.25rem;
+}
+
+.code-copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.65rem;
+  font-size: 0.7rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.375rem;
+  background: rgba(15, 41, 66, 0.08);
+  color: #0f2942;
+  border: 1px solid rgba(15, 41, 66, 0.15);
+  cursor: pointer;
+}
+
+html.dark .code-copy-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
 .prose-research th {
   background-color: var(--bg-subtle);
   font-weight: 600;

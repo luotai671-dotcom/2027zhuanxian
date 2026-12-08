@@ -46,5 +46,39 @@ const props = Astro.props;
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      (function () {
+        if (window.location.protocol !== 'file:') return;
+        const href = window.location.href;
+        const distIdx = href.indexOf('/dist/');
+        const distBase =
+          distIdx !== -1
+            ? href.slice(0, distIdx + 6)
+            : href.slice(0, href.lastIndexOf('/') + 1) + 'dist/';
+        document.addEventListener('click', function (e) {
+          const anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+          if (!anchor) return;
+          const rawHref = anchor.getAttribute('href');
+          if (!rawHref || !rawHref.startsWith('/')) return;
+          e.preventDefault();
+          const hashIdx = rawHref.indexOf('#');
+          const queryIdx = rawHref.indexOf('?');
+          let splitAt = rawHref.length;
+          if (queryIdx !== -1) splitAt = Math.min(splitAt, queryIdx);
+          if (hashIdx !== -1) splitAt = Math.min(splitAt, hashIdx);
+          const pathname = rawHref.slice(0, splitAt);
+          const suffix = rawHref.slice(splitAt);
+          let target;
+          if (pathname === '/') {
+            target = distBase + 'index.html';
+          } else if (pathname.endsWith('/')) {
+            target = distBase + pathname.slice(1) + 'index.html';
+          } else {
+            target = distBase + pathname.slice(1);
+          }
+          window.location.href = target + suffix;
+        });
+      })();
+    </script>
   </body>
 </html>

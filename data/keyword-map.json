@@ -1,0 +1,905 @@
+[
+  {
+    "url": "/clients/clash-mihomo-configuration-guide/",
+    "title": "Clash（Mihomo 内核）入门配置指南：订阅导入、分流规则、TUN 模式与常见排错",
+    "category": "clients",
+    "primaryKeyword": "客户端教程",
+    "secondaryKeywords": [
+      "机场客户端",
+      "Clash Verge",
+      "订阅转换",
+      "TUN模式"
+    ],
+    "longTailKeywords": [
+      "Clash Verge怎么导入订阅链接",
+      "Clash系统代理和TUN模式有什么区别",
+      "Clash开启后部分软件不走代理怎么办"
+    ],
+    "searchIntent": "掌握现代 Clash（Mihomo 内核）客户端的正确安装、订阅配置、模式选择与日常故障排查方法。"
+  },
+  {
+    "url": "/clients/clash-verge-rev-desktop-guide/",
+    "title": "Clash Verge Rev 桌面端深度指南：服务模式、全局扩展覆写与内核切换教程",
+    "category": "clients",
+    "primaryKeyword": "Clash Verge Rev",
+    "secondaryKeywords": [
+      "Clash Verge",
+      "Mihomo",
+      "全局覆写",
+      "客户端教程"
+    ],
+    "longTailKeywords": [
+      "Clash Verge Rev服务模式安装失败怎么办",
+      "Clash Verge怎么写全局扩展脚本自定义分流",
+      "Clash Verge Rev和原版Clash Verge有什么区别"
+    ],
+    "searchIntent": "掌握桌面端主力开源客户端 Clash Verge Rev 的进阶配置、扩展覆写与常见报错解决方法。"
+  },
+  {
+    "url": "/clients/client-installation-security-verification/",
+    "title": "代理客户端安全下载与安装校验手册：识别假冒镜像站、SHA256 哈希核验与权限卫生",
+    "category": "clients",
+    "primaryKeyword": "客户端安全下载",
+    "secondaryKeywords": [
+      "SHA256校验",
+      "钓鱼网站识别",
+      "开源客户端",
+      "网络安全"
+    ],
+    "longTailKeywords": [
+      "怎么验证下载的Clash Verge和v2rayN是不是正版",
+      "Windows怎么用命令检查软件SHA256哈希值",
+      "为什么不要在百度搜索下载代理客户端"
+    ],
+    "searchIntent": "学会从官方开源渠道获取代理软件，掌握哈希校验与防钓鱼识别方法，避免安装被植入木马的篡改包。"
+  },
+  {
+    "url": "/clients/shadowrocket-ios-setup-guide/",
+    "title": "Shadowrocket（iOS / iPadOS）完整使用指南：延迟测试逻辑、分流配置与省电设置",
+    "category": "clients",
+    "primaryKeyword": "Shadowrocket",
+    "secondaryKeywords": [
+      "iOS代理客户端",
+      "小火箭教程",
+      "规则分流",
+      "机场客户端"
+    ],
+    "longTailKeywords": [
+      "Shadowrocket怎么设置按规则分流",
+      "Shadowrocket延迟测试Connect和HTTP有什么区别",
+      "Shadowrocket锁屏后断网怎么解决"
+    ],
+    "searchIntent": "掌握 iOS 端经典代理工具 Shadowrocket 的正确配置、延迟测速解读与移动端续航稳定性优化。"
+  },
+  {
+    "url": "/clients/sing-box-universal-client-guide/",
+    "title": "sing-box 通用代理平台入门与配置架构解析：JSON 规则结构、SRS 规则集与官方客户端",
+    "category": "clients",
+    "primaryKeyword": "sing-box",
+    "secondaryKeywords": [
+      "SFI",
+      "SFA",
+      "SRS规则集",
+      "客户端教程"
+    ],
+    "longTailKeywords": [
+      "sing-box和Clash Mihomo有什么区别",
+      "苹果手机sing-box SFI怎么导入配置",
+      "sing-box 1.11和1.12版本配置变化注意事项"
+    ],
+    "searchIntent": "理解新一代通用代理内核 sing-box 的配置架构、官方客户端生态及版本迁移注意事项。"
+  },
+  {
+    "url": "/clients/stash-apple-ecosystem-guide/",
+    "title": "Stash（iOS / macOS / tvOS）苹果生态全场景指南：Clash 规则兼容、覆写与客厅网关",
+    "category": "clients",
+    "primaryKeyword": "Stash",
+    "secondaryKeywords": [
+      "Apple TV代理",
+      "iOS客户端",
+      "Clash生态",
+      "客户端教程"
+    ],
+    "longTailKeywords": [
+      "Stash和Shadowrocket哪个更适合苹果用户",
+      "Stash怎么用覆写脚本修改机场订阅",
+      "Apple TV安装Stash配置过程和注意事项"
+    ],
+    "searchIntent": "了解 Stash 在苹果全生态设备中的定位、与 Clash 规则的互通优势及实际配置方法。"
+  },
+  {
+    "url": "/clients/subscription-management-and-conversion/",
+    "title": "机场订阅管理与订阅转换安全指南：格式差异、User-Agent 识别与自建转换防泄漏",
+    "category": "clients",
+    "primaryKeyword": "订阅转换",
+    "secondaryKeywords": [
+      "订阅链接",
+      "订阅安全",
+      "机场客户端",
+      "Subconverter"
+    ],
+    "longTailKeywords": [
+      "在线订阅转换网站安全吗会盗取节点吗",
+      "为什么同一条订阅链接在浏览器打开和Clash导入不一样",
+      "订阅更新失败提示403或超时怎么处理"
+    ],
+    "searchIntent": "理解机场订阅下发的底层机制、不同格式差异与订阅转换过程中的密钥安全防护方法。"
+  },
+  {
+    "url": "/clients/v2rayn-windows-client-guide/",
+    "title": "v2rayN（Windows）客户端使用指南：多内核调度、系统代理与 TUN 路由设置",
+    "category": "clients",
+    "primaryKeyword": "v2rayN",
+    "secondaryKeywords": [
+      "Windows代理",
+      "Xray-core",
+      "sing-box",
+      "客户端教程"
+    ],
+    "longTailKeywords": [
+      "v2rayN怎么切换Xray和sing-box内核",
+      "v2rayN开启TUN模式没反应怎么办",
+      "v2rayN系统代理自动配置和清除系统代理区别"
+    ],
+    "searchIntent": "学会在 Windows 电脑上正确安装与配置 v2rayN，理解其多内核调度架构与规则分流设置。"
+  },
+  {
+    "url": "/clients/v2rayng-android-client-guide/",
+    "title": "v2rayNG（Android）移动端配置教程：分应用代理、电池白名单与防断流设置",
+    "category": "clients",
+    "primaryKeyword": "v2rayNG",
+    "secondaryKeywords": [
+      "Android代理",
+      "分应用代理",
+      "安卓客户端",
+      "客户端教程"
+    ],
+    "longTailKeywords": [
+      "v2rayNG怎么设置分应用代理让微信国内App直连",
+      "安卓v2rayNG锁屏后自动断开怎么解决",
+      "v2rayNG支持VLESS Reality和Hysteria2吗"
+    ],
+    "searchIntent": "学会在 Android 手机上正确配置 v2rayNG，利用分应用代理与后台保活机制获得稳定流畅的移动端体验。"
+  },
+  {
+    "url": "/insights/cross-border-network-compliance-and-privacy-boundary/",
+    "title": "跨境网络使用合规边界、数据安全与个人数字隐私保护原则",
+    "category": "insights",
+    "primaryKeyword": "跨境网络隐私与安全边界",
+    "secondaryKeywords": [
+      "传输加密安全",
+      "代理隐私保护",
+      "合规使用边界"
+    ],
+    "longTailKeywords": [
+      "使用第三方机场代理传输工作代码或密码安全吗",
+      "代理节点管理员能看到我浏览网页的具体内容吗",
+      "跨境办公环境下如何兼顾网络访问效率与数据安全"
+    ],
+    "searchIntent": "厘清代理传输链路上的加密与可见性边界，指导研发与办公用户保护敏感凭据、工作代码与个人隐私"
+  },
+  {
+    "url": "/insights/industry-cost-structure-and-supply-analysis/",
+    "title": "跨境代理行业成本结构与市场供给分析：从物理带宽到运维门槛的底层拆解",
+    "category": "insights",
+    "primaryKeyword": "机场行业成本结构",
+    "secondaryKeywords": [
+      "跨境带宽成本",
+      "IDC机房定价",
+      "机场运营门槛"
+    ],
+    "longTailKeywords": [
+      "运营一个专线机场每个月固定硬件和带宽成本有多高",
+      "为什么同样100G流量不同机场成本差距能达十倍",
+      "机场行业未来供给格局会朝什么方向演变"
+    ],
+    "searchIntent": "从基础设施经济学角度拆解跨境代理服务的真实成本构成，帮助用户理解定价逻辑与辨别不可持续的商业模式"
+  },
+  {
+    "url": "/insights/market-protocol-and-upstream-trends-2027/",
+    "title": "机场行业技术演进与市场变化观察：协议栈升级、上游调整与客户端统一趋势",
+    "category": "insights",
+    "primaryKeyword": "机场行业技术趋势",
+    "secondaryKeywords": [
+      "协议栈演进",
+      "客户端内核统一",
+      "上游链路调整"
+    ],
+    "longTailKeywords": [
+      "2027年主流机场协议和客户端架构发生了哪些变化",
+      "为什么老旧SSR和早期VMess正在被主流服务商淘汰",
+      "上游机房调整对个人用户日常使用有什么实际影响"
+    ],
+    "searchIntent": "梳理跨境网络代理领域的技术迭代脉络与市场变化规律，帮助用户及时更新客户端与认知以适应最新环境"
+  },
+  {
+    "url": "/insights/network-proxy-terminology-and-common-faq/",
+    "title": "专线网络与机场使用高频常见问题合集（FAQ）：概念澄清与实战答疑",
+    "category": "insights",
+    "primaryKeyword": "机场常见问题合集",
+    "secondaryKeywords": [
+      "专线网络FAQ",
+      "代理概念澄清",
+      "新手常见疑问"
+    ],
+    "longTailKeywords": [
+      "开了全局代理为什么国内软件反而变慢甚至打不开",
+      "客户端测速延迟低为什么实际打开网页还是卡",
+      "路由器和电脑同时开代理会冲突吗"
+    ],
+    "searchIntent": "集中澄清代理网络与机场使用中的高频概念误区，为不同阶段用户提供快速准确的百科式答疑入口"
+  },
+  {
+    "url": "/insights/payment-channels-and-privacy-safety-guide/",
+    "title": "机场付款方式、账单安全与个人隐私最小化保护实用指南",
+    "category": "insights",
+    "primaryKeyword": "机场付款方式与隐私",
+    "secondaryKeywords": [
+      "支付渠道风险",
+      "账号隐私隔离",
+      "预付费风控"
+    ],
+    "longTailKeywords": [
+      "购买机场套餐用什么付款方式更安全",
+      "注册机场账号时如何做好个人隐私与密码隔离",
+      "机场支付后没到账或遇到恶意扣费怎么处理"
+    ],
+    "searchIntent": "提供机场订阅消费过程中的支付渠道评估与个人隐私最小化保护方案，降低资金与账号安全风险"
+  },
+  {
+    "url": "/insights/proxy-plan-buying-guide/",
+    "title": "机场套餐结构拆解与选购决策框架：流量周期、并发限制与服务风险识别",
+    "category": "insights",
+    "primaryKeyword": "机场套餐",
+    "secondaryKeywords": [
+      "机场",
+      "机场价格",
+      "机场评测",
+      "专线机场"
+    ],
+    "longTailKeywords": [
+      "机场按月付费和按量付费哪个划算",
+      "买机场需要注意哪些隐藏限制",
+      "如何判断一个机场靠不靠谱"
+    ],
+    "searchIntent": "提供一套客观、可量化的机场套餐评估与避坑方法论，帮助用户根据自身用量与风险承受力做决策。"
+  },
+  {
+    "url": "/insights/service-risk-and-outage-contingency-guide/",
+    "title": "机场服务风险识别、突发跑路预警与高可用冗余应急预案",
+    "category": "insights",
+    "primaryKeyword": "机场服务风险应对",
+    "secondaryKeywords": [
+      "机场跑路预警",
+      "订阅中断应急",
+      "异构备用线路"
+    ],
+    "longTailKeywords": [
+      "主力机场突然全部节点超时失联了怎么办",
+      "有哪些早期信号说明一家机场可能快要停服了",
+      "如何低成本搭建不断网的双机场冗余备用方案"
+    ],
+    "searchIntent": "帮助用户提前识别机场运营中断风险，并建立低成本、可快速切换的本地高可用应急备份体系"
+  },
+  {
+    "url": "/insights/systematic-proxy-troubleshooting-handbook/",
+    "title": "代理故障系统性排查手册：断连、部分网页打不开、SSL 报错与高延迟诊断流",
+    "category": "insights",
+    "primaryKeyword": "代理故障排查手册",
+    "secondaryKeywords": [
+      "代理断连排查",
+      "DNS故障定位",
+      "SSL证书报错"
+    ],
+    "longTailKeywords": [
+      "代理连上了但全部网页打不开怎么一步步排查",
+      "为什么只有部分海外网站报错证书错误或连接重置",
+      "如何通过Clash Connections面板定位分流与超时故障"
+    ],
+    "searchIntent": "提供结构化的代理网络故障诊断流程，帮助用户脱离盲目重启软件，在几分钟内精准定位问题出在本地、DNS还是节点端"
+  },
+  {
+    "url": "/knowledge/dns-doh-fakeip-leak-prevention/",
+    "title": "代理环境下的 DNS 机制解析：DoH/DoT 加密解析、Fake-IP 原理与 DNS 泄漏防护",
+    "category": "knowledge",
+    "primaryKeyword": "DNS",
+    "secondaryKeywords": [
+      "Fake-IP",
+      "DoH",
+      "DNS泄漏",
+      "网络知识"
+    ],
+    "longTailKeywords": [
+      "Clash的Fake-IP和Redir-Host有什么区别",
+      "如何检测和防止DNS泄漏",
+      "代理软件里nameserver和fallback怎么配合"
+    ],
+    "searchIntent": "彻底搞懂代理客户端中 DNS 的解析顺序、加密协议选择与 Fake-IP 防泄漏机制。"
+  },
+  {
+    "url": "/knowledge/hysteria2-quic-brutal-congestion/",
+    "title": "Hysteria2 协议原理与性能边界：QUIC 传输、Brutal 拥塞控制及 UDP QoS 限制",
+    "category": "knowledge",
+    "primaryKeyword": "Hysteria2",
+    "secondaryKeywords": [
+      "QUIC",
+      "Brutal拥塞控制",
+      "UDP QoS",
+      "网络协议"
+    ],
+    "longTailKeywords": [
+      "Hysteria2为什么能无视丢包跑满网速",
+      "Hysteria2在哪些情况下会断流或变慢",
+      "Hysteria2和TUIC有什么区别"
+    ],
+    "searchIntent": "深入理解 Hysteria2 协议基于 QUIC 与 Brutal 算法的弱网加速原理，以及何时该使用或避开它。"
+  },
+  {
+    "url": "/knowledge/ip-address-residential-vs-datacenter/",
+    "title": "代理落地 IP 属性深度科普：数据中心 IP、住宅 IP（家宽）、原生 IP 与风控机制",
+    "category": "knowledge",
+    "primaryKeyword": "住宅IP",
+    "secondaryKeywords": [
+      "原生IP",
+      "数据中心IP",
+      "IP纯净度",
+      "网络知识"
+    ],
+    "longTailKeywords": [
+      "什么是原生IP和广播IP有什么区别",
+      "为什么用机房IP访问AI或流媒体容易被封",
+      "怎么查询一个代理IP是家宽还是机房IP"
+    ],
+    "searchIntent": "厘清机场行业中常见的原生 IP、广播 IP、ISP 与住宅 IP 概念，理解目标网站风控与 IP 类型的真实关系。"
+  },
+  {
+    "url": "/knowledge/proxy-protocols-comparison/",
+    "title": "Shadowsocks、Trojan、VLESS 与 Hysteria2 协议架构演进与传输特性对比",
+    "category": "knowledge",
+    "primaryKeyword": "网络协议",
+    "secondaryKeywords": [
+      "Shadowsocks",
+      "Trojan",
+      "VLESS",
+      "Hysteria2"
+    ],
+    "longTailKeywords": [
+      "VLESS和Trojan哪个更好用",
+      "Hysteria2为什么在丢包环境下很快",
+      "Shadowsocks 2022和老版本有什么区别"
+    ],
+    "searchIntent": "全面对比 Shadowsocks、Trojan、VLESS 与 Hysteria2 的底层原理与实际优劣，指导节点协议选择。"
+  },
+  {
+    "url": "/knowledge/shadowsocks-protocol-principles/",
+    "title": "Shadowsocks 协议技术原理演进：从流加密漏洞到 AEAD 与 Shadowsocks 2022（SIP022）",
+    "category": "knowledge",
+    "primaryKeyword": "Shadowsocks",
+    "secondaryKeywords": [
+      "Shadowsocks 2022",
+      "AEAD",
+      "SIP022",
+      "代理协议"
+    ],
+    "longTailKeywords": [
+      "Shadowsocks 2022和传统SS有什么区别",
+      "为什么Shadowsocks在专线机场依然是主流",
+      "Shadowsocks的AEAD加密是怎么防止篡改的"
+    ],
+    "searchIntent": "理解 Shadowsocks 协议的加密演进、抗探测局限性，以及为何它在专线中转与公网直连中表现截然不同。"
+  },
+  {
+    "url": "/knowledge/split-routing-geosite-geoip-rules/",
+    "title": "代理分流路由规则原理：GeoSite、GeoIP 匹配优先级与 no-resolve 避坑指南",
+    "category": "knowledge",
+    "primaryKeyword": "分流路由",
+    "secondaryKeywords": [
+      "GeoSite",
+      "GeoIP",
+      "no-resolve",
+      "规则配置"
+    ],
+    "longTailKeywords": [
+      "Clash分流规则IP-CIDR为什么要加no-resolve",
+      "GeoSite和Rule-Set有什么区别",
+      "为什么配置了国内直连规则还是走了代理"
+    ],
+    "searchIntent": "掌握现代代理客户端分流规则的匹配顺序与底层触发逻辑，写出高效且不泄漏的自定义分流策略。"
+  },
+  {
+    "url": "/knowledge/trojan-tls-camouflage-mechanism/",
+    "title": "Trojan 协议伪装机制解析：TLS 1.3 通道复用、Fallback 回落与特征边界",
+    "category": "knowledge",
+    "primaryKeyword": "Trojan",
+    "secondaryKeywords": [
+      "TLS伪装",
+      "Fallback回落",
+      "代理协议",
+      "网络协议"
+    ],
+    "longTailKeywords": [
+      "Trojan协议是怎么防封锁的",
+      "Trojan的回落Fallback机制是什么意思",
+      "Trojan和VLESS哪个更适合直连"
+    ],
+    "searchIntent": "理解 Trojan 协议的 TLS 伪装原理、回落机制及在现代网络环境下的优缺点。"
+  },
+  {
+    "url": "/knowledge/tun-mode-virtual-nic-principles/",
+    "title": "TUN 模式与虚拟网卡底层原理：三层流量接管、协议栈差异与系统代理对比",
+    "category": "knowledge",
+    "primaryKeyword": "TUN模式",
+    "secondaryKeywords": [
+      "虚拟网卡",
+      "系统代理",
+      "gvisor",
+      "网络知识"
+    ],
+    "longTailKeywords": [
+      "Clash开启TUN模式有什么作用",
+      "TUN模式里的system和gvisor协议栈选哪个",
+      "开启TUN模式后无法连接公司VPN怎么办"
+    ],
+    "searchIntent": "理解 TUN 虚拟网卡在操作系统网络层的作用机制、协议栈选择及常见路由冲突解决方法。"
+  },
+  {
+    "url": "/knowledge/vless-reality-xtls-architecture/",
+    "title": "VLESS 与 Reality / XTLS-Vision 架构解析：无状态传输、消除嵌套 TLS 与免域名伪装",
+    "category": "knowledge",
+    "primaryKeyword": "VLESS",
+    "secondaryKeywords": [
+      "Reality",
+      "XTLS-Vision",
+      "Xray-core",
+      "网络协议"
+    ],
+    "longTailKeywords": [
+      "VLESS Reality为什么不需要买域名",
+      "XTLS-Vision解决了什么问题",
+      "VLESS和VMess有什么区别"
+    ],
+    "searchIntent": "掌握 VLESS 协议与 Vision/Reality 组合的技术原理，理解其在公网直连抗干扰场景中的工程优势。"
+  },
+  {
+    "url": "/providers/iepl-dedicated-provider-profile-benchmark/",
+    "title": "IEPL 专线型机场品牌观察档案与能力基准：结构、SLA 与成本边界",
+    "category": "providers",
+    "primaryKeyword": "IEPL专线机场档案",
+    "secondaryKeywords": [
+      "IEPL专线机场",
+      "高端专线机场特征",
+      "专线机场套餐结构"
+    ],
+    "longTailKeywords": [
+      "IEPL专线机场的典型套餐和价格结构是什么",
+      "如何核实一家机场是否真的使用了IEPL专线",
+      "IEPL专线机场适合哪些高频用户群体"
+    ],
+    "searchIntent": "提供 IEPL 专线型机场服务商的标准化观察档案与能力基准，帮助用户判断专线服务是否匹配自身需求及如何核实真实性"
+  },
+  {
+    "url": "/providers/low-cost-direct-vs-premium-iepl-comparison/",
+    "title": "低价直连机场与高端专线机场全面对比：从基础设施成本到长期使用价值",
+    "category": "providers",
+    "primaryKeyword": "直连与专线机场对比",
+    "secondaryKeywords": [
+      "低价直连机场",
+      "高端专线机场",
+      "机场基础设施差异"
+    ],
+    "longTailKeywords": [
+      "几块钱的直连机场和几十块的专线机场到底差在哪里",
+      "什么时候有必要从直连机场升级到IEPL专线机场",
+      "低价直连机场长期使用有哪些潜在风险"
+    ],
+    "searchIntent": "深入对比低价直连型与高端专线型机场的成本结构与体验边界，帮助用户根据预算与场景决定是否需要升级专线"
+  },
+  {
+    "url": "/providers/provider-architecture-directory-guide/",
+    "title": "机场品牌名录与服务商定位分类指南：基础设施架构、门槛与档案标准",
+    "category": "providers",
+    "primaryKeyword": "机场品牌名录",
+    "secondaryKeywords": [
+      "机场服务商分类",
+      "专线机场与中转机场区别",
+      "机场品牌档案标准"
+    ],
+    "longTailKeywords": [
+      "机场品牌有哪些主要架构类型",
+      "如何根据基础设施分辨机场服务商定位",
+      "机场品牌名录应该重点记录哪些核实字段"
+    ],
+    "searchIntent": "建立机场服务商的系统化分类框架，帮助用户从底层基础设施与信息披露维度识别不同定位的机场品牌"
+  },
+  {
+    "url": "/providers/provider-evaluation-methodology/",
+    "title": "机场服务深度评测方法论：晚高峰稳定性、并发、解锁与真实速率测试标准",
+    "category": "providers",
+    "primaryKeyword": "机场服务评测标准",
+    "secondaryKeywords": [
+      "机场测速方法",
+      "晚高峰稳定性测试",
+      "机场评测指标体系"
+    ],
+    "longTailKeywords": [
+      "如何科学测试一个机场晚高峰的真实网络质量",
+      "为什么只看单次测速图不能代表机场真实水平",
+      "机场评测中的单线程和多线程测速有什么区别"
+    ],
+    "searchIntent": "提供一套标准化的机场服务测评方法与指标解读指南，帮助用户识别虚假营销测速图并自行完成客观验证"
+  },
+  {
+    "url": "/providers/provider-information-verification-checklist/",
+    "title": "机场品牌资料核实清单：官网真伪辨别、ASN 归属、审计条款与信息分级标准",
+    "category": "providers",
+    "primaryKeyword": "机场品牌资料核实",
+    "secondaryKeywords": [
+      "机场官网真伪辨别",
+      "ASN归属查询",
+      "机场信息分级标准"
+    ],
+    "longTailKeywords": [
+      "怎么验证一家机场官网是不是假冒钓鱼网站",
+      "如何通过ASN查询核实机场是不是真专线",
+      "阅读机场评测时如何区分官方宣传和实测数据"
+    ],
+    "searchIntent": "提供可实操的机场服务商资料核实清单与信息可信度分级标准，帮助用户独立排查虚假宣传与仿冒风险"
+  },
+  {
+    "url": "/providers/provider-plan-pricing-and-billing-models/",
+    "title": "机场套餐价格与计费模型拆解：月付、按量、重置周期与隐性倍率核算",
+    "category": "providers",
+    "primaryKeyword": "机场套餐价格分析",
+    "secondaryKeywords": [
+      "机场计费模型",
+      "流量倍率核算",
+      "按量付费机场"
+    ],
+    "longTailKeywords": [
+      "机场套餐怎么算真实单GB价格最划算",
+      "月付机场和不限时按量机场分别适合什么人",
+      "购买机场套餐时有哪些隐性倍率与重置坑"
+    ],
+    "searchIntent": "解析机场服务商常见的套餐定价结构与计费规则，帮助用户核算真实有效流量成本并规避预付费风险"
+  },
+  {
+    "url": "/providers/provider-updates-and-domain-tracking/",
+    "title": "机场动态追踪指南：节点变更、协议升级、域名迁移与稳定性监测方法",
+    "category": "providers",
+    "primaryKeyword": "机场动态追踪方法",
+    "secondaryKeywords": [
+      "机场域名迁移",
+      "节点变更监测",
+      "机场跑路前兆"
+    ],
+    "longTailKeywords": [
+      "如何判断机场是不是偷偷把专线换成了直连",
+      "机场官网打不开或域名迁移时怎么验证真伪",
+      "如何通过订阅日志追踪机场日常运维稳定性"
+    ],
+    "searchIntent": "提供机场服务商日常运维动态的观测与追踪方法，帮助用户及时发现节点降级、域名变更及潜在停服风险"
+  },
+  {
+    "url": "/providers/relay-cost-effective-provider-benchmark/",
+    "title": "公网中转型高性价比机场架构观察与对比分析：单线入口、三网 BGP 与混合中转",
+    "category": "providers",
+    "primaryKeyword": "公网中转机场观察",
+    "secondaryKeywords": [
+      "三网BGP中转机场",
+      "高性价比机场架构",
+      "单线中转与BGP中转对比"
+    ],
+    "longTailKeywords": [
+      "公网中转机场和IEPL专线机场差距有多大",
+      "为什么三网BGP入口对中转机场如此重要",
+      "高性价比公网中转机场适合哪些日常使用场景"
+    ],
+    "searchIntent": "解析公网中转型机场的细分架构差异与性价比边界，帮助预算敏感或大流量需求用户做出合理选择"
+  },
+  {
+    "url": "/technology/bgp-anycast-routing-principles/",
+    "title": "多线 BGP 路由调度原理：自治系统公告、三网协同与跨境选路机制",
+    "category": "technology",
+    "primaryKeyword": "BGP线路",
+    "secondaryKeywords": [
+      "机场线路",
+      "中转线路",
+      "路由调度",
+      "网络延迟"
+    ],
+    "longTailKeywords": [
+      "机场说的三网BGP是什么意思",
+      "BGP入口为什么能解决跨网慢的问题",
+      "单线入口和BGP入口有什么区别"
+    ],
+    "searchIntent": "理解 BGP 协议的基本工作原理，以及为何机场国内入口常强调多线 BGP 接入。"
+  },
+  {
+    "url": "/technology/cross-border-network-routing-paths/",
+    "title": "跨境网络去回程路由与 ASN 互联调度机制：对称路由、绕路识别与 IXP 价值",
+    "category": "technology",
+    "primaryKeyword": "路由调度",
+    "secondaryKeywords": [
+      "去回程路由",
+      "ASN",
+      "IXP",
+      "BGP线路"
+    ],
+    "longTailKeywords": [
+      "什么是去程路由和回程路由不一致",
+      "为什么香港节点访问日本网站会绕道美国",
+      "IXP互联网交换中心对代理落地有什么用"
+    ],
+    "searchIntent": "理解跨境网络中的非对称路由、绕路机制与海外机房互联结构，学会用路由追踪工具识别劣质绕行节点。"
+  },
+  {
+    "url": "/technology/direct-connection-routing-analysis/",
+    "title": "公网直连线路与三大运营商国际出口特性分析：163、CN2 GIA、AS9929 与 CMIN2 对比",
+    "category": "technology",
+    "primaryKeyword": "直连线路",
+    "secondaryKeywords": [
+      "CN2 GIA",
+      "AS9929",
+      "CMIN2",
+      "机场线路"
+    ],
+    "longTailKeywords": [
+      "直连线路和精品优化直连有什么区别",
+      "电信163和CN2 GIA在晚高峰差多少",
+      "移动宽带用什么直连线路比较好"
+    ],
+    "searchIntent": "理解中国大陆三大运营商不同等级国际出口的技术差异，判断直连线路在自身宽带下的可用性。"
+  },
+  {
+    "url": "/technology/iepl-vs-iplc-architecture/",
+    "title": "IEPL 与 IPLC 国际专线架构解析：二层以太网、物理通道与跨境传输差异",
+    "category": "technology",
+    "primaryKeyword": "IEPL机场",
+    "secondaryKeywords": [
+      "IPLC机场",
+      "专线机场",
+      "国际专线",
+      "机场线路"
+    ],
+    "longTailKeywords": [
+      "IEPL和IPLC有什么区别",
+      "IEPL专线为什么比公网直连稳定",
+      "机场标注IEPL专线如何辨别"
+    ],
+    "searchIntent": "理解 IEPL 与 IPLC 两种国际专线在底层传输、成本结构及代理服务中的实际差异。"
+  },
+  {
+    "url": "/technology/latency-and-packet-loss-diagnosis/",
+    "title": "代理节点高延迟与丢包定位手册：RTT 构成、TCP 重传与 QoS 限速排查",
+    "category": "technology",
+    "primaryKeyword": "网络延迟",
+    "secondaryKeywords": [
+      "机场测速",
+      "丢包",
+      "网络拥堵",
+      "机场线路"
+    ],
+    "longTailKeywords": [
+      "机场节点延迟低为什么还是很慢",
+      "怎么判断是本地网络丢包还是节点丢包",
+      "Ping延迟和实际网页打开速度的关系"
+    ],
+    "searchIntent": "学会科学分析代理节点的延迟与丢包数据，准确区分客户端测速指标与真实可用性。"
+  },
+  {
+    "url": "/technology/network-congestion-peak-hour-mechanism/",
+    "title": "晚高峰跨境网络拥堵形成机制：国际出口队列饱和、Bufferbloat 与带宽争抢解析",
+    "category": "technology",
+    "primaryKeyword": "网络拥堵",
+    "secondaryKeywords": [
+      "晚高峰",
+      "国际出口",
+      "网络延迟",
+      "丢包"
+    ],
+    "longTailKeywords": [
+      "为什么晚上八点半之后机场网速变慢",
+      "什么是国际出口拥堵和Bufferbloat",
+      "晚高峰卡顿怎么区分是出口拥堵还是节点超卖"
+    ],
+    "searchIntent": "理解跨境网络在晚高峰集中恶化的底层物理与队列机制，学会区分公网出口拥堵与服务商节点过载。"
+  },
+  {
+    "url": "/technology/packet-loss-and-jitter-troubleshooting/",
+    "title": "跨境链路丢包与抖动深度排查：从 ICMP 限速误判到 TCP 重传、UDP QoS 识别",
+    "category": "technology",
+    "primaryKeyword": "丢包",
+    "secondaryKeywords": [
+      "网络抖动",
+      "MTR",
+      "TCP重传",
+      "QoS限速"
+    ],
+    "longTailKeywords": [
+      "MTR测出中间节点丢包是不是线路坏了",
+      "跨境网络丢包1%对网速有多大影响",
+      "如何排查UDP协议被运营商QoS限速"
+    ],
+    "searchIntent": "学会使用 MTR、路由追踪与协议对照测试准确识别真实丢包，避免对网络诊断结果产生误判。"
+  },
+  {
+    "url": "/technology/relay-vs-direct-routing/",
+    "title": "中转转发与公网直连链路对比：跨境入口架构、稳定性与成本结构分析",
+    "category": "technology",
+    "primaryKeyword": "中转线路",
+    "secondaryKeywords": [
+      "机场线路",
+      "直连线路",
+      "IEPL机场",
+      "网络延迟"
+    ],
+    "longTailKeywords": [
+      "机场中转和直连有什么区别",
+      "为什么直连节点晚上会卡顿",
+      "隧道中转和端口转发的区别"
+    ],
+    "searchIntent": "对比直连与中转两种机场主流线路架构，了解各自原理、优势及晚高峰表现差异。"
+  },
+  {
+    "url": "/technology/traffic-multiplier-billing-model/",
+    "title": "机场流量倍率计费模型拆解：专线带宽成本、倍率换算与套餐真实单价评估",
+    "category": "technology",
+    "primaryKeyword": "机场流量倍率",
+    "secondaryKeywords": [
+      "机场套餐",
+      "机场价格",
+      "IEPL机场",
+      "专线机场"
+    ],
+    "longTailKeywords": [
+      "机场节点后面的2x倍率是什么意思",
+      "为什么专线节点流量倍率这么高",
+      "机场套餐真实流量怎么计算"
+    ],
+    "searchIntent": "弄懂机场节点倍率的扣费方式、背后的带宽成本逻辑，以及如何计算套餐的真实性价比。"
+  },
+  {
+    "url": "/use-cases/ai-development-and-research-network/",
+    "title": "AI 科研与交互式开发网络需求分析：长连接稳定性、IP 纯净度与固定出口策略",
+    "category": "use-cases",
+    "primaryKeyword": "AI工具网络",
+    "secondaryKeywords": [
+      "AI开发代理",
+      "长连接稳定性",
+      "IP纯净度",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "为什么用AI对话经常中途断流报错",
+      "AI编程工具需要什么样的代理线路和客户端设置",
+      "怎么防止因为节点切换导致AI账号触发风控"
+    ],
+    "searchIntent": "明确 AI 科研、代码补全与 API 调用场景对网络的核心技术要求，掌握防断流与防风控的客户端配置方法。"
+  },
+  {
+    "url": "/use-cases/cross-border-office-collaboration/",
+    "title": "跨境办公与视频会议网络优化指南：低抖动传输、SaaS 鉴权稳定与企业 VPN 共存",
+    "category": "use-cases",
+    "primaryKeyword": "跨境办公",
+    "secondaryKeywords": [
+      "视频会议网络",
+      "SaaS访问",
+      "企业VPN共存",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "跨国视频会议卡顿破音怎么排查网络",
+      "开着公司内网VPN怎么同时使用代理工具",
+      "跨境办公用什么线路和协议最稳"
+    ],
+    "searchIntent": "解决跨境远程办公中视频会议卡顿、SaaS 频繁掉登录以及公司内网 VPN 与代理工具冲突的实际问题。"
+  },
+  {
+    "url": "/use-cases/developer-cli-and-container-proxy-workflow/",
+    "title": "开发者命令行与容器代理工作流：终端环境变量、Docker 拉取与 WSL2 镜像网络",
+    "category": "use-cases",
+    "primaryKeyword": "开发者代理配置",
+    "secondaryKeywords": [
+      "Docker代理",
+      "WSL2代理",
+      "终端代理",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "Docker pull拉取镜像怎么走代理",
+      "Windows WSL2怎么共享Clash代理",
+      "PowerShell和Bash怎么一键开关终端代理"
+    ],
+    "searchIntent": "解决开发者在终端 CLI、包管理器、Docker 容器与 WSL2 子系统中访问海外仓库和镜像的网络配置难题。"
+  },
+  {
+    "url": "/use-cases/mobile-roaming-and-5g-stability/",
+    "title": "移动端漫游与 5G 切换网络研究：防断流重连、低功耗协议选择与 App 分流",
+    "category": "use-cases",
+    "primaryKeyword": "移动端代理",
+    "secondaryKeywords": [
+      "5G漫游",
+      "手机续航",
+      "断线重连",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "手机从Wi-Fi切到5G代理断网怎么解决",
+      "手机用什么代理协议最省电不发热",
+      "移动端代理怎么配置才能又稳又省流"
+    ],
+    "searchIntent": "解决手机端日常外出漫游、跨网切换时的断流与高耗电问题，提升移动端代理的长期可用性。"
+  },
+  {
+    "url": "/use-cases/monthly-data-usage-planning-guide/",
+    "title": "不同工作负载下的月度代理流量规划指南：真实用量测算与倍率优化模型",
+    "category": "use-cases",
+    "primaryKeyword": "流量规划",
+    "secondaryKeywords": [
+      "月度流量",
+      "机场套餐",
+      "流量倍率",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "每个月100G机场流量够用吗",
+      "普通上班族和程序员一个月用多少代理流量",
+      "为什么流量没看视频也莫名其妙少了很多"
+    ],
+    "searchIntent": "科学估算自己每月的真实代理流量需求，识别隐性偷跑流量的源头，合理匹配套餐档位。"
+  },
+  {
+    "url": "/use-cases/multi-device-and-home-gateway-setup/",
+    "title": "多设备协同与家庭网络代理架构：并发 IP 限制原理、局域网共享与软路由选型",
+    "category": "use-cases",
+    "primaryKeyword": "多设备代理",
+    "secondaryKeywords": [
+      "并发IP限制",
+      "局域网共享",
+      "软路由网关",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "机场套餐限制3个设备是怎么统计的",
+      "家里多台设备怎么共享一个机场账号不超限",
+      "软路由透明代理和每台设备单独装客户端哪个好"
+    ],
+    "searchIntent": "搞懂服务商的设备与 IP 并发限制机制，合理规划家庭与多终端设备的接入架构。"
+  },
+  {
+    "url": "/use-cases/remote-work-ssh-and-git-sessions/",
+    "title": "远程运维与 SSH / Git / 远程桌面网络研究：会话保活、低抖动与终端接管",
+    "category": "use-cases",
+    "primaryKeyword": "远程办公网络",
+    "secondaryKeywords": [
+      "SSH代理",
+      "Git加速",
+      "远程桌面",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "SSH连接海外服务器老是自动断开怎么解决",
+      "Git pull和push走代理怎么配置最稳定",
+      "远程桌面卡顿和延迟抖动有什么关系"
+    ],
+    "searchIntent": "解决远程开发运维中 SSH 频繁断开、Git 同步超时以及远程桌面输入延迟等实际网络痛点。"
+  },
+  {
+    "url": "/use-cases/streaming-cdn-and-dns-unlock-analysis/",
+    "title": "高清流媒体网络传输原理：4K HDR 码率核算、ABR 自适应缓冲与低倍率分流策略",
+    "category": "use-cases",
+    "primaryKeyword": "流媒体网络",
+    "secondaryKeywords": [
+      "4K码率",
+      "CDN调度",
+      "流量规划",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "看4K视频每小时消耗多少机场流量",
+      "为什么网速很快但YouTube依然只缓冲360P",
+      "流媒体分流怎么设置才不浪费专线流量"
+    ],
+    "searchIntent": "理解流媒体传输与 CDN 调度机制，学会合理估算流量并配置低倍率专属分流策略。"
+  }
+]
