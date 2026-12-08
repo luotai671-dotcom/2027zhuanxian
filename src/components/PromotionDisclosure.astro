@@ -1,0 +1,29 @@
+---
+import { Info } from 'lucide-astro';
+
+export interface Props {
+  compact?: boolean;
+  customText?: string;
+}
+
+const {
+  compact = false,
+  customText = '本站排行榜包含编辑推荐和商业合作信息。部分链接属于商业推广链接，用户通过这些链接注册或购买时，本站可能获得佣金或合作收益。商业合作关系不等同于独立性能认证，具体套餐、线路及优惠以品牌官方页面为准。',
+} = Astro.props;
+---
+
+<aside
+  class:list={[
+    'rounded-xl border border-amber-500/30 bg-amber-50/70 text-stone-700 dark:border-amber-400/25 dark:bg-amber-950/20 dark:text-stone-300',
+    compact ? 'px-3.5 py-2.5 text-xs leading-relaxed' : 'p-4 text-xs sm:text-sm leading-relaxed',
+  ]}
+  aria-label="商业推广与资料核实说明"
+>
+  <div class="flex items-start gap-2.5">
+    <Info class="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+    <div>
+      <span class="font-semibold text-amber-900 dark:text-amber-200">商业推广与客观披露：</span>
+      <span>{customText}</span>
+    </div>
+  </div>
+</aside>

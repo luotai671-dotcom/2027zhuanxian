@@ -1,0 +1,141 @@
+---
+import { ArrowRight } from 'lucide-astro';
+import { ALL_BRANDS, getBrandProfileUrl, getBrandReviewUrl } from '@/utils/services';
+import BrandCard from './BrandCard.astro';
+import PromotionDisclosure from './PromotionDisclosure.astro';
+
+export interface Props {
+  limit?: number;
+  showTable?: boolean;
+  title?: string;
+  subtitle?: string;
+}
+
+const {
+  limit = 10,
+  showTable = true,
+  title = '2027 机场品牌观察排行榜',
+  subtitle = '严格按固定 rank 静态排序：第 1 名闪电鼠固定主推，第 2–7 名固定排序，第 8–23 名固定观察序列。',
+} = Astro.props;
+
+const featuredBrand = ALL_BRANDS.find((b) => b.rank === 1);
+const topBrands = ALL_BRANDS.filter((b) => b.rank >= 2 && b.rank <= limit);
+---
+
+<section class="space-y-6" aria-labelledby="brand-ranking-heading">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h2 id="brand-ranking-heading" class="text-xl font-bold text-[#0f2942] sm:text-2xl dark:text-stone-100">
+        {title}
+      </h2>
+      <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">{subtitle}</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3 text-sm">
+      <a
+        href="/compare/"
+        class="inline-flex items-center gap-1 font-semibold text-[#1d4ed8] hover:underline dark:text-teal-300"
+      >
+        横向对比工具 <ArrowRight class="h-4 w-4" />
+      </a>
+      <a
+        href="/brands/"
+        class="inline-flex items-center gap-1 font-semibold text-[#0f2942] hover:underline dark:text-stone-200"
+      >
+        全部 23 家名录 <ArrowRight class="h-4 w-4" />
+      </a>
+    </div>
+  </div>
+
+  <PromotionDisclosure />
+
+  {featuredBrand && (
+    <div>
+      <div class="mb-2 text-xs font-bold uppercase tracking-wider text-[#0d9488]">
+        第 1 名 · 固定主推品牌
+      </div>
+      <BrandCard brand={featuredBrand} variant="featured" />
+    </div>
+  )}
+
+  <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    {topBrands.map((brand) => (
+      <BrandCard brand={brand} variant="standard" />
+    ))}
+  </div>
+
+  {showTable && (
+    <div class="research-card overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/60 px-5 py-3.5">
+        <h3 class="text-sm font-bold text-[#0f2942] dark:text-stone-100">
+          全部 23 家机场品牌总表（第 1–23 名固定序列）
+        </h3>
+        <span class="text-xs text-stone-500 dark:text-stone-400">
+          数据统一读取自 services.json
+        </span>
+      </div>
+      <div class="table-scroll">
+        <table class="w-full min-w-[760px] text-left text-xs sm:text-sm">
+          <thead class="border-b border-[var(--border-subtle)] bg-stone-100/70 text-stone-700 dark:bg-stone-900/60 dark:text-stone-300">
+            <tr>
+              <th class="px-4 py-3 font-semibold">排名</th>
+              <th class="px-4 py-3 font-semibold">品牌名称</th>
+              <th class="px-4 py-3 font-semibold">起步价格</th>
+              <th class="px-4 py-3 font-semibold">已提供线路</th>
+              <th class="px-4 py-3 font-semibold">协议</th>
+              <th class="px-4 py-3 font-semibold">优惠码</th>
+              <th class="px-4 py-3 font-semibold">档案与评测</th>
+              <th class="px-4 py-3 font-semibold text-right">官网</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border-subtle)]">
+            {ALL_BRANDS.map((brand) => (
+              <tr class="hover:bg-stone-50/80 dark:hover:bg-stone-900/40">
+                <td class="px-4 py-3 font-bold text-[#0f2942] dark:text-teal-300">
+                  #{brand.rank}
+                </td>
+                <td class="px-4 py-3 font-semibold text-[#0f2942] dark:text-stone-100">
+                  <a href={getBrandProfileUrl(brand.id)} class="hover:text-[#1d4ed8] hover:underline">
+                    {brand.name}
+                  </a>
+                </td>
+                <td class="px-4 py-3 font-medium">{brand.starting_price}</td>
+                <td class="px-4 py-3 text-stone-600 dark:text-stone-300">{brand.line_type}</td>
+                <td class="px-4 py-3 text-stone-600 dark:text-stone-300">{brand.protocol}</td>
+                <td class="px-4 py-3">
+                  {brand.coupon_code ? (
+                    <code class="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-xs text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">
+                      {brand.coupon_code}
+                    </code>
+                  ) : (
+                    <span class="text-stone-400">暂无</span>
+                  )}
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex items-center gap-2 text-xs">
+                    <a href={getBrandProfileUrl(brand.id)} class="text-[#1d4ed8] hover:underline dark:text-blue-400">
+                      档案
+                    </a>
+                    <span class="text-stone-300 dark:text-stone-600">|</span>
+                    <a href={getBrandReviewUrl(brand.id)} class="text-[#0d9488] hover:underline">
+                      评测
+                    </a>
+                  </div>
+                </td>
+                <td class="px-4 py-3 text-right">
+                  <a
+                    href={brand.official_url}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                    class="inline-flex items-center gap-1 rounded-md bg-[#0f2942] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#1d4ed8] dark:bg-[#1d4ed8]"
+                  >
+                    访问
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )}
+</section>

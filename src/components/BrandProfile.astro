@@ -1,0 +1,106 @@
+---
+import { ExternalLink, ShieldAlert, CheckCircle2, Clock } from 'lucide-astro';
+import type { BrandService } from '@/utils/services';
+import { getBrandReviewUrl } from '@/utils/services';
+
+export interface Props {
+  brand: BrandService;
+}
+
+const { brand } = Astro.props;
+const hasCoupon = Boolean(brand.coupon_code && brand.coupon_code.trim().length > 0);
+---
+
+<section class="research-card p-6 space-y-5" aria-label={`${brand.name} 品牌结构化资料卡片`}>
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center rounded-md bg-[#0f2942] px-2.5 py-0.5 text-xs font-bold text-white dark:bg-[#1d4ed8]">
+          排行榜第 {brand.rank} 名
+        </span>
+        {brand.featured && (
+          <span class="inline-flex items-center rounded-md bg-[#0d9488]/15 px-2.5 py-0.5 text-xs font-bold text-[#0d9488] dark:text-teal-300">
+            固定主推品牌
+          </span>
+        )}
+      </div>
+      <h2 class="mt-2 text-xl font-bold text-[#0f2942] dark:text-stone-100">
+        {brand.name} — 基础资料档案卡
+      </h2>
+    </div>
+    <div class="text-xs text-stone-500 dark:text-stone-400 flex items-center gap-1.5">
+      <Clock class="h-3.5 w-3.5" />
+      <span>数据更新：{brand.updated_at}</span>
+    </div>
+  </div>
+
+  <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 text-sm">
+    <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)]/60 p-3.5">
+      <dt class="text-xs text-stone-500 dark:text-stone-400">公开起步价格</dt>
+      <dd class="mt-1 font-bold text-[#0f2942] dark:text-teal-300">{brand.starting_price}</dd>
+    </div>
+    <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)]/60 p-3.5">
+      <dt class="text-xs text-stone-500 dark:text-stone-400">已提供线路类型</dt>
+      <dd class="mt-1 font-bold text-[#0f2942] dark:text-stone-100">{brand.line_type}</dd>
+    </div>
+    <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)]/60 p-3.5">
+      <dt class="text-xs text-stone-500 dark:text-stone-400">支持代理协议</dt>
+      <dd class="mt-1 font-bold text-[#0f2942] dark:text-stone-100">{brand.protocol}</dd>
+    </div>
+    <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)]/60 p-3.5">
+      <dt class="text-xs text-stone-500 dark:text-stone-400">专属邀请码</dt>
+      <dd class="mt-1 font-mono font-semibold text-[#0f2942] dark:text-stone-200">{brand.invite_code}</dd>
+    </div>
+    <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)]/60 p-3.5">
+      <dt class="text-xs text-stone-500 dark:text-stone-400">公开优惠码</dt>
+      <dd class="mt-1 font-semibold">
+        {hasCoupon ? (
+          <code class="rounded bg-amber-100 px-2 py-0.5 font-mono text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">
+            {brand.coupon_code}
+          </code>
+        ) : (
+          <span class="text-stone-500 dark:text-stone-400 font-normal">暂无公开优惠码</span>
+        )}
+      </dd>
+    </div>
+    <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)]/60 p-3.5">
+      <dt class="text-xs text-stone-500 dark:text-stone-400">流量 / 设备 / 实测状态</dt>
+      <dd class="mt-1 text-xs font-medium text-amber-700 dark:text-amber-300">待核实 / 待实测</dd>
+    </div>
+  </dl>
+
+  <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)]/40 p-4 text-xs sm:text-sm space-y-2">
+    <div class="flex items-start gap-2">
+      <CheckCircle2 class="mt-0.5 h-4 w-4 shrink-0 text-[#0d9488]" />
+      <span><strong>核实状态说明：</strong>{brand.verification_status}</span>
+    </div>
+    <div class="flex items-start gap-2">
+      <ShieldAlert class="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+      <span><strong>商业推广披露：</strong>{brand.promotion_disclosure}</span>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-3">
+    <a
+      href={brand.official_url}
+      target="_blank"
+      rel="nofollow sponsored noopener noreferrer"
+      class="inline-flex items-center gap-2 rounded-lg bg-[#0d9488] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0f766e]"
+    >
+      前往 {brand.name} 官网（含推广邀请码）
+      <ExternalLink class="h-4 w-4" />
+    </a>
+    <a
+      href={getBrandReviewUrl(brand.id)}
+      class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2.5 text-sm font-semibold text-[#0f2942] transition-colors hover:border-[#1d4ed8]/40 dark:text-stone-100"
+    >
+      查看 {brand.name} 深度评测分析
+    </a>
+    <a
+      href="/compare/"
+      class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2.5 text-sm font-semibold text-stone-700 transition-colors hover:border-[#1d4ed8]/40 dark:text-stone-300"
+    >
+      加入横向对比
+    </a>
+  </div>
+</section>

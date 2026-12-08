@@ -299,5 +299,51 @@ fs.writeFileSync(
 );
 pass('Updated data/article-index.json, data/keyword-map.json, and data/source-verification.json.');
 
+// 6. Verify 23-brand services.json database & routes
+const SERVICES_PATH = path.resolve('src/data/services.json');
+if (!fs.existsSync(SERVICES_PATH)) {
+  fail('Missing src/data/services.json');
+} else {
+  const brands = JSON.parse(fs.readFileSync(SERVICES_PATH, 'utf-8'));
+  const expectedOrder = [
+    'shandianshu', 'dalaoyun', 'liulianyun', 'huanqiuti', 'shenxing', 'yunjiexian', 'jilianyun',
+    'shunyun', 'guangsuyun', 'feiv', 'lingdongyun', 'kunpeng', 'guangnianti', 'langwang',
+    'tiziyun', 'yuntu', 'sujie', 'ermaoyun', 'muguang', 'yinxingren', 'shanyue', 'bianyuanjiedian', 'xingdaomeng',
+  ];
+  if (brands.length !== 23) {
+    fail(`Expected 23 brands in services.json, got ${brands.length}`);
+  } else {
+    const sorted = [...brands].sort((a, b) => a.rank - b.rank);
+    const ids = sorted.map((b) => b.id);
+    const uniqueIds = new Set(ids);
+    if (uniqueIds.size !== 23) fail('Duplicate brand IDs found in services.json');
+    for (let i = 0; i < expectedOrder.length; i++) {
+      if (sorted[i].id !== expectedOrder[i] || sorted[i].rank !== i + 1) {
+        fail(`Rank mismatch at position ${i + 1}: expected ${expectedOrder[i]}, got ${sorted[i].id} (rank ${sorted[i].rank})`);
+      }
+      if (!sorted[i].official_url.includes(sorted[i].invite_code)) {
+        fail(`Brand ${sorted[i].id} official_url missing invite_code ${sorted[i].invite_code}`);
+      }
+      const brandHtml = path.join(DIST_DIR, 'brands', sorted[i].id, 'index.html');
+      const reviewHtml = path.join(DIST_DIR, 'reviews', sorted[i].id, 'index.html');
+      if (!fs.existsSync(brandHtml)) fail(`Missing built brand profile: ${brandHtml}`);
+      if (!fs.existsSync(reviewHtml)) fail(`Missing built brand review: ${reviewHtml}`);
+    }
+    const bestTopics = ['cheap', 'iepl', 'iplc', 'monthly', 'high-end', 'beginner', 'ai', 'streaming', 'multi-device'];
+    for (const topic of bestTopics) {
+      if (!fs.existsSync(path.join(DIST_DIR, 'best', topic, 'index.html'))) {
+        fail(`Missing built /best/${topic}/index.html`);
+      }
+    }
+    if (!fs.existsSync(path.join(DIST_DIR, 'compare', 'index.html'))) {
+      fail('Missing built /compare/index.html');
+    }
+    if (!fs.existsSync(path.join(DIST_DIR, 'brands', 'index.html'))) {
+      fail('Missing built /brands/index.html');
+    }
+    pass('Verified 23 brands in services.json, exact rank 1-23 order, all /brands/, /reviews/, /compare/, and 9 /best/ routes.');
+  }
+}
+
 console.log(`\nVerification finished: ${errors} error(s), ${warnings} warning(s).`);
 if (errors > 0) process.exit(1);

@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { PILLARS, SITE_CONFIG } from '@/config/site';
 import { getAllPublishedArticles, getArticleUrl } from '@/utils/content';
+import { ALL_BRANDS, BEST_TOPICS, getBrandProfileUrl, getBrandReviewUrl } from '@/utils/services';
 
 export const prerender = true;
 
@@ -65,6 +66,38 @@ export const GET: APIRoute = async () => {
       changefreq: 'monthly',
       priority: '0.8',
     });
+  }
+
+  // 机场品牌排行榜、对比工具、9 个专题分类及 23 家品牌档案与深度评测页
+  entries.push(
+    { loc: `${siteBase}/brands/`, lastmod: latestDate, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${siteBase}/compare/`, lastmod: latestDate, changefreq: 'weekly', priority: '0.8' }
+  );
+
+  for (const topic of BEST_TOPICS) {
+    entries.push({
+      loc: `${siteBase}/best/${topic.slug}/`,
+      lastmod: latestDate,
+      changefreq: 'weekly',
+      priority: '0.7',
+    });
+  }
+
+  for (const brand of ALL_BRANDS) {
+    entries.push(
+      {
+        loc: `${siteBase}${getBrandProfileUrl(brand.id)}`,
+        lastmod: brand.updated_at,
+        changefreq: 'weekly',
+        priority: brand.rank <= 7 ? '0.85' : '0.75',
+      },
+      {
+        loc: `${siteBase}${getBrandReviewUrl(brand.id)}`,
+        lastmod: brand.updated_at,
+        changefreq: 'weekly',
+        priority: '0.75',
+      }
+    );
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

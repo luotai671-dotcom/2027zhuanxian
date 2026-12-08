@@ -1,0 +1,262 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandProfile from '@/components/BrandProfile.astro';
+import PromotionDisclosure from '@/components/PromotionDisclosure.astro';
+import BrandCard from '@/components/BrandCard.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import {
+  ALL_BRANDS,
+  BEST_TOPICS,
+  getBrandProfileUrl,
+  getBrandReviewUrl,
+  getRelatedBrands,
+  type BrandService,
+} from '@/utils/services';
+import { getAllPublishedArticles } from '@/utils/content';
+
+export async function getStaticPaths() {
+  return ALL_BRANDS.map((brand) => ({
+    params: { id: brand.id },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandService;
+}
+
+const { brand } = Astro.props;
+const relatedBrands = getRelatedBrands(brand, 4);
+const matchedTopics = BEST_TOPICS.filter((t) => t.verifiedReady && t.filterFn(brand));
+const allArticles = await getAllPublishedArticles();
+const relatedReading = allArticles
+  .filter((a) =>
+    [
+      'technology/iepl-vs-iplc-architecture',
+      'knowledge/vless-reality-xtls-architecture',
+      'providers/provider-information-verification-checklist',
+      'insights/proxy-plan-buying-guide',
+    ].includes(`${a.data.category}/${a.slug}`)
+  )
+  .slice(0, 4);
+
+const isIepl = brand.line_type.includes('IEPL');
+const isIplc = brand.line_type.includes('IPLC');
+const hasLine = brand.line_type !== '未提供线路类型';
+const hasCoupon = Boolean(brand.coupon_code && brand.coupon_code.trim().length > 0);
+const samePricePeers = ALL_BRANDS.filter(
+  (b) => b.id !== brand.id && b.starting_price_num === brand.starting_price_num
+);
+
+const rankTierNote =
+  brand.rank === 1
+    ? '在当前 23 家品牌固定榜单中位列第 1 名（永久固定主推品牌），处于核心展示位。'
+    : brand.rank <= 7
+      ? `在当前 23 家品牌固定榜单中位列第 ${brand.rank} 名，属于前七名核心观察序列。`
+      : `在当前 23 家品牌固定榜单中位列第 ${brand.rank} 名，属于第 8–23 名固定观察序列。`;
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '品牌排行榜', url: '/brands/' },
+  { name: `${brand.name}品牌档案`, url: getBrandProfileUrl(brand.id) },
+];
+
+const faqs = [
+  {
+    question: `${brand.name}目前的公开起步价和优惠码是什么？`,
+    answer: hasCoupon
+      ? `${brand.name}当前录入的公开起步价格为 ${brand.starting_price}，支持使用优惠码 ${brand.coupon_code}；具体流量配额与折扣适用档位请以官方页面实时结算为准。`
+      : `${brand.name}当前录入的公开起步价格为 ${brand.starting_price}，暂无公开优惠码；具体套餐流量与计费周期请以官方页面为准。`,
+  },
+  {
+    question: `${brand.name}使用的 ${brand.line_type} 与 ${brand.protocol} 协议适合什么客户端？`,
+    answer: `由于该品牌支持 ${brand.protocol} 协议，桌面端推荐使用 Clash Verge Rev（Mihomo 内核）、v2rayN 或 sing-box，苹果移动端推荐使用 Shadowrocket 或 Stash，安卓端推荐使用 v2rayNG。`,
+  },
+  {
+    question: `为什么档案中对${brand.name}的测速、流量和设备限制标注为待核实？`,
+    answer:
+      '本站坚持严格区分“已录入公开基础资料”与“实测/第三方审计数据”。在未完成多运营商晚高峰采样与官方条款逐条核验前，禁止虚构任何延迟、丢包率或设备数限制。',
+  },
+  {
+    question: `${brand.name}在排行榜第 ${brand.rank} 名是否代表其性能绝对优于排名靠后的品牌？`,
+    answer:
+      '不代表。排行榜包含编辑观察排序与商业合作披露，不同地区宽带运营商的路由匹配度差异极大，建议先通过月付最低档在本人常用网络环境下实测验证。',
+  },
+];
+---
+
+<BaseLayout
+  title={`${brand.name}机场品牌档案（2027）：${brand.starting_price}、${brand.line_type}与${brand.protocol}资料汇总`}
+  description={`${brand.name}独立品牌观察档案：当前排行第${brand.rank}名，公开起步价${brand.starting_price}，线路类型${brand.line_type}，协议${brand.protocol}${hasCoupon ? `，优惠码${brand.coupon_code}` : ''}。含资料缺口标注与购买注意事项。`}
+  ogType="article"
+  schemaType="Article"
+  publishedAt={new Date(brand.updated_at)}
+  updatedAt={new Date(brand.updated_at)}
+  tags={[brand.name, brand.line_type, brand.protocol, '品牌档案']}
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  allowFaqSchema={true}
+>
+  <article class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8 space-y-10">
+    <!-- Breadcrumbs & Header -->
+    <header class="space-y-4">
+      <nav aria-label="面包屑导航" class="text-xs text-stone-500 dark:text-stone-400">
+        <a href="/" class="hover:text-[#0f2942] dark:hover:text-stone-200">首页</a>
+        <span class="mx-1.5">/</span>
+        <a href="/brands/" class="hover:text-[#0f2942] dark:hover:text-stone-200">品牌排行榜</a>
+        <span class="mx-1.5">/</span>
+        <span class="font-medium text-[#0f2942] dark:text-stone-200">{brand.name}档案</span>
+      </nav>
+
+      <h1 class="text-2xl font-extrabold tracking-tight text-[#0f2942] sm:text-4xl dark:text-stone-100">
+        {brand.name}机场品牌档案：基础资料、{brand.line_type}定位与购买核查指南
+      </h1>
+      <p class="text-base leading-relaxed text-stone-600 dark:text-stone-300">
+        {brand.summary}{rankTierNote}本文严格基于当前数据库已核验字段整理，所有未公开或未经独立实测的参数均明确标注为“待核实”。
+      </p>
+    </header>
+
+    <!-- Structured Profile Card -->
+    <BrandProfile brand={brand} />
+
+    <!-- Main Body Sections -->
+    <div class="prose prose-stone max-w-none dark:prose-invert space-y-8">
+      <section>
+        <h2>一、品牌简介与榜单定位</h2>
+        <p>
+          <strong>{brand.name}</strong>（品牌标识 ID：<code>{brand.id}</code>）在 2027 专线机场研究站收录的 23 家服务商数据库中处于<strong>第 {brand.rank} 名</strong>。
+          {brand.featured
+            ? '作为本站永久固定主推品牌，其在首页推荐位与全站排行榜首位展示，但本站仍明确披露其包含商业合作关系，读者应结合自身运营商与实际使用场景理性决策。'
+            : `从起步价门槛来看，${brand.name}当前公开的入门月付价格为 ${brand.starting_price}，在同价位段品牌中${samePricePeers.length > 0 ? `与 ${samePricePeers.map((p) => p.name).join('、')} 处于相近价格带` : '具备独立定价梯度'}。`}
+        </p>
+      </section>
+
+      <section>
+        <h2>二、基础套餐与价格结构解析</h2>
+        <p>
+          目前数据库已核实的官方基础定价入口为 <strong>{brand.starting_price}</strong>。在机场行业的常见商业模型中，月付起步档通常对应基础流量配额与常规同时在线设备限制，适合用于首次接入的 7–30 天晚高峰验证。
+          {hasCoupon
+            ? `当前已记录的有效优惠码为 ${brand.coupon_code}，在官方结算页面填写该优惠码可核验当期实际折扣力度；需注意部分服务商的优惠码可能仅限首购或特定月付以上周期生效。`
+            : '当前资料中暂未提供公开优惠码（已按规范留空，不虚构任何不存在的限时促销活动），下单时请直接以官方收银台实时标价为准。'}
+        </p>
+        <p>
+          对于{brand.name}的高阶套餐档位、是否支持不限时按量付费、流量重置周期（自然月 1 号重置还是购买日起顺延 30 天）以及不同倍率节点的具体扣费系数，目前均属于<strong>待核实</strong>字段，建议在官网注册后于购买详情页逐项确认。
+        </p>
+      </section>
+
+      <section>
+        <h2>三、公开线路资料与技术特征</h2>
+        {hasLine ? (
+          <p>
+            根据已录入资料，{brand.name}标称采用的传输线路类型为 <strong>{brand.line_type}</strong>。
+            {isIepl
+              ? 'IEPL（国际以太网专线）属于运营商级点对点二层传输通道，设计初衷是绕开公共互联网国际出口拥塞节点，理论上在晚高峰 20:00—23:00 具备较低的延迟抖动。但实际体验仍高度依赖于国内入口机房的 BGP 覆盖度以及服务商对单线带宽超售比例的控制。'
+              : isIplc
+                ? 'IPLC（国际私有租用线路）采用物理点对点专网直连跨境交接机房，不经过公共互联网防火墙路由。高门槛的专线月租成本通常意味着服务商需要通过合理流量配额或节点倍率来维持高峰期稳定性。'
+                : `该线路标称为 ${brand.line_type}，具体入口 ASN 归属与落地路由详情待进一步核实。`}
+          </p>
+        ) : (
+          <p>
+            需要特别说明的是，<strong>{brand.name}当前暂未提供具体的传输线路类型资料</strong>（数据库标注为“未提供线路类型”）。在无法确认其究竟采用国内公网中转、海外直连还是专线架构之前，读者切勿自行脑补其晚高峰表现，应先以月付最低档自行探测入口 IP 归属。
+          </p>
+        )}
+      </section>
+
+      <section>
+        <h2>四、协议支持与客户端适配建议</h2>
+        <p>
+          {brand.name}当前确认支持的核心代理协议为 <strong>{brand.protocol}</strong>。{brand.protocol} 是当前主流的轻量级现代传输协议，具备握手开销低、跨平台兼容度高的特点。配合支持现代内核的开源客户端即可完成订阅导入与智能分流：
+        </p>
+        <ul>
+          <li><strong>Windows / macOS / Linux 桌面端</strong>：推荐使用 Clash Verge Rev（Mihomo 内核）或 v2rayN，开启规则模式（Rule）实现国内外自动分流。</li>
+          <li><strong>iOS / iPadOS 移动端</strong>：推荐使用 Shadowrocket 或 Stash，支持原生导入与按需自动切换。</li>
+          <li><strong>Android 移动端</strong>：推荐使用 v2rayNG 或 sing-box，兼顾低功耗与精细化分应用代理。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>五、适用场景分析与资料局限（待核实清单）</h2>
+        <p>
+          本站严格遵循“不凭品牌名称或推广关系推断适用场景”的原则。对于{brand.name}，以下核心维度目前处于<strong>暂无公开数据 / 待实测</strong>状态，因此在对应分类专题中未作盲目背书：
+        </p>
+        <ul>
+          {brand.pending_fields.map((field) => (
+            <li>
+              <strong>{field}</strong>：待核实 / 待实测（以官方公告与个人实测为准）
+            </li>
+          ))}
+        </ul>
+        <p>
+          从一般工程规律出发，若{brand.name}后续实测确认具备稳定的 {brand.line_type} 接入且不限制常见研发端口，通常可优先尝试用于日常资料检索、跨境文档协作或作为异构备用线路；而涉及 AI 高频风控账号或 4K 版权流媒体时，仍需在订阅导入后实测具体落地 IP 的区域归属。
+        </p>
+      </section>
+
+      <section>
+        <h2>六、购买前注意事项</h2>
+        <ol>
+          <li><strong>坚持月付起步验证</strong>：初次使用 {brand.name} 时，建议从 {brand.starting_price} 的最低周期档位开始，在工作日晚上 21:00—22:30 连续观察 3 天稳定性后再决定是否续费。</li>
+          <li><strong>核对官方唯一入口与防失联渠道</strong>：通过本文提供的推广链接（邀请码 <code>{brand.invite_code}</code>）访问时，请顺手收藏其官方备用发布页或公告频道，防止日后主域名更换时误入高仿钓鱼站。</li>
+          <li><strong>做好账号与密码隔离</strong>：注册时使用独立邮箱与唯一随机密码，避免与个人常用社交、网盘或金融账号复用同一套凭据。</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>七、常见问题（FAQ）</h2>
+        <dl class="space-y-4">
+          {faqs.map((item) => (
+            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4">
+              <dt class="font-bold text-[#0f2942] dark:text-stone-100">{item.question}</dt>
+              <dd class="mt-1.5 text-sm text-stone-600 dark:text-stone-300">{item.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+
+    <!-- Matched Best Topics -->
+    {matchedTopics.length > 0 && (
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold text-[#0f2942] dark:text-stone-100">所属已核实筛选专题</h2>
+        <div class="flex flex-wrap gap-2">
+          {matchedTopics.map((topic) => (
+            <a
+              href={`/best/${topic.slug}/`}
+              class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2 text-xs font-semibold text-[#0f2942] hover:border-[#0d9488]/50 hover:text-[#0d9488] dark:text-stone-200"
+            >
+              {topic.title} →
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <PromotionDisclosure />
+
+    <!-- Related Brands -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold text-[#0f2942] dark:text-stone-100">相近线路与同榜单品牌推荐</h2>
+        <a href={getBrandReviewUrl(brand.id)} class="text-sm font-semibold text-[#0d9488] hover:underline">
+          查看 {brand.name} 独立深度评测 →
+        </a>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2">
+        {relatedBrands.map((rb) => (
+          <BrandCard brand={rb} variant="standard" />
+        ))}
+      </div>
+    </section>
+
+    <!-- Related Articles -->
+    {relatedReading.length > 0 && (
+      <section class="space-y-4">
+        <h2 class="text-xl font-bold text-[#0f2942] dark:text-stone-100">延伸技术与选购阅读</h2>
+        <div class="grid gap-5 md:grid-cols-2">
+          {relatedReading.map((article) => (
+            <ArticleCard article={article} />
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

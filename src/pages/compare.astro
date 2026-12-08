@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandComparison from '@/components/BrandComparison.astro';
+import PromotionDisclosure from '@/components/PromotionDisclosure.astro';
+import { BEST_TOPICS } from '@/utils/services';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '品牌排行榜', url: '/brands/' },
+  { name: '品牌横向对比工具', url: '/compare/' },
+];
+---
+
+<BaseLayout
+  title="23 家机场品牌横向对比工具（2027）：起步价、线路、协议与优惠码对照"
+  description="支持从 23 家机场品牌数据库中任选 2–4 家进行横向参数对比，涵盖榜单排名、起步价格、IEPL/IPLC 线路、VLESS 协议、优惠码及资料完整度。"
+  schemaType="CollectionPage"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="border-b border-[var(--border-subtle)] bg-[#f3ede2]/55 py-10 dark:bg-[#1b1815]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="面包屑导航" class="mb-4 text-xs text-stone-500 dark:text-stone-400">
+        <a href="/" class="hover:text-[#0f2942] dark:hover:text-stone-200">首页</a>
+        <span class="mx-1.5">/</span>
+        <a href="/brands/" class="hover:text-[#0f2942] dark:hover:text-stone-200">品牌排行榜</a>
+        <span class="mx-1.5">/</span>
+        <span class="font-medium text-[#0f2942] dark:text-stone-200">横向对比工具</span>
+      </nav>
+      <h1 class="text-2xl font-extrabold tracking-tight text-[#0f2942] sm:text-4xl dark:text-stone-100">
+        机场品牌横向参数对比工具
+      </h1>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-stone-600 sm:text-base dark:text-stone-300">
+        直接对接全站统一品牌数据库，支持自由勾选 2 至 4 家机场同屏对比，避免在多个页面来回切换。未知或未公开参数严格标注“暂无资料（待核实）”，绝不推断填补。
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
+    <PromotionDisclosure />
+    <BrandComparison />
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-bold text-[#0f2942] dark:text-stone-100">按专题快速筛选对比</h2>
+      <div class="flex flex-wrap gap-2">
+        {BEST_TOPICS.map((topic) => (
+          <a
+            href={`/best/${topic.slug}/`}
+            class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2 text-xs font-semibold text-stone-700 hover:border-[#0d9488]/50 hover:text-[#0d9488] dark:text-stone-200"
+          >
+            {topic.shortTitle} →
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

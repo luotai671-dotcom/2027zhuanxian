@@ -46,6 +46,28 @@ const currentPath = Astro.url.pathname;
           </a>
         );
       })}
+      <a
+        href="/brands/"
+        class:list={[
+          'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
+          currentPath.startsWith('/brands')
+            ? 'bg-[#0f2942] text-white dark:bg-[#1d4ed8] dark:text-white'
+            : 'text-stone-700 hover:bg-[#f3ede2] hover:text-[#0f2942] dark:text-stone-300 dark:hover:bg-[#28241f] dark:hover:text-white',
+        ]}
+      >
+        品牌榜
+      </a>
+      <a
+        href="/compare/"
+        class:list={[
+          'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
+          currentPath.startsWith('/compare')
+            ? 'bg-[#0f2942] text-white dark:bg-[#1d4ed8] dark:text-white'
+            : 'text-stone-700 hover:bg-[#f3ede2] hover:text-[#0f2942] dark:text-stone-300 dark:hover:bg-[#28241f] dark:hover:text-white',
+        ]}
+      >
+        对比
+      </a>
     </nav>
 
     <!-- Actions -->

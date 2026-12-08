@@ -12,7 +12,9 @@ import {
 } from 'lucide-astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ArticleCard from '@/components/ArticleCard.astro';
+import BrandRanking from '@/components/BrandRanking.astro';
 import { PILLARS, PILLAR_MAP, SITE_CONFIG } from '@/config/site';
+import { ALL_BRANDS, BEST_TOPICS } from '@/utils/services';
 import { getAllPublishedArticles, getArticleUrl } from '@/utils/content';
 
 const allArticles = await getAllPublishedArticles();
@@ -94,15 +96,51 @@ const pillarIcons: Record<string, typeof Network> = {
               </li>
               <li class="flex items-start gap-2.5">
                 <CheckCircle2 class="mt-0.5 h-4 w-4 shrink-0 text-[#0d9488]" />
-                <span>不虚构测速、优惠码或商业推广排名，保持客观中立</span>
+                <span>真实收录 {ALL_BRANDS.length} 家品牌资料与优惠信息，明确披露合作关系</span>
               </li>
             </ul>
             <div class="mt-5 border-t border-[var(--border-subtle)] pt-4 flex items-center justify-between text-xs text-stone-500 dark:text-stone-400">
               <span>已收录研究：{allArticles.length} 篇</span>
-              <span>板块：6 大独立体系</span>
+              <span>品牌数据库：{ALL_BRANDS.length} 家</span>
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2027 机场品牌推荐与 23 家排行榜区域 -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 border-b border-[var(--border-subtle)]">
+    <BrandRanking limit={10} showTable={true} />
+
+    <!-- 品牌分类专题与对比入口 -->
+    <div class="mt-10 research-card p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-bold text-[#0f2942] sm:text-lg dark:text-stone-100">
+            品牌特色分类专题与横向对比
+          </h3>
+          <p class="mt-1 text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+            仅依据已核实公开字段进行筛选；未实测场景分类明确标注“待核实”，不凭名称推断。
+          </p>
+        </div>
+        <a
+          href="/compare/"
+          class="inline-flex items-center gap-1.5 rounded-lg bg-[#0f2942] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1d4ed8] dark:bg-[#1d4ed8]"
+        >
+          打开 23 家横向对比工具
+          <ArrowRight class="h-3.5 w-3.5" />
+        </a>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        {BEST_TOPICS.map((topic) => (
+          <a
+            href={`/best/${topic.slug}/`}
+            class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs font-medium text-stone-700 hover:border-[#0d9488]/50 hover:text-[#0d9488] dark:text-stone-200"
+          >
+            {topic.shortTitle}
+          </a>
+        ))}
       </div>
     </div>
   </section>

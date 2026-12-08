@@ -1,0 +1,163 @@
+---
+import { ALL_BRANDS } from '@/utils/services';
+---
+
+<section class="research-card p-5 sm:p-6 space-y-6" aria-label="23家机场品牌横向对比工具">
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+    <div>
+      <h2 class="text-lg font-bold text-[#0f2942] sm:text-xl dark:text-stone-100">
+        选择 2–4 家品牌进行横向参数对比
+      </h2>
+      <p class="mt-1 text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+        所有字段实时读取自 <code class="text-xs">src/data/services.json</code>，未公开字段统一标注“暂无资料 / 待核实”。
+      </p>
+    </div>
+    <button
+      id="reset-compare-btn"
+      type="button"
+      class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs font-semibold text-stone-700 hover:border-[#1d4ed8]/40 dark:text-stone-200"
+    >
+      恢复默认前四名对比
+    </button>
+  </div>
+
+  <!-- Brand Selector Checkboxes -->
+  <div>
+    <div class="mb-2 text-xs font-semibold text-stone-500 dark:text-stone-400">
+      勾选品牌（已选 <span id="compare-count" class="text-[#0d9488] font-bold">4</span> / 4 家）：
+    </div>
+    <div id="brand-selector-grid" class="flex flex-wrap gap-2">
+      {ALL_BRANDS.map((brand) => (
+        <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-2.5 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:border-[#1d4ed8]/40 has-[:checked]:border-[#0d9488] has-[:checked]:bg-[#0d9488]/10 has-[:checked]:text-[#0f2942] dark:text-stone-300 dark:has-[:checked]:text-teal-200">
+          <input
+            type="checkbox"
+            class="compare-checkbox accent-[#0d9488]"
+            value={brand.id}
+            checked={brand.rank <= 4}
+          />
+          <span>#{brand.rank} {brand.name}</span>
+        </label>
+      ))}
+    </div>
+    <p id="compare-warning" class="mt-2 hidden text-xs font-medium text-amber-600 dark:text-amber-400">
+      最多同时对比 4 家品牌，请先取消勾选其中一项后再选择新品牌。
+    </p>
+  </div>
+
+  <!-- Comparison Table -->
+  <div class="table-scroll rounded-xl border border-[var(--border-subtle)]">
+    <table class="w-full min-w-[680px] text-left text-xs sm:text-sm" id="compare-table">
+      <thead id="compare-thead" class="border-b border-[var(--border-subtle)] bg-stone-100/80 dark:bg-stone-900/60"></thead>
+      <tbody id="compare-tbody" class="divide-y divide-[var(--border-subtle)]"></tbody>
+    </table>
+  </div>
+
+  <script id="services-compare-data" type="application/json" set:html={JSON.stringify(ALL_BRANDS)}></script>
+
+  <script is:inline>
+    (function () {
+      const dataEl = document.getElementById('services-compare-data');
+      const thead = document.getElementById('compare-thead');
+      const tbody = document.getElementById('compare-tbody');
+      const countEl = document.getElementById('compare-count');
+      const warningEl = document.getElementById('compare-warning');
+      const resetBtn = document.getElementById('reset-compare-btn');
+      const checkboxes = Array.from(document.querySelectorAll('.compare-checkbox'));
+      if (!dataEl || !thead || !tbody) return;
+
+      const brands = JSON.parse(dataEl.textContent || '[]');
+      const brandMap = Object.fromEntries(brands.map((b) => [b.id, b]));
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderTable() {
+        const selectedIds = checkboxes.filter((cb) => cb.checked).map((cb) => cb.value);
+        const selected = selectedIds.map((id) => brandMap[id]).filter(Boolean);
+        if (countEl) countEl.textContent = String(selected.length);
+
+        if (selected.length < 2) {
+          thead.innerHTML = '<tr><th class="px-4 py-3">请至少选择 2 家品牌进行横向对比</th></tr>';
+          tbody.innerHTML = '';
+          return;
+        }
+
+        thead.innerHTML =
+          '<tr><th class="w-36 px-4 py-3 font-semibold text-stone-600 dark:text-stone-300">对比维度</th>' +
+          selected
+            .map(
+              (b) =>
+                `<th class="px-4 py-3 font-bold text-[#0f2942] dark:text-stone-100">#${b.rank} ${escapeHtml(b.name)}</th>`
+            )
+            .join('') +
+          '</tr>';
+
+        const rows = [
+          { label: '排行榜位置', fn: (b) => `第 ${b.rank} 名${b.featured ? '（固定主推）' : ''}` },
+          { label: '起步价格', fn: (b) => escapeHtml(b.starting_price) },
+          { label: '线路类型', fn: (b) => escapeHtml(b.line_type) },
+          { label: '支持协议', fn: (b) => escapeHtml(b.protocol) },
+          {
+            label: '优惠码',
+            fn: (b) =>
+              b.coupon_code
+                ? `<code class="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-xs text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">${escapeHtml(b.coupon_code)}</code>`
+                : '<span class="text-stone-400">暂无公开优惠码</span>',
+          },
+          { label: '套餐流量明细', fn: () => '暂无资料（待核实）' },
+          { label: '同时在线设备限制', fn: () => '暂无资料（待核实）' },
+          { label: '资料完整度', fn: (b) => escapeHtml(b.verification_status) },
+          { label: '适用场景', fn: () => '待实测核实（不凭名称推断）' },
+          {
+            label: '档案与官方入口',
+            fn: (b) => {
+              const pUrl = '/' + 'brands/' + encodeURIComponent(b.id) + '/';
+              const rUrl = '/' + 'reviews/' + encodeURIComponent(b.id) + '/';
+              return `<div class="flex flex-wrap gap-2"><a href="${pUrl}" class="text-[#1d4ed8] hover:underline dark:text-blue-400">品牌档案</a><a href="${rUrl}" class="text-[#0d9488] hover:underline">深度评测</a><a href="${escapeHtml(b.official_url)}" target="_blank" rel="nofollow sponsored noopener noreferrer" class="font-semibold text-[#0f2942] hover:underline dark:text-teal-300">官网</a></div>`;
+            },
+          },
+        ];
+
+        tbody.innerHTML = rows
+          .map(
+            (row) =>
+              `<tr class="hover:bg-stone-50/70 dark:hover:bg-stone-900/30"><td class="px-4 py-3 font-semibold text-stone-700 dark:text-stone-300">${row.label}</td>${selected
+                .map((b) => `<td class="px-4 py-3 text-stone-700 dark:text-stone-200">${row.fn(b)}</td>`)
+                .join('')}</tr>`
+          )
+          .join('');
+      }
+
+      checkboxes.forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const checkedCount = checkboxes.filter((c) => c.checked).length;
+          if (checkedCount > 4) {
+            cb.checked = false;
+            if (warningEl) warningEl.classList.remove('hidden');
+            return;
+          }
+          if (warningEl) warningEl.classList.add('hidden');
+          renderTable();
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          checkboxes.forEach((cb) => {
+            const b = brandMap[cb.value];
+            cb.checked = Boolean(b && b.rank <= 4);
+          });
+          if (warningEl) warningEl.classList.add('hidden');
+          renderTable();
+        });
+      }
+
+      renderTable();
+    })();
+  </script>
+</section>

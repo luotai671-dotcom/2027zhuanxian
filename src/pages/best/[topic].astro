@@ -1,0 +1,211 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandCard from '@/components/BrandCard.astro';
+import PromotionDisclosure from '@/components/PromotionDisclosure.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import {
+  ALL_BRANDS,
+  BEST_TOPICS,
+  getBrandProfileUrl,
+  getBrandReviewUrl,
+  type BestTopicConfig,
+} from '@/utils/services';
+import { getAllPublishedArticles } from '@/utils/content';
+import { AlertTriangle, CheckCircle2 } from 'lucide-astro';
+
+export async function getStaticPaths() {
+  return BEST_TOPICS.map((topic) => ({
+    params: { topic: topic.slug },
+    props: { topic },
+  }));
+}
+
+interface Props {
+  topic: BestTopicConfig;
+}
+
+const { topic } = Astro.props;
+const matchedBrands = topic.verifiedReady ? ALL_BRANDS.filter(topic.filterFn) : [];
+const allArticles = await getAllPublishedArticles();
+const relatedArticles = allArticles.filter((a) =>
+  topic.relatedArticles.includes(`${a.data.category}/${a.slug}`)
+);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '品牌排行榜', url: '/brands/' },
+  { name: topic.shortTitle, url: `/best/${topic.slug}/` },
+];
+
+const itemList = matchedBrands.map((b) => ({
+  name: `${b.name}（第${b.rank}名）`,
+  url: getBrandProfileUrl(b.id),
+}));
+---
+
+<BaseLayout
+  title={`${topic.title} — 2027机场专题筛选`}
+  description={topic.description}
+  schemaType="CollectionPage"
+  breadcrumbs={breadcrumbs}
+  itemList={itemList}
+  faqs={topic.faqs}
+  allowFaqSchema={true}
+>
+  <section class="border-b border-[var(--border-subtle)] bg-[#f3ede2]/55 py-10 dark:bg-[#1b1815]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="面包屑导航" class="mb-4 text-xs text-stone-500 dark:text-stone-400">
+        <a href="/" class="hover:text-[#0f2942] dark:hover:text-stone-200">首页</a>
+        <span class="mx-1.5">/</span>
+        <a href="/brands/" class="hover:text-[#0f2942] dark:hover:text-stone-200">品牌排行榜</a>
+        <span class="mx-1.5">/</span>
+        <span class="font-medium text-[#0f2942] dark:text-stone-200">{topic.shortTitle}</span>
+      </nav>
+
+      <h1 class="text-2xl font-extrabold tracking-tight text-[#0f2942] sm:text-4xl dark:text-stone-100">
+        {topic.title}
+      </h1>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-stone-600 sm:text-base dark:text-stone-300">
+        {topic.description}
+      </p>
+
+      <div class="mt-5 flex flex-wrap gap-2">
+        {BEST_TOPICS.map((t) => (
+          <a
+            href={`/best/${t.slug}/`}
+            class:list={[
+              'rounded-full border px-3 py-1 text-xs font-semibold transition-colors',
+              t.slug === topic.slug
+                ? 'border-[#0f2942] bg-[#0f2942] text-white dark:border-[#1d4ed8] dark:bg-[#1d4ed8]'
+                : 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-stone-700 hover:border-[#0d9488]/50 dark:text-stone-300',
+            ]}
+          >
+            {t.shortTitle}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-10">
+    <!-- Filter Criteria & Status -->
+    <section class="research-card p-5 sm:p-6 space-y-3">
+      <div class="flex items-start gap-2.5 text-sm">
+        {topic.verifiedReady ? (
+          <CheckCircle2 class="mt-0.5 h-5 w-5 shrink-0 text-[#0d9488]" />
+        ) : (
+          <AlertTriangle class="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+        )}
+        <div class="space-y-1">
+          <p class="font-bold text-[#0f2942] dark:text-stone-100">
+            本专题筛选标准：{topic.criteria}
+          </p>
+          <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300">
+            {topic.filterNote}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <PromotionDisclosure />
+
+    <!-- Matched Brands -->
+    {topic.verifiedReady && matchedBrands.length > 0 ? (
+      <section class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl font-bold text-[#0f2942] dark:text-stone-100">
+            符合当前已核实条件的品牌（共 {matchedBrands.length} 家）
+          </h2>
+          <a href="/compare/" class="text-sm font-semibold text-[#1d4ed8] hover:underline">
+            打开自定义横向对比工具 →
+          </a>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {matchedBrands.map((brand) => (
+            <BrandCard brand={brand} variant="standard" />
+          ))}
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="research-card overflow-hidden">
+          <div class="border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/60 px-5 py-3.5">
+            <h3 class="text-sm font-bold text-[#0f2942] dark:text-stone-100">
+              入围品牌核心参数对照表
+            </h3>
+          </div>
+          <div class="table-scroll">
+            <table class="w-full min-w-[680px] text-left text-xs sm:text-sm">
+              <thead class="border-b border-[var(--border-subtle)] bg-stone-100/80 dark:bg-stone-900/60">
+                <tr>
+                  <th class="px-4 py-3 font-semibold">排名</th>
+                  <th class="px-4 py-3 font-semibold">品牌</th>
+                  <th class="px-4 py-3 font-semibold">起步价</th>
+                  <th class="px-4 py-3 font-semibold">线路类型</th>
+                  <th class="px-4 py-3 font-semibold">协议</th>
+                  <th class="px-4 py-3 font-semibold">优惠码</th>
+                  <th class="px-4 py-3 font-semibold">档案/评测</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border-subtle)]">
+                {matchedBrands.map((b) => (
+                  <tr>
+                    <td class="px-4 py-3 font-bold">#{b.rank}</td>
+                    <td class="px-4 py-3 font-semibold">
+                      <a href={getBrandProfileUrl(b.id)} class="hover:text-[#1d4ed8] hover:underline">
+                        {b.name}
+                      </a>
+                    </td>
+                    <td class="px-4 py-3">{b.starting_price}</td>
+                    <td class="px-4 py-3">{b.line_type}</td>
+                    <td class="px-4 py-3">{b.protocol}</td>
+                    <td class="px-4 py-3">{b.coupon_code || '暂无'}</td>
+                    <td class="px-4 py-3 text-xs">
+                      <a href={getBrandProfileUrl(b.id)} class="text-[#1d4ed8] hover:underline">档案</a>
+                      {' / '}
+                      <a href={getBrandReviewUrl(b.id)} class="text-[#0d9488] hover:underline">评测</a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    ) : (
+      <section class="research-card border-amber-500/40 bg-amber-50/50 p-6 space-y-4 dark:bg-amber-950/20">
+        <h2 class="text-lg font-bold text-amber-900 dark:text-amber-200">
+          分类待确认说明：暂不展示未核实推荐名单
+        </h2>
+        <p class="text-sm leading-relaxed text-stone-700 dark:text-stone-300">
+          当前数据库中 23 家品牌的真实节点落地分布、风控表现与设备并发条款尚处于“待核实 / 待实测”状态。根据本站“不凭品牌名称或推广关系推断适用场景”的原则，本专题暂不强行填入品牌。您可先前往 <a href="/brands/" class="text-[#1d4ed8] font-semibold hover:underline">23 家品牌总名录</a> 或 <a href="/compare/" class="text-[#1d4ed8] font-semibold hover:underline">横向对比工具</a> 查看全部公开基础参数。
+        </p>
+      </section>
+    )}
+
+    <!-- FAQs -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold text-[#0f2942] dark:text-stone-100">专题常见问题</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        {topic.faqs.map((faq) => (
+          <div class="research-card p-5">
+            <h3 class="text-sm font-bold text-[#0f2942] dark:text-stone-100">{faq.question}</h3>
+            <p class="mt-2 text-xs sm:text-sm leading-relaxed text-stone-600 dark:text-stone-300">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Related Articles -->
+    {relatedArticles.length > 0 && (
+      <section class="space-y-4">
+        <h2 class="text-xl font-bold text-[#0f2942] dark:text-stone-100">专题关联技术研究</h2>
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {relatedArticles.map((article) => (
+            <ArticleCard article={article} />
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>
