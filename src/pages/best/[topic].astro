@@ -28,7 +28,7 @@ const { topic } = Astro.props;
 const matchedBrands = topic.verifiedReady ? ALL_BRANDS.filter(topic.filterFn) : [];
 const allArticles = await getAllPublishedArticles();
 const relatedArticles = allArticles.filter((a) =>
-  topic.relatedArticles.includes(`${a.data.category}/${a.slug}`)
+  topic.relatedArticles.includes(`${a.data.category}/${a.data.slug}`)
 );
 
 const breadcrumbs = [

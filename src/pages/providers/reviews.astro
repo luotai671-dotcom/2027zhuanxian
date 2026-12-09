@@ -34,7 +34,7 @@ const reviewCards = ALL_BRANDS.map((brand) => {
     brand,
     entry,
     charCount,
-    researchFocus: entry?.data.researchFocus ?? '独立研究梳理中',
+    researchFocus: entry?.data.focusArea ?? '独立研究梳理中',
     coreConclusion: entry?.data.coreConclusion ?? brand.summary,
     updatedAt: entry?.data.updatedAt ?? brand.updated_at,
   };

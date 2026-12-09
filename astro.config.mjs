@@ -27,7 +27,8 @@ function rehypeInlineAiToolSvg() {
       for (const child of node.children) visit(child);
     }
   }
-  return (/** @param {any} tree */ tree) => {
+  /** @param {any} tree */
+  return (tree) => {
     visit(tree);
   };
 }

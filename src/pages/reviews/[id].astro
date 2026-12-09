@@ -42,7 +42,7 @@ const targetRelatedSlugs = reviewEntry?.data.relatedArticles ?? [
   'providers/provider-evaluation-methodology',
 ];
 const relatedReading = allArticles
-  .filter((a) => targetRelatedSlugs.includes(`${a.data.category}/${a.slug}`))
+  .filter((a) => targetRelatedSlugs.includes(`${a.data.category}/${a.data.slug}`))
   .slice(0, 4);
 
 const pageTitle =
