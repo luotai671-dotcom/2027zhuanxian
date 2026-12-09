@@ -1,0 +1,485 @@
+---
+import { getCollection } from 'astro:content';
+import {
+  ChevronRight,
+  Search,
+  Scale,
+  ArrowRight,
+  ExternalLink,
+  FileText,
+  BookOpen,
+  ShieldAlert,
+  Sparkles,
+  Layers,
+} from 'lucide-astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandCard from '@/components/BrandCard.astro';
+import PromotionDisclosure from '@/components/PromotionDisclosure.astro';
+import { PILLAR_MAP } from '@/config/site';
+import { getArticlesByCategory } from '@/utils/content';
+import { ALL_BRANDS, getBrandGoUrl, getBrandProfileUrl, getBrandReviewUrl } from '@/utils/services';
+
+const pillar = PILLAR_MAP['providers'];
+const providerArticles = await getArticlesByCategory('providers');
+const allReviews = await getCollection('reviews');
+
+const featuredBrand = ALL_BRANDS.find((b) => b.rank === 1) ?? ALL_BRANDS[0];
+const completedReviewsCount = allReviews.length;
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '品牌观察中心', url: '/providers/' },
+];
+
+const itemList = ALL_BRANDS.map((b) => ({
+  name: `${b.name}（${b.starting_price} / ${b.line_type}）`,
+  url: getBrandProfileUrl(b.id),
+}));
+
+const topicMeta = pillar.subTopics.map((sub) => {
+  const matchedArticles = providerArticles.filter(
+    (a) =>
+      a.data.subTopic === sub.slug ||
+      a.data.tags.some((t) => t.toLowerCase().includes(sub.slug.replace('-', '')))
+  );
+  const latestArticle = matchedArticles[0] ?? providerArticles[0] ?? null;
+  let itemCountLabel = `${matchedArticles.length} 篇研究文章`;
+  if (sub.slug === 'directory') itemCountLabel = `${ALL_BRANDS.length} 家品牌档案`;
+  if (sub.slug === 'reviews') itemCountLabel = `${completedReviewsCount} 篇深度评测`;
+  if (sub.slug === 'pricing') itemCountLabel = `${ALL_BRANDS.length} 家价格对比 + 计算器`;
+  if (sub.slug === 'verification') itemCountLabel = `${ALL_BRANDS.length} 家资料审计`;
+  if (sub.slug === 'comparison') itemCountLabel = `${matchedArticles.length} 篇专题 + 对比工具`;
+  if (sub.slug === 'updates') itemCountLabel = `${ALL_BRANDS.length} 家动态基线追踪`;
+  return {
+    ...sub,
+    href: `/providers/${sub.slug}/`,
+    itemCountLabel,
+    latestArticle,
+  };
+});
+---
+
+<BaseLayout
+  title="2027机场品牌排行榜与深度评测｜机场品牌资料库"
+  description="围绕23家机场品牌的公开资料、套餐价格、IEPL/IPLC线路、VLESS协议与深度评测建立持续更新的独立研究档案中心，支持多维筛选、横向对比与六大专题检索。"
+  schemaType="CollectionPage"
+  breadcrumbs={breadcrumbs}
+  itemList={itemList}
+>
+  <!-- 1. 首屏：品牌观察中心 -->
+  <section class="border-b border-[var(--border-subtle)] bg-[#f3ede2]/70 py-10 sm:py-12 dark:bg-[#1a1714]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="面包屑导航" class="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-stone-500 sm:text-sm dark:text-stone-400">
+        <a href="/" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">首页</a>
+        <ChevronRight class="h-3.5 w-3.5" />
+        <span class="font-medium text-[#0f2942] dark:text-stone-200">品牌观察中心</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-[#0d9488]/30 bg-[#0d9488]/10 px-3 py-1 text-xs font-semibold text-[#0d9488] dark:text-teal-300">
+          <Layers class="h-3.5 w-3.5" />
+          PROVIDER OBSERVATORY & REVIEW HUB
+        </span>
+        <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-[#0f2942] sm:text-4xl dark:text-stone-100">
+          2027机场品牌观察与深度评测中心
+        </h1>
+        <p class="mt-3 text-base leading-relaxed text-stone-600 dark:text-stone-300">
+          围绕机场品牌资料、套餐价格、线路技术与服务信息，建立持续更新的独立研究档案。所有基础数据统一读取自全站数据库，严格区分已提供参数与待核实缺口。
+        </p>
+      </div>
+
+      <!-- 动态统计信息 -->
+      <dl class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <div class="research-card p-4">
+          <dt class="text-xs font-medium text-stone-500 dark:text-stone-400">收录品牌</dt>
+          <dd class="mt-1 text-2xl font-extrabold text-[#0f2942] dark:text-stone-100">
+            {ALL_BRANDS.length} <span class="text-sm font-semibold text-stone-500">家</span>
+          </dd>
+        </div>
+        <div class="research-card p-4">
+          <dt class="text-xs font-medium text-stone-500 dark:text-stone-400">独立品牌档案</dt>
+          <dd class="mt-1 text-2xl font-extrabold text-[#0f2942] dark:text-stone-100">
+            {ALL_BRANDS.length} <span class="text-sm font-semibold text-stone-500">个</span>
+          </dd>
+        </div>
+        <div class="research-card p-4">
+          <dt class="text-xs font-medium text-stone-500 dark:text-stone-400">独立深度评测</dt>
+          <dd class="mt-1 text-2xl font-extrabold text-[#0d9488] dark:text-teal-300">
+            {completedReviewsCount} <span class="text-sm font-semibold text-stone-500">篇</span>
+          </dd>
+        </div>
+        <div class="research-card p-4">
+          <dt class="text-xs font-medium text-stone-500 dark:text-stone-400">研究专题</dt>
+          <dd class="mt-1 text-2xl font-extrabold text-[#0f2942] dark:text-stone-100">
+            {pillar.subTopics.length} <span class="text-sm font-semibold text-stone-500">个</span>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 2. 主推品牌区域 -->
+  {featuredBrand && (
+    <section class="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
+      <div class="research-card border-2 border-[#0d9488]/60 bg-gradient-to-br from-[#faf7f2] via-white to-[#f0fdfa]/80 p-6 sm:p-7 dark:border-teal-500/50 dark:from-[#1f1c18] dark:via-[#1a1815] dark:to-[#0f2928]/40">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center rounded-lg bg-[#0d9488] px-2.5 py-1 text-xs font-extrabold text-white">
+              第 {featuredBrand.rank} 名
+            </span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-[#0d9488]/15 px-3 py-1 text-xs font-bold text-[#0d9488] dark:text-teal-300">
+              <Sparkles class="h-3.5 w-3.5" />
+              重点主推品牌（商业合作展示）
+            </span>
+          </div>
+          <span class="text-xs text-stone-500 dark:text-stone-400">
+            核实状态：{featuredBrand.verification_status}
+          </span>
+        </div>
+
+        <div class="mt-4 grid gap-6 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-7">
+            <h2 class="text-2xl font-extrabold text-[#0f2942] sm:text-3xl dark:text-stone-100">
+              {featuredBrand.name}
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+              {featuredBrand.summary}
+            </p>
+            <dl class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)]/80 px-3 py-2">
+                <dt class="text-[11px] text-stone-500 dark:text-stone-400">起步价格</dt>
+                <dd class="mt-0.5 text-sm font-extrabold text-[#0f2942] dark:text-teal-300">
+                  {featuredBrand.starting_price}
+                </dd>
+              </div>
+              <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)]/80 px-3 py-2">
+                <dt class="text-[11px] text-stone-500 dark:text-stone-400">已提供线路</dt>
+                <dd class="mt-0.5 text-sm font-bold text-[#0f2942] dark:text-stone-200">
+                  {featuredBrand.line_type}
+                </dd>
+              </div>
+              <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)]/80 px-3 py-2">
+                <dt class="text-[11px] text-stone-500 dark:text-stone-400">支持协议</dt>
+                <dd class="mt-0.5 text-sm font-bold text-[#0f2942] dark:text-stone-200">
+                  {featuredBrand.protocol}
+                </dd>
+              </div>
+              <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)]/80 px-3 py-2">
+                <dt class="text-[11px] text-stone-500 dark:text-stone-400">优惠码</dt>
+                <dd class="mt-0.5 text-sm font-bold text-amber-700 dark:text-amber-300">
+                  <code>{featuredBrand.coupon_code}</code>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="flex flex-col gap-2.5 lg:col-span-5">
+            <div class="grid gap-2.5 sm:grid-cols-2">
+              <a
+                href={getBrandProfileUrl(featuredBrand.id)}
+                class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2.5 text-sm font-semibold text-[#0f2942] transition-colors hover:border-[#1d4ed8]/50 hover:text-[#1d4ed8] dark:text-stone-100"
+              >
+                <FileText class="h-4 w-4" />
+                查看品牌档案
+              </a>
+              <a
+                href={getBrandReviewUrl(featuredBrand.id)}
+                class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#0d9488]/40 bg-[#0d9488]/10 px-4 py-2.5 text-sm font-semibold text-[#0d9488] transition-colors hover:bg-[#0d9488]/20 dark:text-teal-300"
+              >
+                <BookOpen class="h-4 w-4" />
+                阅读深度评测
+              </a>
+            </div>
+            <a
+              href={getBrandGoUrl(featuredBrand.id)}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0d9488] px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0f766e]"
+            >
+              前往 {featuredBrand.name} 官网
+              <ExternalLink class="h-4 w-4" />
+            </a>
+            <p class="flex items-start gap-1.5 text-xs leading-relaxed text-stone-500 dark:text-stone-400">
+              <ShieldAlert class="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+              <span>
+                主推席位属于本站编辑与商业合作展示安排（含邀请码 {featuredBrand.invite_code}），不代表第三方独立测速认证或绝对性能结论。
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 3 & 4. 23家机场排行榜 + 筛选与搜索 -->
+  <section id="brand-directory-section" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-4 border-b border-[var(--border-subtle)] pb-5 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="text-2xl font-extrabold text-[#0f2942] dark:text-stone-100">
+          2027 机场品牌观察全榜（23 家）
+        </h2>
+        <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">
+          支持按线路类型、价格区间与品牌名称实时筛选；未知线路类型品牌不自动归入专线分类。
+        </p>
+      </div>
+      <div class="text-xs font-medium text-stone-500 dark:text-stone-400">
+        当前显示：<strong id="brand-visible-count" class="text-[#0f2942] dark:text-teal-300">{ALL_BRANDS.length}</strong> / {ALL_BRANDS.length} 家
+      </div>
+    </div>
+
+    <!-- 搜索、排序与筛选控制栏 -->
+    <div class="mt-5 space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div class="relative flex-1">
+          <Search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+          <input
+            id="brand-search-input"
+            type="search"
+            placeholder="搜索品牌名称、协议或优惠码（如：闪电鼠、IEPL、sd88）..."
+            class="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] py-2 pl-9 pr-3 text-sm text-[#0f2942] placeholder:text-stone-400 focus:border-[#1d4ed8] focus:outline-none dark:text-stone-100"
+          />
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <label for="brand-sort-select" class="text-xs font-medium text-stone-500 dark:text-stone-400">
+            排序：
+          </label>
+          <select
+            id="brand-sort-select"
+            class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-xs font-semibold text-[#0f2942] focus:border-[#1d4ed8] focus:outline-none dark:text-stone-100"
+          >
+            <option value="rank">默认榜单顺序（1–23）</option>
+            <option value="price-asc">起步价格从低到高</option>
+            <option value="price-desc">起步价格从高到低</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="brand-filter-buttons" class="flex flex-wrap gap-2" role="group" aria-label="品牌多维筛选">
+        {[
+          { key: 'all', label: '全部品牌' },
+          { key: 'top10', label: '前十品牌' },
+          { key: 'iepl', label: 'IEPL线路' },
+          { key: 'iplc', label: 'IPLC线路' },
+          { key: 'intranet', label: '内网专线' },
+          { key: 'p-le-15', label: '15元及以下' },
+          { key: 'p-15-25', label: '15—25元' },
+          { key: 'p-gt-25', label: '25元以上' },
+        ].map((btn, idx) => (
+          <button
+            type="button"
+            data-filter={btn.key}
+            class:list={[
+              'filter-pill rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors',
+              idx === 0
+                ? 'border-[#0f2942] bg-[#0f2942] text-white dark:border-[#1d4ed8] dark:bg-[#1d4ed8]'
+                : 'border-[var(--border-subtle)] bg-[var(--bg-page)] text-stone-700 hover:border-[#1d4ed8]/40 dark:text-stone-300',
+            ]}
+          >
+            {btn.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- 23家品牌网格：PC三列、平板两列、手机单列 -->
+    <div id="providers-brand-grid" class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {ALL_BRANDS.map((brand) => (
+        <div
+          class="brand-grid-item"
+          data-rank={brand.rank}
+          data-name={brand.name.toLowerCase()}
+          data-price={brand.starting_price_num}
+          data-line={brand.line_type}
+          data-protocol={brand.protocol.toLowerCase()}
+          data-coupon={(brand.coupon_code || '').toLowerCase()}
+        >
+          <BrandCard brand={brand} variant="standard" />
+        </div>
+      ))}
+    </div>
+
+    <div
+      id="brand-empty-state"
+      class="mt-6 hidden rounded-xl border border-dashed border-[var(--border-subtle)] p-8 text-center text-sm text-stone-500 dark:text-stone-400"
+    >
+      未找到符合当前筛选条件或关键词的品牌，请尝试切换筛选标签或清空搜索框。
+    </div>
+  </section>
+
+  <!-- 5. 品牌横向比较入口 -->
+  <section class="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
+    <div class="research-card flex flex-col justify-between gap-5 p-6 sm:flex-row sm:items-center">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1d4ed8] dark:text-sky-400">
+          <Scale class="h-4 w-4" />
+          多品牌参数对照工具
+        </div>
+        <h2 class="mt-1.5 text-xl font-extrabold text-[#0f2942] dark:text-stone-100">
+          机场品牌横向对比（支持 2–4 家同屏比较）
+        </h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+          直接读取统一数据库，对起步价格、线路类型、协议、优惠码、套餐信息、设备限制、资料完整程度与待核实字段进行并排核验，未知数据明确显示暂无资料。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2.5 shrink-0">
+        <a
+          href="/compare/"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-[#0f2942] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8] dark:bg-[#1d4ed8]"
+        >
+          进入横向对比工具
+          <ArrowRight class="h-4 w-4" />
+        </a>
+        <a
+          href="/providers/comparison/"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 py-2.5 text-sm font-semibold text-[#0f2942] transition-colors hover:border-[#1d4ed8]/40 dark:text-stone-200"
+        >
+          查看架构对比专题
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 六大研究专题入口 -->
+  <section class="border-t border-[var(--border-subtle)] bg-[#f3ede2]/50 py-10 dark:bg-[#161412]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-6">
+        <h2 class="text-2xl font-extrabold text-[#0f2942] dark:text-stone-100">
+          六大品牌研究专题
+        </h2>
+        <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">
+          每个专题均聚合对应品牌数据、实操工具与方法论文章，点击即可进入完整专题页。
+        </p>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {topicMeta.map((topic) => (
+          <article class="research-card flex flex-col justify-between p-5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-lg font-bold text-[#0f2942] dark:text-stone-100">
+                  <a href={topic.href} class="hover:text-[#1d4ed8] transition-colors">
+                    {topic.label}
+                  </a>
+                </h3>
+                <span class="rounded-full bg-[#1d4ed8]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#1d4ed8] dark:bg-sky-900/40 dark:text-sky-300">
+                  {topic.itemCountLabel}
+                </span>
+              </div>
+              <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+                {topic.description}
+              </p>
+
+              {topic.latestArticle && (
+                <div class="mt-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)]/70 p-2.5 text-xs">
+                  <span class="block text-[11px] text-stone-500 dark:text-stone-400">最新研究文章：</span>
+                  <a
+                    href={`/${topic.latestArticle.data.category}/${topic.latestArticle.data.slug}/`}
+                    class="mt-0.5 block font-semibold text-[#0f2942] hover:text-[#1d4ed8] line-clamp-1 dark:text-stone-200"
+                  >
+                    {topic.latestArticle.data.title}
+                  </a>
+                </div>
+              )}
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-[var(--border-subtle)]">
+              <a
+                href={topic.href}
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1d4ed8] hover:underline dark:text-sky-400"
+              >
+                进入{topic.label}专题
+                <ArrowRight class="h-4 w-4" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-8">
+        <PromotionDisclosure />
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const grid = document.getElementById('providers-brand-grid');
+      const searchInput = document.getElementById('brand-search-input');
+      const sortSelect = document.getElementById('brand-sort-select');
+      const filterButtons = document.querySelectorAll('#brand-filter-buttons .filter-pill');
+      const countEl = document.getElementById('brand-visible-count');
+      const emptyEl = document.getElementById('brand-empty-state');
+      if (!grid || !searchInput || !sortSelect) return;
+
+      let activeFilter = 'all';
+      const items = Array.from(grid.querySelectorAll('.brand-grid-item'));
+
+      function matchesFilter(el, filter) {
+        const rank = Number(el.dataset.rank || 999);
+        const price = Number(el.dataset.price || 0);
+        const line = el.dataset.line || '';
+        switch (filter) {
+          case 'top10':
+            return rank <= 10;
+          case 'iepl':
+            return line.includes('IEPL');
+          case 'iplc':
+            return line.includes('IPLC');
+          case 'intranet':
+            return line.includes('内网专线');
+          case 'p-le-15':
+            return price <= 15;
+          case 'p-15-25':
+            return price >= 15 && price <= 25;
+          case 'p-gt-25':
+            return price > 25;
+          default:
+            return true;
+        }
+      }
+
+      function applyAll() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const sortBy = sortSelect.value;
+
+        const sorted = [...items].sort((a, b) => {
+          const ra = Number(a.dataset.rank || 999);
+          const rb = Number(b.dataset.rank || 999);
+          const pa = Number(a.dataset.price || 0);
+          const pb = Number(b.dataset.price || 0);
+          if (sortBy === 'price-asc') return pa - pb || ra - rb;
+          if (sortBy === 'price-desc') return pb - pa || ra - rb;
+          return ra - rb;
+        });
+
+        let visible = 0;
+        for (const el of sorted) {
+          grid.appendChild(el);
+          const hay = `${el.dataset.name} ${el.dataset.line} ${el.dataset.protocol} ${el.dataset.coupon}`.toLowerCase();
+          const show = matchesFilter(el, activeFilter) && (!q || hay.includes(q));
+          el.style.display = show ? '' : 'none';
+          if (show) visible += 1;
+        }
+
+        if (countEl) countEl.textContent = String(visible);
+        if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter || 'all';
+          filterButtons.forEach((b) => {
+            const isSel = b === btn;
+            b.className = isSel
+              ? 'filter-pill rounded-lg border border-[#0f2942] bg-[#0f2942] px-3 py-1.5 text-xs font-semibold text-white transition-colors dark:border-[#1d4ed8] dark:bg-[#1d4ed8]'
+              : 'filter-pill rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-[#1d4ed8]/40 dark:text-stone-300';
+          });
+          applyAll();
+        });
+      });
+
+      searchInput.addEventListener('input', applyAll);
+      sortSelect.addEventListener('change', applyAll);
+    })();
+  </script>
+</BaseLayout>

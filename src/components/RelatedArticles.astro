@@ -1,0 +1,31 @@
+---
+import ArticleCard from '@/components/ArticleCard.astro';
+import type { AnyArticleEntry } from '@/utils/content';
+
+export interface Props {
+  articles: AnyArticleEntry[];
+  pillarName: string;
+  pillarPath: string;
+  title?: string;
+}
+
+const { articles, pillarName, pillarPath, title = '相关延伸研究' } = Astro.props;
+---
+
+{articles.length > 0 && (
+  <section class="mt-16 border-t border-[var(--border-subtle)] pt-10" aria-label={title}>
+    <div class="mb-6 flex items-center justify-between">
+      <h2 class="text-xl font-bold text-[#0f2942] dark:text-stone-100">
+        {title}
+      </h2>
+      <a href={pillarPath} class="text-sm font-medium text-[#1d4ed8] hover:underline dark:text-sky-400">
+        查看全部{pillarName} →
+      </a>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {articles.map((item) => (
+        <ArticleCard article={item} />
+      ))}
+    </div>
+  </section>
+)}

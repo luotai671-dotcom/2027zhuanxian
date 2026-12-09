@@ -3,6 +3,25 @@ import { Search, Sun, Moon, Menu, X } from 'lucide-astro';
 import { NAV_ITEMS, SITE_CONFIG } from '@/config/site';
 
 const currentPath = Astro.url.pathname;
+
+const desktopNavItems = [
+  ...NAV_ITEMS.slice(0, 1).map((item) => ({ label: item.label, href: item.href })),
+  { label: '品牌榜', href: '/brands/' },
+  ...NAV_ITEMS.slice(1).map((item) => ({ label: item.label, href: item.href })),
+  { label: '对比', href: '/compare/' },
+];
+
+const mobileNavItems = [
+  ...NAV_ITEMS.slice(0, 1).map((item) => ({ label: item.fullName, href: item.href })),
+  { label: '品牌榜', href: '/brands/' },
+  ...NAV_ITEMS.slice(1).map((item) => ({ label: item.fullName, href: item.href })),
+  { label: '品牌对比', href: '/compare/' },
+];
+
+const isNavActive = (href: string) => {
+  const prefix = href.endsWith('/') ? href.slice(0, -1) : href;
+  return currentPath.startsWith(prefix);
+};
 ---
 
 <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[#faf7f2]/92 backdrop-blur-md dark:bg-[#151311]/92">
@@ -30,8 +49,8 @@ const currentPath = Astro.url.pathname;
 
     <!-- Desktop Navigation -->
     <nav class="hidden lg:flex items-center gap-1" aria-label="主导航">
-      {NAV_ITEMS.map((item) => {
-        const isActive = currentPath.startsWith(item.href);
+      {desktopNavItems.map((item) => {
+        const isActive = isNavActive(item.href);
         return (
           <a
             href={item.href}
@@ -46,28 +65,6 @@ const currentPath = Astro.url.pathname;
           </a>
         );
       })}
-      <a
-        href="/brands/"
-        class:list={[
-          'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
-          currentPath.startsWith('/brands')
-            ? 'bg-[#0f2942] text-white dark:bg-[#1d4ed8] dark:text-white'
-            : 'text-stone-700 hover:bg-[#f3ede2] hover:text-[#0f2942] dark:text-stone-300 dark:hover:bg-[#28241f] dark:hover:text-white',
-        ]}
-      >
-        品牌榜
-      </a>
-      <a
-        href="/compare/"
-        class:list={[
-          'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
-          currentPath.startsWith('/compare')
-            ? 'bg-[#0f2942] text-white dark:bg-[#1d4ed8] dark:text-white'
-            : 'text-stone-700 hover:bg-[#f3ede2] hover:text-[#0f2942] dark:text-stone-300 dark:hover:bg-[#28241f] dark:hover:text-white',
-        ]}
-      >
-        对比
-      </a>
     </nav>
 
     <!-- Actions -->
@@ -112,8 +109,8 @@ const currentPath = Astro.url.pathname;
     class="hidden border-t border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 py-3 lg:hidden"
   >
     <nav class="grid grid-cols-2 gap-2" aria-label="移动端导航">
-      {NAV_ITEMS.map((item) => {
-        const isActive = currentPath.startsWith(item.href);
+      {mobileNavItems.map((item) => {
+        const isActive = isNavActive(item.href);
         return (
           <a
             href={item.href}
@@ -124,7 +121,7 @@ const currentPath = Astro.url.pathname;
                 : 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-stone-700 dark:text-stone-200',
             ]}
           >
-            {item.fullName}
+            {item.label}
           </a>
         );
       })}

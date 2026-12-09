@@ -51,13 +51,13 @@ faqs:
 
 > **研究结论**：当前桌面端的“Clash 生态”已全面演进为由社区维护的 **Mihomo（原 Clash.Meta）内核** 及其图形客户端（如 **Clash Verge Rev**）。日常使用只需把握四条主线：**从官方开源仓库安装受维护版本、保持在 `Rule` 规则模式、按需区分系统代理与 `TUN` 模式、配合 `Fake-IP` 防止 DNS 泄漏**。
 
-在当前的桌面端（Windows / macOS / Linux）代理生态中，“Clash”通常不再指代已经停更的早期原版内核，而是指代由社区持续维护的 **Mihomo（原 Clash.Meta）内核** 及其上层图形界面客户端（如开源的 **Clash Verge Rev**）。
+在当前的桌面端（Windows / macOS / Linux）代理生态中，“Clash”通常不再指代已经停更的早期原版内核，而是指代由社区持续维护的 **Mihomo（原 Clash.Meta）内核** 及其上层图形界面客户端（如开源的 **[Clash Verge Rev](/clients/clash-verge-rev-desktop-guide/)**）。
 
 要让 Clash 客户端稳定、高效地工作，用户只需理解并掌握四个核心环节：
 1. **选择受维护的客户端**：确保内核支持现代协议并具备安全更新；
 2. **正确导入订阅并选择模式**：日常使用推荐 **Rule（规则模式）**，而非 Global（全局模式）；
-3. **理解系统代理与 TUN 模式的分工**：浏览器网页用系统代理即可，终端命令行、游戏与部分桌面软件需开启 TUN 虚拟网卡；
-4. **保持 DNS 解析与系统时间正常**：这是排查绝大多数“能测速但打不开网页”问题的关键。
+3. **理解系统代理与 [TUN 模式](/knowledge/tun-mode-virtual-nic-principles/)的分工**：浏览器网页用系统代理即可，终端命令行、游戏与部分桌面软件需开启 TUN 虚拟网卡；
+4. **保持 [DNS 解析](/knowledge/dns-doh-fakeip-leak-prevention/)与系统时间正常**：这是排查绝大多数“能测速但打不开网页”问题的关键。
 
 ---
 
@@ -77,7 +77,7 @@ faqs:
 
 ### 第一步：导入机场订阅（Profile）
 
-1. 登录机场服务商后台，复制“Clash / Mihomo 专用订阅链接”；
+1. 登录机场服务商后台，复制“Clash / Mihomo 专用[订阅链接](/clients/subscription-management-and-conversion/)”；
 2. 打开客户端左侧的 **配置（Profiles）** 页面；
 3. 将订阅 URL 粘贴至顶部输入框并点击 **导入（Import）**；
 4. 导入成功后，点击选中该配置文件（使其处于高亮激活状态）。
@@ -89,7 +89,7 @@ faqs:
 ### 第二步：核对运行模式（Mode）
 
 在客户端 **代理（Proxies）** 页面顶部，通常有三个核心运行模式：
-- **Rule（规则模式，日常推荐）**：根据内置的 GeoSite、GeoIP 和域名规则自动分流——国内网站直连，海外目标走代理，兼顾速度与流量节省；
+- **Rule（规则模式，日常推荐）**：根据内置的 [GeoSite](/knowledge/split-routing-geosite-geoip-rules/)、GeoIP 和域名规则自动分流——国内网站直连，海外目标走代理，兼顾速度与流量节省；
 - **Global（全局模式，仅排错使用）**：所有流量强制走选定节点，会导致访问国内网站绕行海外且快速消耗流量；
 - **Direct（直连模式）**：所有流量不经过代理节点直接发出。
 

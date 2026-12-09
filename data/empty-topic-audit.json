@@ -1,0 +1,1151 @@
+[
+  {
+    "pillarId": "technology",
+    "pillarName": "线路技术研究",
+    "subSlug": "iepl",
+    "subLabel": "IEPL 专线",
+    "url": "/technology/iepl/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "iepl-vs-iplc-architecture",
+        "title": "IEPL 与 IPLC 国际专线架构解析：二层以太网、物理通道与跨境传输差异",
+        "cjk": 2538,
+        "primaryKeyword": "IEPL机场"
+      }
+    ]
+  },
+  {
+    "pillarId": "technology",
+    "pillarName": "线路技术研究",
+    "subSlug": "iplc",
+    "subLabel": "IPLC 专线",
+    "url": "/technology/iplc/",
+    "articleCount": 5,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "iplc-bandwidth-cost-and-billing-structure",
+        "title": "IPLC 专线成本结构与套餐定价逻辑：为什么专线月费明显高于公网中转",
+        "cjk": 3100,
+        "primaryKeyword": "IPLC专线成本与定价"
+      },
+      {
+        "slug": "iplc-dedicated-line-architecture-principles",
+        "title": "IPLC 专线是什么：国际私有租用线路物理架构与点对点传输原理",
+        "cjk": 3086,
+        "primaryKeyword": "IPLC专线架构原理"
+      },
+      {
+        "slug": "iplc-latency-stability-and-sla-metrics",
+        "title": "IPLC 专线性能评估维度：端到端延迟、抖动、SLA 与带宽保障解析",
+        "cjk": 3003,
+        "primaryKeyword": "IPLC专线性能与SLA指标"
+      },
+      {
+        "slug": "iplc-use-cases-and-selection-checklist",
+        "title": "IPLC 专线适用场景与核实清单：跨国办公、低延迟需求与常见宣传误区",
+        "cjk": 3021,
+        "primaryKeyword": "IPLC专线适用场景与核实"
+      },
+      {
+        "slug": "iplc-vs-public-internet-and-bgp-transit",
+        "title": "IPLC 专线与普通公网及 BGP 中转的稳定性、延迟与路由差异分析",
+        "cjk": 3080,
+        "primaryKeyword": "IPLC与BGP中转及公网差异"
+      }
+    ]
+  },
+  {
+    "pillarId": "technology",
+    "pillarName": "线路技术研究",
+    "subSlug": "bgp",
+    "subLabel": "BGP 路由",
+    "url": "/technology/bgp/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "bgp-anycast-routing-principles",
+        "title": "多线 BGP 路由调度原理：自治系统公告、三网协同与跨境选路机制",
+        "cjk": 2490,
+        "primaryKeyword": "BGP线路"
+      }
+    ]
+  },
+  {
+    "pillarId": "technology",
+    "pillarName": "线路技术研究",
+    "subSlug": "relay",
+    "subLabel": "网络中转",
+    "url": "/technology/relay/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "relay-vs-direct-routing",
+        "title": "中转转发与公网直连链路对比：跨境入口架构、稳定性与成本结构分析",
+        "cjk": 2535,
+        "primaryKeyword": "中转线路"
+      }
+    ]
+  },
+  {
+    "pillarId": "technology",
+    "pillarName": "线路技术研究",
+    "subSlug": "direct-connection",
+    "subLabel": "直连线路",
+    "url": "/technology/direct-connection/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "direct-connection-routing-analysis",
+        "title": "公网直连线路与三大运营商国际出口特性分析：163、CN2 GIA、AS9929 与 CMIN2 对比",
+        "cjk": 2418,
+        "primaryKeyword": "直连线路"
+      }
+    ]
+  },
+  {
+    "pillarId": "technology",
+    "pillarName": "线路技术研究",
+    "subSlug": "network-routing",
+    "subLabel": "路由调度",
+    "url": "/technology/network-routing/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "cross-border-network-routing-paths",
+        "title": "跨境网络去回程路由与 ASN 互联调度机制：对称路由、绕路识别与 IXP 价值",
+        "cjk": 2208,
+        "primaryKeyword": "路由调度"
+      }
+    ]
+  },
+  {
+    "pillarId": "technology",
+    "pillarName": "线路技术研究",
+    "subSlug": "latency",
+    "subLabel": "延迟分析",
+    "url": "/technology/latency/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "latency-and-packet-loss-diagnosis",
+        "title": "代理节点高延迟与丢包定位手册：RTT 构成、TCP 重传与 QoS 限速排查",
+        "cjk": 2400,
+        "primaryKeyword": "网络延迟"
+      }
+    ]
+  },
+  {
+    "pillarId": "technology",
+    "pillarName": "线路技术研究",
+    "subSlug": "packet-loss",
+    "subLabel": "丢包排查",
+    "url": "/technology/packet-loss/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "packet-loss-and-jitter-troubleshooting",
+        "title": "跨境链路丢包与抖动深度排查：从 ICMP 限速误判到 TCP 重传、UDP QoS 识别",
+        "cjk": 2203,
+        "primaryKeyword": "丢包"
+      }
+    ]
+  },
+  {
+    "pillarId": "technology",
+    "pillarName": "线路技术研究",
+    "subSlug": "traffic-multiplier",
+    "subLabel": "流量倍率",
+    "url": "/technology/traffic-multiplier/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "traffic-multiplier-billing-model",
+        "title": "机场流量倍率计费模型拆解：专线带宽成本、倍率换算与套餐真实单价评估",
+        "cjk": 2409,
+        "primaryKeyword": "机场流量倍率"
+      }
+    ]
+  },
+  {
+    "pillarId": "technology",
+    "pillarName": "线路技术研究",
+    "subSlug": "network-congestion",
+    "subLabel": "网络拥堵",
+    "url": "/technology/network-congestion/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "network-congestion-peak-hour-mechanism",
+        "title": "晚高峰跨境网络拥堵形成机制：国际出口队列饱和、Bufferbloat 与带宽争抢解析",
+        "cjk": 2223,
+        "primaryKeyword": "网络拥堵"
+      }
+    ]
+  },
+  {
+    "pillarId": "providers",
+    "pillarName": "机场品牌观察",
+    "subSlug": "directory",
+    "subLabel": "品牌名录",
+    "url": "/providers/directory/",
+    "articleCount": 2,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "iepl-dedicated-provider-profile-benchmark",
+        "title": "IEPL 专线型机场品牌观察档案与能力基准：结构、SLA 与成本边界",
+        "cjk": 2207,
+        "primaryKeyword": "IEPL专线机场档案"
+      },
+      {
+        "slug": "provider-architecture-directory-guide",
+        "title": "机场品牌名录与服务商定位分类指南：基础设施架构、门槛与档案标准",
+        "cjk": 2214,
+        "primaryKeyword": "机场品牌名录"
+      }
+    ]
+  },
+  {
+    "pillarId": "providers",
+    "pillarName": "机场品牌观察",
+    "subSlug": "reviews",
+    "subLabel": "深度评测",
+    "url": "/providers/reviews/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "provider-evaluation-methodology",
+        "title": "机场服务深度评测方法论：晚高峰稳定性、并发、解锁与真实速率测试标准",
+        "cjk": 2203,
+        "primaryKeyword": "机场服务评测标准"
+      }
+    ]
+  },
+  {
+    "pillarId": "providers",
+    "pillarName": "机场品牌观察",
+    "subSlug": "comparison",
+    "subLabel": "架构对比",
+    "url": "/providers/comparison/",
+    "articleCount": 2,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "low-cost-direct-vs-premium-iepl-comparison",
+        "title": "低价直连机场与高端专线机场全面对比：从基础设施成本到长期使用价值",
+        "cjk": 2200,
+        "primaryKeyword": "直连与专线机场对比"
+      },
+      {
+        "slug": "relay-cost-effective-provider-benchmark",
+        "title": "公网中转型高性价比机场架构观察与对比分析：单线入口、三网 BGP 与混合中转",
+        "cjk": 2201,
+        "primaryKeyword": "公网中转机场观察"
+      }
+    ]
+  },
+  {
+    "pillarId": "providers",
+    "pillarName": "机场品牌观察",
+    "subSlug": "updates",
+    "subLabel": "动态追踪",
+    "url": "/providers/updates/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "provider-updates-and-domain-tracking",
+        "title": "机场动态追踪指南：节点变更、协议升级、域名迁移与稳定性监测方法",
+        "cjk": 2209,
+        "primaryKeyword": "机场动态追踪方法"
+      }
+    ]
+  },
+  {
+    "pillarId": "providers",
+    "pillarName": "机场品牌观察",
+    "subSlug": "pricing",
+    "subLabel": "套餐价格",
+    "url": "/providers/pricing/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "provider-plan-pricing-and-billing-models",
+        "title": "机场套餐价格与计费模型拆解：月付、按量、重置周期与隐性倍率核算",
+        "cjk": 2205,
+        "primaryKeyword": "机场套餐价格分析"
+      }
+    ]
+  },
+  {
+    "pillarId": "providers",
+    "pillarName": "机场品牌观察",
+    "subSlug": "verification",
+    "subLabel": "资料核实",
+    "url": "/providers/verification/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "provider-information-verification-checklist",
+        "title": "机场品牌资料核实清单：官网真伪辨别、ASN 归属、审计条款与信息分级标准",
+        "cjk": 2204,
+        "primaryKeyword": "机场品牌资料核实"
+      }
+    ]
+  },
+  {
+    "pillarId": "use-cases",
+    "pillarName": "使用场景研究",
+    "subSlug": "ai-work",
+    "subLabel": "AI 科研与开发",
+    "url": "/use-cases/ai-work/",
+    "articleCount": 5,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "ai-api-timeout-and-disconnect-diagnosis",
+        "title": "AI API 调用超时与连接中断排查：从 DNS 解析到代理链路的完整诊断流程",
+        "cjk": 2533,
+        "primaryKeyword": "AI API连接"
+      },
+      {
+        "slug": "ai-coding-assistant-network-setup",
+        "title": "AI 编程助手的网络环境配置：IDE 插件、终端工具与远程开发连接差异",
+        "cjk": 2529,
+        "primaryKeyword": "AI开发网络"
+      },
+      {
+        "slug": "ai-development-and-research-network",
+        "title": "AI 科研与交互式开发网络需求分析：长连接稳定性、IP 纯净度与固定出口策略",
+        "cjk": 2532,
+        "primaryKeyword": "AI工具网络"
+      },
+      {
+        "slug": "ai-model-download-and-dependency-cache",
+        "title": "AI 模型下载与依赖安装的网络优化：权重文件、npm/pip 与镜像缓存策略",
+        "cjk": 2538,
+        "primaryKeyword": "AI模型下载"
+      },
+      {
+        "slug": "developer-cli-and-container-proxy-workflow",
+        "title": "开发者命令行与容器代理工作流：终端环境变量、Docker 拉取与 WSL2 镜像网络",
+        "cjk": 2530,
+        "primaryKeyword": "开发者代理配置"
+      }
+    ]
+  },
+  {
+    "pillarId": "use-cases",
+    "pillarName": "使用场景研究",
+    "subSlug": "cross-border-office",
+    "subLabel": "跨境办公",
+    "url": "/use-cases/cross-border-office/",
+    "articleCount": 5,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "cross-border-office-collaboration",
+        "title": "跨境办公与视频会议网络优化指南：低抖动传输、SaaS 鉴权稳定与企业 VPN 共存",
+        "cjk": 2539,
+        "primaryKeyword": "跨境办公"
+      },
+      {
+        "slug": "cross-border-office-network-security-guide",
+        "title": "跨境办公网络安全指南：公共无线接入、账号隔离与企业远程访问防护",
+        "cjk": 2536,
+        "primaryKeyword": "跨境办公安全"
+      },
+      {
+        "slug": "cross-border-team-daily-network-planning",
+        "title": "跨境业务团队如何建立稳定的日常办公网络：人员分工、终端与带宽规划",
+        "cjk": 2515,
+        "primaryKeyword": "海外办公网络"
+      },
+      {
+        "slug": "cross-border-team-file-transfer-optimization",
+        "title": "跨境团队日常文件传输优化：大文件上传、云盘同步与断点续传机制",
+        "cjk": 2501,
+        "primaryKeyword": "跨境文件传输"
+      },
+      {
+        "slug": "overseas-saas-access-instability-diagnosis",
+        "title": "海外 SaaS 平台访问不稳定怎么办：DNS 解析、连接延迟与跨国路径诊断",
+        "cjk": 2507,
+        "primaryKeyword": "海外SaaS访问"
+      }
+    ]
+  },
+  {
+    "pillarId": "use-cases",
+    "pillarName": "使用场景研究",
+    "subSlug": "streaming",
+    "subLabel": "流媒体解析",
+    "url": "/use-cases/streaming/",
+    "articleCount": 5,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "streaming-buffering-jitter-and-packet-loss",
+        "title": "视频播放频繁缓冲怎么办：带宽吞吐、抖动、丢包与缓冲策略排查",
+        "cjk": 2516,
+        "primaryKeyword": "视频缓冲排查"
+      },
+      {
+        "slug": "streaming-cdn-and-dns-unlock-analysis",
+        "title": "高清流媒体网络传输原理：4K HDR 码率核算、ABR 自适应缓冲与低倍率分流策略",
+        "cjk": 2528,
+        "primaryKeyword": "流媒体网络"
+      },
+      {
+        "slug": "streaming-playback-quality-evaluation-metrics",
+        "title": "流媒体播放质量如何科学评估：首帧加载时间、卡顿率与码率波动指标",
+        "cjk": 2506,
+        "primaryKeyword": "视频播放网络"
+      },
+      {
+        "slug": "streaming-regional-cdn-experience-differences",
+        "title": "不同地区视频播放体验差异解析：边缘节点密度、跨网调度与延迟影响",
+        "cjk": 2505,
+        "primaryKeyword": "流媒体节点调度"
+      },
+      {
+        "slug": "streaming-video-loading-cdn-and-dns",
+        "title": "流媒体视频加载原理：CDN 边缘调度、DNS 解析与网络路径机制",
+        "cjk": 2501,
+        "primaryKeyword": "流媒体CDN调度"
+      }
+    ]
+  },
+  {
+    "pillarId": "use-cases",
+    "pillarName": "使用场景研究",
+    "subSlug": "mobile",
+    "subLabel": "移动端漫游",
+    "url": "/use-cases/mobile/",
+    "articleCount": 5,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "mobile-ios-android-background-power-limits",
+        "title": "iOS 与 Android 移动网络权限解析：后台保活、省电限制与系统级连接策略",
+        "cjk": 2517,
+        "primaryKeyword": "手机网络连接"
+      },
+      {
+        "slug": "mobile-network-latency-spike-diagnosis",
+        "title": "手机网络延迟突然升高的原因：无线信号质量、基站切换与链路状态诊断",
+        "cjk": 2501,
+        "primaryKeyword": "移动网络优化"
+      },
+      {
+        "slug": "mobile-public-wifi-dns-and-privacy-safety",
+        "title": "手机公共 Wi-Fi 使用安全指南：DNS 风险、账号保护与隐私设置",
+        "cjk": 2523,
+        "primaryKeyword": "手机公共Wi-Fi安全"
+      },
+      {
+        "slug": "mobile-roaming-and-5g-stability",
+        "title": "移动端漫游与 5G 切换网络研究：防断流重连、低功耗协议选择与 App 分流",
+        "cjk": 2519,
+        "primaryKeyword": "移动端代理"
+      },
+      {
+        "slug": "mobile-wifi-cellular-handoff-troubleshooting",
+        "title": "手机在 Wi-Fi 与移动数据之间频繁切换怎么办：连接保持与断流排查",
+        "cjk": 2512,
+        "primaryKeyword": "Wi-Fi切换"
+      }
+    ]
+  },
+  {
+    "pillarId": "use-cases",
+    "pillarName": "使用场景研究",
+    "subSlug": "multi-device",
+    "subLabel": "多设备协同",
+    "url": "/use-cases/multi-device/",
+    "articleCount": 5,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "multi-device-and-home-gateway-setup",
+        "title": "多设备协同与家庭网络代理架构：并发 IP 限制原理、局域网共享与软路由选型",
+        "cjk": 2500,
+        "primaryKeyword": "多设备代理"
+      },
+      {
+        "slug": "multi-device-concurrent-meetings-and-transfers",
+        "title": "多台设备同时进行视频会议和文件传输的网络需求与带宽分配",
+        "cjk": 2504,
+        "primaryKeyword": "并发网络规划"
+      },
+      {
+        "slug": "multi-device-home-and-small-team-scaling",
+        "title": "家庭与小型团队网络规划：终端数量增长、带宽预算与长期扩展架构",
+        "cjk": 2500,
+        "primaryKeyword": "家庭网络协同"
+      },
+      {
+        "slug": "multi-device-speed-inconsistency-wifi-diagnosis",
+        "title": "多设备网络速度不一致怎么办：无线信道干扰、频段衰减与路由器性能排查",
+        "cjk": 2511,
+        "primaryKeyword": "家庭网络排查"
+      },
+      {
+        "slug": "multi-device-unified-desktop-mobile-tablet-env",
+        "title": "手机、电脑与平板如何建立统一的网络使用环境：配置同步与规则协同",
+        "cjk": 2581,
+        "primaryKeyword": "多设备网络"
+      }
+    ]
+  },
+  {
+    "pillarId": "use-cases",
+    "pillarName": "使用场景研究",
+    "subSlug": "remote-work",
+    "subLabel": "远程协作",
+    "url": "/use-cases/remote-work/",
+    "articleCount": 5,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "remote-work-cross-region-file-sync-efficiency",
+        "title": "跨地域团队文件同步方案：增量同步、锁冲突规避与带宽效率优化",
+        "cjk": 2524,
+        "primaryKeyword": "远程协作网络"
+      },
+      {
+        "slug": "remote-work-git-repository-access-troubleshooting",
+        "title": "Git 远程仓库访问异常分析：DNS 解析、认证失败、端口拦截与大仓库超时解决",
+        "cjk": 2535,
+        "primaryKeyword": "Git远程访问"
+      },
+      {
+        "slug": "remote-work-remote-desktop-lag-diagnosis",
+        "title": "远程桌面卡顿如何排查：延迟抖动、编码压缩与 UDP/TCP 传输调优",
+        "cjk": 2503,
+        "primaryKeyword": "远程桌面网络"
+      },
+      {
+        "slug": "remote-work-ssh-and-git-sessions",
+        "title": "远程运维与 SSH / Git / 远程桌面网络研究：会话保活、低抖动与终端接管",
+        "cjk": 2521,
+        "primaryKeyword": "远程办公网络"
+      },
+      {
+        "slug": "remote-work-ssh-keepalive-and-disconnect-fix",
+        "title": "SSH 连接频繁断开怎么办：KeepAlive 保活、NAT 超时与会话持久化排查",
+        "cjk": 2506,
+        "primaryKeyword": "SSH连接保活"
+      }
+    ]
+  },
+  {
+    "pillarId": "use-cases",
+    "pillarName": "使用场景研究",
+    "subSlug": "data-usage",
+    "subLabel": "流量规划",
+    "url": "/use-cases/data-usage/",
+    "articleCount": 5,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "data-usage-large-file-download-and-cloud-sync",
+        "title": "大文件下载与云端同步的流量计算：文件大小、重复传输与缓存影响",
+        "cjk": 2447,
+        "primaryKeyword": "下载流量计算"
+      },
+      {
+        "slug": "data-usage-multi-device-shared-network-budget",
+        "title": "多设备共享网络的流量规划：家庭与协同终端月度数据需求估算",
+        "cjk": 2506,
+        "primaryKeyword": "共享流量规划"
+      },
+      {
+        "slug": "data-usage-personal-budget-sheet-and-peak-risk",
+        "title": "如何建立个人网络流量预算表：使用记录、峰值预测与超额风险管理",
+        "cjk": 2488,
+        "primaryKeyword": "网络流量规划"
+      },
+      {
+        "slug": "data-usage-video-meetings-and-hd-streaming-cost",
+        "title": "视频会议和高清视频播放的流量消耗：码率、时长与月度成本计算",
+        "cjk": 2471,
+        "primaryKeyword": "视频流量消耗"
+      },
+      {
+        "slug": "monthly-data-usage-planning-guide",
+        "title": "不同工作负载下的月度代理流量规划指南：真实用量测算与倍率优化模型",
+        "cjk": 2516,
+        "primaryKeyword": "流量规划"
+      }
+    ]
+  },
+  {
+    "pillarId": "clients",
+    "pillarName": "客户端实验室",
+    "subSlug": "clash",
+    "subLabel": "Clash 生态",
+    "url": "/clients/clash/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "clash-mihomo-configuration-guide",
+        "title": "Clash（Mihomo 内核）入门配置指南：订阅导入、分流规则、TUN 模式与常见排错",
+        "cjk": 2295,
+        "primaryKeyword": "客户端教程"
+      }
+    ]
+  },
+  {
+    "pillarId": "clients",
+    "pillarName": "客户端实验室",
+    "subSlug": "clash-verge",
+    "subLabel": "Clash Verge",
+    "url": "/clients/clash-verge/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "clash-verge-rev-desktop-guide",
+        "title": "Clash Verge Rev 桌面端深度指南：服务模式、全局扩展覆写与内核切换教程",
+        "cjk": 2213,
+        "primaryKeyword": "Clash Verge Rev"
+      }
+    ]
+  },
+  {
+    "pillarId": "clients",
+    "pillarName": "客户端实验室",
+    "subSlug": "shadowrocket",
+    "subLabel": "Shadowrocket",
+    "url": "/clients/shadowrocket/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "shadowrocket-ios-setup-guide",
+        "title": "Shadowrocket（iOS / iPadOS）完整使用指南：延迟测试逻辑、分流配置与省电设置",
+        "cjk": 2206,
+        "primaryKeyword": "Shadowrocket"
+      }
+    ]
+  },
+  {
+    "pillarId": "clients",
+    "pillarName": "客户端实验室",
+    "subSlug": "v2rayn",
+    "subLabel": "v2rayN",
+    "url": "/clients/v2rayn/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "v2rayn-windows-client-guide",
+        "title": "v2rayN（Windows）客户端使用指南：多内核调度、系统代理与 TUN 路由设置",
+        "cjk": 2201,
+        "primaryKeyword": "v2rayN"
+      }
+    ]
+  },
+  {
+    "pillarId": "clients",
+    "pillarName": "客户端实验室",
+    "subSlug": "v2rayng",
+    "subLabel": "v2rayNG",
+    "url": "/clients/v2rayng/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "v2rayng-android-client-guide",
+        "title": "v2rayNG（Android）移动端配置教程：分应用代理、电池白名单与防断流设置",
+        "cjk": 2203,
+        "primaryKeyword": "v2rayNG"
+      }
+    ]
+  },
+  {
+    "pillarId": "clients",
+    "pillarName": "客户端实验室",
+    "subSlug": "sing-box",
+    "subLabel": "sing-box",
+    "url": "/clients/sing-box/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "sing-box-universal-client-guide",
+        "title": "sing-box 通用代理平台入门与配置架构解析：JSON 规则结构、SRS 规则集与官方客户端",
+        "cjk": 2200,
+        "primaryKeyword": "sing-box"
+      }
+    ]
+  },
+  {
+    "pillarId": "clients",
+    "pillarName": "客户端实验室",
+    "subSlug": "stash",
+    "subLabel": "Stash",
+    "url": "/clients/stash/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "stash-apple-ecosystem-guide",
+        "title": "Stash（iOS / macOS / tvOS）苹果生态全场景指南：Clash 规则兼容、覆写与客厅网关",
+        "cjk": 2202,
+        "primaryKeyword": "Stash"
+      }
+    ]
+  },
+  {
+    "pillarId": "clients",
+    "pillarName": "客户端实验室",
+    "subSlug": "installation",
+    "subLabel": "安装指南",
+    "url": "/clients/installation/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "client-installation-security-verification",
+        "title": "代理客户端安全下载与安装校验手册：识别假冒镜像站、SHA256 哈希核验与权限卫生",
+        "cjk": 2207,
+        "primaryKeyword": "客户端安全下载"
+      }
+    ]
+  },
+  {
+    "pillarId": "clients",
+    "pillarName": "客户端实验室",
+    "subSlug": "configuration",
+    "subLabel": "规则配置",
+    "url": "/clients/configuration/",
+    "articleCount": 5,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "client-dns-configuration-and-fakeip-tuning",
+        "title": "客户端 DNS 配置实战：Fake-IP、Redir-Host 与分流防泄漏",
+        "cjk": 2936,
+        "primaryKeyword": "客户端DNS与Fake-IP配置"
+      },
+      {
+        "slug": "multi-platform-client-config-sync-and-backup",
+        "title": "跨平台客户端配置同步与版本备份：桌面端与移动端规则统一",
+        "cjk": 3014,
+        "primaryKeyword": "跨平台客户端配置同步备份"
+      },
+      {
+        "slug": "proxy-client-rule-configuration-basics",
+        "title": "代理客户端规则配置基础：Rule、Proxy Group 与策略组逻辑详解",
+        "cjk": 3002,
+        "primaryKeyword": "客户端规则配置基础"
+      },
+      {
+        "slug": "rule-provider-and-override-automation",
+        "title": "远程规则集（Rule Provider）与本地覆写（Override）自动化配置",
+        "cjk": 2951,
+        "primaryKeyword": "Rule Provider与Override配置"
+      },
+      {
+        "slug": "yaml-and-json-client-profile-structure",
+        "title": "客户端配置文件结构解析：YAML 与 JSON 语法校验及字段含义",
+        "cjk": 2879,
+        "primaryKeyword": "客户端YAML与JSON配置结构"
+      }
+    ]
+  },
+  {
+    "pillarId": "clients",
+    "pillarName": "客户端实验室",
+    "subSlug": "subscription",
+    "subLabel": "订阅管理",
+    "url": "/clients/subscription/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "subscription-management-and-conversion",
+        "title": "机场订阅管理与订阅转换安全指南：格式差异、User-Agent 识别与自建转换防泄漏",
+        "cjk": 2233,
+        "primaryKeyword": "订阅转换"
+      }
+    ]
+  },
+  {
+    "pillarId": "knowledge",
+    "pillarName": "网络知识库",
+    "subSlug": "protocols",
+    "subLabel": "协议总览",
+    "url": "/knowledge/protocols/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "proxy-protocols-comparison",
+        "title": "Shadowsocks、Trojan、VLESS 与 Hysteria2 协议架构演进与传输特性对比",
+        "cjk": 2380,
+        "primaryKeyword": "网络协议"
+      }
+    ]
+  },
+  {
+    "pillarId": "knowledge",
+    "pillarName": "网络知识库",
+    "subSlug": "shadowsocks",
+    "subLabel": "Shadowsocks",
+    "url": "/knowledge/shadowsocks/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "shadowsocks-protocol-principles",
+        "title": "Shadowsocks 协议技术原理演进：从流加密漏洞到 AEAD 与 Shadowsocks 2022（SIP022）",
+        "cjk": 2203,
+        "primaryKeyword": "Shadowsocks"
+      }
+    ]
+  },
+  {
+    "pillarId": "knowledge",
+    "pillarName": "网络知识库",
+    "subSlug": "trojan",
+    "subLabel": "Trojan",
+    "url": "/knowledge/trojan/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "trojan-tls-camouflage-mechanism",
+        "title": "Trojan 协议伪装机制解析：TLS 1.3 通道复用、Fallback 回落与特征边界",
+        "cjk": 2201,
+        "primaryKeyword": "Trojan"
+      }
+    ]
+  },
+  {
+    "pillarId": "knowledge",
+    "pillarName": "网络知识库",
+    "subSlug": "vless",
+    "subLabel": "VLESS",
+    "url": "/knowledge/vless/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "vless-reality-xtls-architecture",
+        "title": "VLESS 与 Reality / XTLS-Vision 架构解析：无状态传输、消除嵌套 TLS 与免域名伪装",
+        "cjk": 2220,
+        "primaryKeyword": "VLESS"
+      }
+    ]
+  },
+  {
+    "pillarId": "knowledge",
+    "pillarName": "网络知识库",
+    "subSlug": "hysteria2",
+    "subLabel": "Hysteria2",
+    "url": "/knowledge/hysteria2/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "hysteria2-quic-brutal-congestion",
+        "title": "Hysteria2 协议原理与性能边界：QUIC 传输、Brutal 拥塞控制及 UDP QoS 限制",
+        "cjk": 2209,
+        "primaryKeyword": "Hysteria2"
+      }
+    ]
+  },
+  {
+    "pillarId": "knowledge",
+    "pillarName": "网络知识库",
+    "subSlug": "dns",
+    "subLabel": "DNS 机制",
+    "url": "/knowledge/dns/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "dns-doh-fakeip-leak-prevention",
+        "title": "代理环境下的 DNS 机制解析：DoH/DoT 加密解析、Fake-IP 原理与 DNS 泄漏防护",
+        "cjk": 2209,
+        "primaryKeyword": "DNS"
+      }
+    ]
+  },
+  {
+    "pillarId": "knowledge",
+    "pillarName": "网络知识库",
+    "subSlug": "tun",
+    "subLabel": "TUN 模式",
+    "url": "/knowledge/tun/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "tun-mode-virtual-nic-principles",
+        "title": "TUN 模式与虚拟网卡底层原理：三层流量接管、协议栈差异与系统代理对比",
+        "cjk": 2207,
+        "primaryKeyword": "TUN模式"
+      }
+    ]
+  },
+  {
+    "pillarId": "knowledge",
+    "pillarName": "网络知识库",
+    "subSlug": "routing",
+    "subLabel": "分流路由",
+    "url": "/knowledge/routing/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "split-routing-geosite-geoip-rules",
+        "title": "代理分流路由规则原理：GeoSite、GeoIP 匹配优先级与 no-resolve 避坑指南",
+        "cjk": 2203,
+        "primaryKeyword": "分流路由"
+      }
+    ]
+  },
+  {
+    "pillarId": "knowledge",
+    "pillarName": "网络知识库",
+    "subSlug": "ip-address",
+    "subLabel": "IP 地址基础",
+    "url": "/knowledge/ip-address/",
+    "articleCount": 5,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "asn-autonomous-system-and-bgp-basics",
+        "title": "ASN是什么：自治系统编号、网络归属与BGP路由基础",
+        "cjk": 3004,
+        "primaryKeyword": "ASN自治系统与BGP"
+      },
+      {
+        "slug": "datacenter-ip-vs-residential-ip-differences",
+        "title": "数据中心IP与住宅IP有什么区别：来源、用途及识别方式",
+        "cjk": 3037,
+        "primaryKeyword": "数据中心IP与住宅IP区别"
+      },
+      {
+        "slug": "ip-address-ipv4-ipv6-fundamentals",
+        "title": "IP地址是什么：IPv4与IPv6结构、分类及实际应用",
+        "cjk": 3053,
+        "primaryKeyword": "IP地址基础与IPv4/IPv6"
+      },
+      {
+        "slug": "ip-geolocation-lookup-and-accuracy",
+        "title": "IP地址归属地查询指南：地理位置、运营商与查询结果误差",
+        "cjk": 3045,
+        "primaryKeyword": "IP归属地查询与误差"
+      },
+      {
+        "slug": "public-ip-private-ip-nat-and-cgnat",
+        "title": "公网IP、内网IP与CGNAT详解：家庭网络地址转换机制",
+        "cjk": 3078,
+        "primaryKeyword": "公网IP内网IP与CGNAT"
+      }
+    ]
+  },
+  {
+    "pillarId": "knowledge",
+    "pillarName": "网络知识库",
+    "subSlug": "residential-ip",
+    "subLabel": "住宅 IP",
+    "url": "/knowledge/residential-ip/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "ip-address-residential-vs-datacenter",
+        "title": "代理落地 IP 属性深度科普：数据中心 IP、住宅 IP（家宽）、原生 IP 与风控机制",
+        "cjk": 2201,
+        "primaryKeyword": "住宅IP"
+      }
+    ]
+  },
+  {
+    "pillarId": "knowledge",
+    "pillarName": "网络知识库",
+    "subSlug": "network-security",
+    "subLabel": "网络安全",
+    "url": "/knowledge/network-security/",
+    "articleCount": 5,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "dns-security-and-privacy-protection",
+        "title": "DNS安全与隐私保护：解析过程、DNS泄漏及常见风险分析",
+        "cjk": 3026,
+        "primaryKeyword": "DNS安全与隐私保护"
+      },
+      {
+        "slug": "network-account-security-and-passkeys",
+        "title": "网络账号安全防护指南：密码管理、双因素认证与设备登录管理",
+        "cjk": 3184,
+        "primaryKeyword": "网络账号安全防护"
+      },
+      {
+        "slug": "network-transport-security-https-tls",
+        "title": "网络传输安全基础：HTTPS、TLS证书与数据加密的工作原理",
+        "cjk": 3384,
+        "primaryKeyword": "HTTPS与TLS传输安全"
+      },
+      {
+        "slug": "personal-network-privacy-and-fingerprinting",
+        "title": "个人网络隐私保护指南：IP信息、浏览器指纹与数据追踪机制",
+        "cjk": 3092,
+        "primaryKeyword": "个人网络隐私保护"
+      },
+      {
+        "slug": "public-wifi-security-and-privacy-guide",
+        "title": "公共Wi-Fi安全使用指南：连接风险、账号保护与隐私防护",
+        "cjk": 3033,
+        "primaryKeyword": "公共Wi-Fi安全使用"
+      }
+    ]
+  },
+  {
+    "pillarId": "insights",
+    "pillarName": "行业观察与实用指南",
+    "subSlug": "industry-research",
+    "subLabel": "行业研究",
+    "url": "/insights/industry-research/",
+    "articleCount": 2,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "cross-border-network-compliance-and-privacy-boundary",
+        "title": "跨境网络使用合规边界、数据安全与个人数字隐私保护原则",
+        "cjk": 2203,
+        "primaryKeyword": "跨境网络隐私与安全边界"
+      },
+      {
+        "slug": "industry-cost-structure-and-supply-analysis",
+        "title": "跨境代理行业成本结构与市场供给分析：从物理带宽到运维门槛的底层拆解",
+        "cjk": 2203,
+        "primaryKeyword": "机场行业成本结构"
+      }
+    ]
+  },
+  {
+    "pillarId": "insights",
+    "pillarName": "行业观察与实用指南",
+    "subSlug": "market-changes",
+    "subLabel": "市场变化",
+    "url": "/insights/market-changes/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "market-protocol-and-upstream-trends-2027",
+        "title": "机场行业技术演进与市场变化观察：协议栈升级、上游调整与客户端统一趋势",
+        "cjk": 2204,
+        "primaryKeyword": "机场行业技术趋势"
+      }
+    ]
+  },
+  {
+    "pillarId": "insights",
+    "pillarName": "行业观察与实用指南",
+    "subSlug": "buying-guide",
+    "subLabel": "选购指南",
+    "url": "/insights/buying-guide/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "proxy-plan-buying-guide",
+        "title": "机场套餐结构拆解与选购决策框架：流量周期、并发限制与服务风险识别",
+        "cjk": 2276,
+        "primaryKeyword": "机场套餐"
+      }
+    ]
+  },
+  {
+    "pillarId": "insights",
+    "pillarName": "行业观察与实用指南",
+    "subSlug": "payment-methods",
+    "subLabel": "支付方式",
+    "url": "/insights/payment-methods/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "payment-channels-and-privacy-safety-guide",
+        "title": "机场付款方式、账单安全与个人隐私最小化保护实用指南",
+        "cjk": 2207,
+        "primaryKeyword": "机场付款方式与隐私"
+      }
+    ]
+  },
+  {
+    "pillarId": "insights",
+    "pillarName": "行业观察与实用指南",
+    "subSlug": "service-risks",
+    "subLabel": "服务风险",
+    "url": "/insights/service-risks/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "service-risk-and-outage-contingency-guide",
+        "title": "机场服务风险识别、突发跑路预警与高可用冗余应急预案",
+        "cjk": 2210,
+        "primaryKeyword": "机场服务风险应对"
+      }
+    ]
+  },
+  {
+    "pillarId": "insights",
+    "pillarName": "行业观察与实用指南",
+    "subSlug": "faq",
+    "subLabel": "常见问题",
+    "url": "/insights/faq/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "network-proxy-terminology-and-common-faq",
+        "title": "专线网络与机场使用高频常见问题合集（FAQ）：概念澄清与实战答疑",
+        "cjk": 2207,
+        "primaryKeyword": "机场常见问题合集"
+      }
+    ]
+  },
+  {
+    "pillarId": "insights",
+    "pillarName": "行业观察与实用指南",
+    "subSlug": "troubleshooting",
+    "subLabel": "故障排查",
+    "url": "/insights/troubleshooting/",
+    "articleCount": 1,
+    "hasNoindex": false,
+    "articles": [
+      {
+        "slug": "systematic-proxy-troubleshooting-handbook",
+        "title": "代理故障系统性排查手册：断连、部分网页打不开、SSL 报错与高延迟诊断流",
+        "cjk": 2351,
+        "primaryKeyword": "代理故障排查手册"
+      }
+    ]
+  }
+]

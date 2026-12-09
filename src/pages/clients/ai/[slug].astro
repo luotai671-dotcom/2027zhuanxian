@@ -1,0 +1,394 @@
+---
+import { getEntry, render } from 'astro:content';
+import {
+  ChevronRight,
+  ExternalLink,
+  CheckCircle2,
+  AlertTriangle,
+  Scale,
+  ArrowLeft,
+  Calendar,
+  Monitor,
+  Tag,
+} from 'lucide-astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  ALL_AI_TOOLS,
+  getRelatedAiTools,
+  getAiToolUrl,
+  type AiToolEntry,
+} from '@/utils/aiTools';
+
+export function getStaticPaths() {
+  return ALL_AI_TOOLS.map((tool) => ({
+    params: { slug: tool.slug },
+    props: { tool },
+  }));
+}
+
+interface Props {
+  tool: AiToolEntry;
+}
+
+const { tool } = Astro.props;
+const guideEntry = await getEntry('aiGuides', tool.slug);
+const rendered = guideEntry ? await render(guideEntry) : null;
+const headings = rendered ? rendered.headings.filter((h) => h.depth === 2 || h.depth === 3) : [];
+const Content = rendered ? rendered.Content : null;
+
+const relatedTools = getRelatedAiTools(tool, 4);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: 'AI工具中心', url: '/clients/' },
+  { name: tool.name, url: getAiToolUrl(tool.slug) },
+];
+
+const faqs = guideEntry?.data.faqs ?? [
+  {
+    question: `${tool.name} 目前是否提供免费试用或免费版？`,
+    answer: tool.freePlanInfo,
+  },
+  {
+    question: `${tool.name} 支持哪些操作系统或设备？`,
+    answer: `当前支持：${tool.supportedPlatforms.join('、')}。`,
+  },
+  {
+    question: `${tool.name} 适合哪些用户使用？`,
+    answer: tool.suitableUsers,
+  },
+  {
+    question: `使用 ${tool.name} 时如何核实最新官方价格与政策？`,
+    answer: `请直接以 ${tool.officialUrl} 官方网站实时公告为准；本文档最近核实日期为 ${tool.lastVerified}。`,
+  },
+];
+---
+
+<BaseLayout
+  title={guideEntry?.data.title ?? tool.seoTitle}
+  description={guideEntry?.data.description ?? tool.seoDescription}
+  schemaType="Article"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  publishedAt={guideEntry?.data.publishedAt ?? new Date(tool.lastVerified)}
+  updatedAt={guideEntry?.data.updatedAt ?? new Date(tool.lastVerified)}
+>
+  <!-- 顶部面包屑与首屏 -->
+  <section class="border-b border-[var(--border-subtle)] bg-[#f3ede2]/65 py-8 sm:py-10 dark:bg-[#1a1714]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="面包屑导航" class="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-stone-500 sm:text-sm dark:text-stone-400">
+        <a href="/" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">首页</a>
+        <ChevronRight class="h-3.5 w-3.5" />
+        <a href="/clients/" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">AI工具与客户端中心</a>
+        <ChevronRight class="h-3.5 w-3.5" />
+        <span class="font-medium text-[#0f2942] dark:text-stone-200">{tool.name}</span>
+      </nav>
+
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-full bg-[#0d9488]/15 px-3 py-0.5 text-xs font-bold text-[#0d9488] dark:text-teal-300">
+              {tool.categoryName}
+            </span>
+            <span class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-0.5 text-xs font-medium text-stone-600 dark:text-stone-300">
+              提供方：{tool.provider}
+            </span>
+            <span class="inline-flex items-center gap-1 text-xs text-stone-500 dark:text-stone-400">
+              <Calendar class="h-3.5 w-3.5" />
+              最近核实：{tool.lastVerified}
+            </span>
+          </div>
+          <h1 class="mt-3 text-2xl font-extrabold tracking-tight text-[#0f2942] sm:text-4xl dark:text-stone-100">
+            {guideEntry?.data.title ?? `${tool.name} 工具档案与完整图文使用教程`}
+          </h1>
+          <p class="mt-2.5 text-sm leading-relaxed text-stone-600 sm:text-base dark:text-stone-300">
+            {tool.description}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a
+            href={tool.officialUrl}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-[#0d9488] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0f766e]"
+          >
+            访问 {tool.name} 官网
+            <ExternalLink class="h-4 w-4" />
+          </a>
+          <a
+            href="/clients/ai/compare/"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2.5 text-sm font-semibold text-[#0f2942] hover:border-[#1d4ed8]/40 dark:text-stone-200"
+          >
+            <Scale class="h-4 w-4" />
+            对比同类工具
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三栏主体：左侧目录 + 中间档案与图文教程 + 右侧信息与相关推荐（移动端单列） -->
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <!-- 左侧目录 -->
+      <aside class="lg:col-span-3 order-2 lg:order-1">
+        <div class="sticky top-20 space-y-5">
+          {headings.length > 0 && (
+            <nav aria-label="教程目录" class="research-card p-4">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#0f2942] dark:text-stone-200">
+                本页内容目录
+              </h2>
+              <ul class="mt-3 space-y-1.5 text-xs">
+                <li>
+                  <a href="#tool-profile" class="block py-1 font-medium text-[#0d9488] hover:underline">
+                    一、工具档案与版本定价
+                  </a>
+                </li>
+                {headings.map((h) => (
+                  <li class={h.depth === 3 ? 'pl-3' : ''}>
+                    <a
+                      href={`#${h.slug}`}
+                      class="block py-1 text-stone-600 hover:text-[#1d4ed8] transition-colors dark:text-stone-300"
+                    >
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a href="#tool-faq" class="block py-1 font-medium text-stone-600 hover:text-[#1d4ed8] dark:text-stone-300">
+                    常见问题（FAQ）
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          )}
+
+          <a
+            href="/clients/"
+            class="flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2.5 text-xs font-semibold text-[#0f2942] hover:border-[#0d9488] dark:text-stone-200"
+          >
+            <ArrowLeft class="h-3.5 w-3.5" />
+            返回 AI 工具导航中心
+          </a>
+        </div>
+      </aside>
+
+      <!-- 中间主内容：第一部分 工具档案 + 第二部分 图文教程 -->
+      <main class="lg:col-span-6 order-1 lg:order-2 space-y-8 min-w-0">
+        <!-- 第一部分：工具档案 -->
+        <section id="tool-profile" class="research-card p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+            <h2 class="text-xl font-extrabold text-[#0f2942] dark:text-stone-100">
+              第一部分：{tool.name} 官方工具档案
+            </h2>
+            <span class="text-xs text-stone-500 dark:text-stone-400">可用性：{tool.availability}</span>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2 text-sm">
+            <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)]/70 p-3.5">
+              <h3 class="text-xs font-bold text-[#0d9488]">核心优势</h3>
+              <ul class="mt-2 space-y-1.5 text-xs text-stone-700 dark:text-stone-300">
+                {tool.advantages.map((adv) => (
+                  <li class="flex items-start gap-1.5">
+                    <CheckCircle2 class="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0d9488]" />
+                    <span>{adv}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)]/70 p-3.5">
+              <h3 class="text-xs font-bold text-amber-700 dark:text-amber-300">使用局限与注意</h3>
+              <ul class="mt-2 space-y-1.5 text-xs text-stone-700 dark:text-stone-300">
+                {tool.limitations.map((lim) => (
+                  <li class="flex items-start gap-1.5">
+                    <AlertTriangle class="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
+                    <span>{lim}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)]/70 p-4 text-xs leading-relaxed space-y-2">
+            <div>
+              <strong class="text-[#0f2942] dark:text-stone-100">免费版本：</strong>
+              <span class="text-stone-600 dark:text-stone-300">{tool.freePlanInfo}</span>
+            </div>
+            <div>
+              <strong class="text-[#0f2942] dark:text-stone-100">付费与订阅方案：</strong>
+              <span class="text-stone-600 dark:text-stone-300">{tool.pricingInfo}</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 第二部分：完整图文操作教程 -->
+        <article id="ai-tutorial-body" class="research-card p-6 sm:p-8 prose prose-stone dark:prose-invert max-w-none">
+          {Content ? (
+            <Content />
+          ) : (
+            <p class="text-sm text-stone-500">
+              当前工具已建档完成，详细分步图文教程正在补充校对中，请先参照官网文档体验。
+            </p>
+          )}
+        </article>
+
+        <!-- 常见问题 -->
+        <section id="tool-faq" class="research-card p-6">
+          <h2 class="text-xl font-extrabold text-[#0f2942] dark:text-stone-100">
+            {tool.name} 常见问题解答（FAQ）
+          </h2>
+          <div class="mt-4 space-y-3">
+            {faqs.map((faq) => (
+              <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)]/60 p-4">
+                <h3 class="text-sm font-bold text-[#0f2942] dark:text-stone-100">{faq.question}</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-stone-600 dark:text-stone-300">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <!-- 右侧工具信息与相关推荐 -->
+      <aside class="lg:col-span-3 order-3 space-y-5">
+        <div class="research-card p-5 space-y-4">
+          <h2 class="text-sm font-extrabold text-[#0f2942] dark:text-stone-100">工具速览参数</h2>
+          <dl class="space-y-3 text-xs">
+            <div>
+              <dt class="text-stone-500 dark:text-stone-400">官方网站</dt>
+              <dd class="mt-0.5">
+                <a
+                  href={tool.officialUrl}
+                  target="_blank"
+                  rel="nofollow noopener noreferrer"
+                  class="inline-flex items-center gap-1 font-semibold text-[#1d4ed8] hover:underline break-all dark:text-sky-400"
+                >
+                  {tool.officialUrl}
+                  <ExternalLink class="h-3 w-3 shrink-0" />
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt class="flex items-center gap-1 text-stone-500 dark:text-stone-400">
+                <Monitor class="h-3.5 w-3.5" />
+                支持平台
+              </dt>
+              <dd class="mt-1 flex flex-wrap gap-1">
+                {tool.supportedPlatforms.map((p) => (
+                  <span class="rounded border border-[var(--border-subtle)] bg-[var(--bg-page)] px-2 py-0.5 text-[11px] text-stone-700 dark:text-stone-300">
+                    {p}
+                  </span>
+                ))}
+              </dd>
+            </div>
+            <div>
+              <dt class="text-stone-500 dark:text-stone-400">适用人群</dt>
+              <dd class="mt-0.5 text-stone-700 dark:text-stone-300">{tool.suitableUsers}</dd>
+            </div>
+            <div>
+              <dt class="flex items-center gap-1 text-stone-500 dark:text-stone-400">
+                <Tag class="h-3.5 w-3.5" />
+                核心特性
+              </dt>
+              <dd class="mt-1 space-y-1 text-stone-700 dark:text-stone-300">
+                {tool.features.map((f) => (
+                  <div>• {f}</div>
+                ))}
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- 相关工具推荐 -->
+        <div class="research-card p-5">
+          <h2 class="text-sm font-extrabold text-[#0f2942] dark:text-stone-100">同类与关联 AI 工具推荐</h2>
+          <div class="mt-3 space-y-2.5">
+            {relatedTools.map((rel) => (
+              <a
+                href={getAiToolUrl(rel.slug)}
+                class="block rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)]/60 p-3 transition-colors hover:border-[#0d9488]"
+              >
+                <div class="flex items-center justify-between">
+                  <strong class="text-xs font-bold text-[#0f2942] dark:text-stone-100">{rel.name}</strong>
+                  <span class="text-[10px] text-[#0d9488]">{rel.categoryName.replace('AI', '')}</span>
+                </div>
+                <p class="mt-1 text-[11px] text-stone-500 line-clamp-1 dark:text-stone-400">
+                  {rel.description}
+                </p>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- 网络环境延伸阅读 -->
+        <div class="research-card p-5 text-xs space-y-2">
+          <h2 class="text-sm font-extrabold text-[#0f2942] dark:text-stone-100">AI 网络环境与客户端配套</h2>
+          <p class="text-stone-600 dark:text-stone-400">
+            如在使用海外 AI 工具时遇到长连接断流或本地终端代理问题，可查阅：
+          </p>
+          <ul class="space-y-1.5 font-medium text-[#1d4ed8] dark:text-sky-400">
+            <li><a href="/use-cases/ai-development-and-research-network/" class="hover:underline">• AI 科研与开发长连接需求分析</a></li>
+            <li><a href="/use-cases/ai-api-timeout-and-disconnect-diagnosis/" class="hover:underline">• AI API 调用超时诊断手册</a></li>
+            <li><a href="/clients/clash-verge-rev-desktop-guide/" class="hover:underline">• Clash Verge Rev 桌面端设置</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 图片点击放大 Lightbox -->
+  <div
+    id="ai-img-lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-label="放大查看操作示意图"
+  >
+    <button
+      id="ai-lightbox-close"
+      type="button"
+      class="absolute right-5 top-5 rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-bold text-white hover:bg-white/30"
+    >
+      关闭 ✕
+    </button>
+    <img
+      id="ai-lightbox-img"
+      src=""
+      alt=""
+      class="max-h-[88vh] max-w-[94vw] rounded-xl bg-white shadow-2xl"
+    />
+  </div>
+
+  <script is:inline>
+    (function () {
+      const body = document.getElementById('ai-tutorial-body');
+      const modal = document.getElementById('ai-img-lightbox');
+      const modalImg = document.getElementById('ai-lightbox-img');
+      const closeBtn = document.getElementById('ai-lightbox-close');
+      if (!body || !modal || !modalImg) return;
+
+      body.querySelectorAll('img').forEach((img) => {
+        img.classList.add('cursor-zoom-in', 'rounded-xl', 'border', 'border-stone-200', 'shadow-sm');
+        img.addEventListener('click', () => {
+          modalImg.src = img.src;
+          modalImg.alt = img.alt || '操作示意图放大预览';
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+      });
+
+      function close() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', close);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) close();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') close();
+      });
+    })();
+  </script>
+</BaseLayout>

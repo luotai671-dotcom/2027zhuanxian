@@ -64,7 +64,7 @@ faqs:
 
 要理解为什么这是误判，必须区分路由器的两个平面：
 1. **数据转发平面（Data Plane）**：由专用 ASIC 硬件芯片高速处理，负责把你的代理数据包转发到下一跳，吞吐极高；
-2. **控制平面（Control Plane / CPU）**：负责处理 BGP 路由计算，以及回复 `ICMP Time Exceeded`（Traceroute/MTR 用来探测每一跳的报文）。
+2. **控制平面（Control Plane / CPU）**：负责处理 [BGP 路由](/technology/bgp-anycast-routing-principles/)计算，以及回复 `ICMP Time Exceeded`（Traceroute/MTR 用来探测每一跳的报文）。
 
 为了防止恶意洪水攻击耗尽路由器 CPU，运营商骨干网普遍开启了 **ICMP 响应限速（CoPP）**——每秒只回复极少量探测包，多余的探测请求直接丢弃。因此，**解读 MTR 报告的黄金法则是“由后往前看”**：
 - **情形 A**：第 4 跳显示 50% 丢包，但第 5 跳到最后一跳全部是 **0% 丢包** → **链路完全正常**，第 4 跳只是 ICMP 限速；
@@ -74,7 +74,7 @@ faqs:
 
 ## 二、为什么小比例丢包会重创代理速度？
 
-根据经典的 TCP 吞吐量估算模型（Mathis 公式），TCP 最大吞吐量与 RTT 延迟及丢包率 $p$ 的平方根成反比：
+根据经典的 TCP 吞吐量估算模型（Mathis 公式），TCP 最大吞吐量与 [RTT](/technology/latency-and-packet-loss-diagnosis/) 延迟及丢包率 $p$ 的平方根成反比：
 
 $$\text{Throughput} \propto \frac{\text{MSS}}{\text{RTT} \times \sqrt{p}}$$
 
@@ -124,7 +124,7 @@ $$\text{Throughput} \propto \frac{\text{MSS}}{\text{RTT} \times \sqrt{p}}$$
 - **Q1：为什么 MTR 第二跳（光猫或小区汇聚）显示 40% 丢包，但最后目标服务器是 0% 丢包？**
   这是最常见的误判。核心路由器与部分运营商网关对发往自身控制平面的 ICMP TTL 超时回应做了严格限速（Control Plane Policing），但对正常穿过它的数据转发流量并不丢包。只要最后一跳丢包率为 0%，前面的中间跳数丢包就可以忽略。
 - **Q2：1% 的丢包率真的会严重影响使用吗？**
-  取决于传输协议与 RTT 延迟。在 150ms 的跨太平洋链路上，哪怕只有 1%–2% 的丢包，也会让基于传统 Cubic 的单线程 TCP 吞吐量暴跌 70% 以上；而在 15ms 的深港专线上，影响相对温和但仍会拖慢网页并发加载。
+  取决于[传输协议](/knowledge/proxy-protocols-comparison/)与 RTT 延迟。在 150ms 的跨太平洋链路上，哪怕只有 1%–2% 的丢包，也会让基于传统 Cubic 的单线程 TCP 吞吐量暴跌 70% 以上；而在 15ms 的深港专线上，影响相对温和但仍会拖慢网页并发加载。
 - **Q3：什么是“双向丢包”与“单向丢包”？**
   去程丢包（上行丢包）与回程丢包（下行丢包）可能并不对称。普通 Ping 只能看到“去程+回程”的总丢包，无法分辨哪一侧出了问题；需要从服务器向本地反向执行 MTR 才能定位回程丢包。
 - **Q4：高抖动（Jitter）和丢包哪个更影响远程办公？**

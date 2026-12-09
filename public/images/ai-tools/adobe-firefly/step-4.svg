@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" role="img" aria-label="Adobe Firefly 完成第一次核心实操任务 操作示意图">
+  <rect width="880" height="460" rx="16" fill="#faf7f2"/>
+  <rect x="16" y="16" width="848" height="428" rx="12" fill="#ffffff" stroke="#d6d0c4" stroke-width="1.5"/>
+  <!-- Top Bar -->
+  <rect x="16" y="16" width="848" height="52" rx="12" fill="#451a03"/>
+  <rect x="16" y="54" width="848" height="14" fill="#451a03"/>
+  <circle cx="42" cy="42" r="6" fill="#ef4444"/>
+  <circle cx="62" cy="42" r="6" fill="#f59e0b"/>
+  <circle cx="82" cy="42" r="6" fill="#10b981"/>
+  <rect x="112" y="28" width="430" height="28" rx="6" fill="#1e3a5f"/>
+  <text x="128" y="47" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="13" fill="#e2e8f0">firefly.adobe.com — Adobe Firefly</text>
+  <rect x="708" y="28" width="136" height="28" rx="14" fill="#b45309"/>
+  <text x="776" y="46" text-anchor="middle" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#ffffff">操作示意图 · 步骤 4</text>
+
+  <!-- Title Area -->
+  <text x="44" y="106" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="22" font-weight="800" fill="#451a03">Adobe Firefly：完成第一次核心实操任务</text>
+  <text x="44" y="132" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="14" fill="#57534e">以清晰的目标、背景约束与输出格式要求发起首次实战执行</text>
+  <line x1="44" y1="150" x2="836" y2="150" stroke="#e7e2d8" stroke-width="1.5"/>
+
+  <!-- 3 Flow Cards -->
+  
+  <rect x="44" y="172" width="252" height="214" rx="10" fill="#fffbeb" stroke="#b45309" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="60" y="190" width="64" height="24" rx="6" fill="#b45309"/>
+  <text x="92" y="206" text-anchor="middle" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#ffffff">输入阶段</text>
+  <text x="60" y="240" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#451a03">明确任务背景</text>
+  <text x="60" y="268" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="13" fill="#44403c">说明角色与目标受众</text>
+  <text x="60" y="292" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="13" fill="#44403c">必要时上传参考资料/代码</text>
+  <rect x="60" y="324" width="220" height="44" rx="8" fill="#ffffff" stroke="#e7e2d8"/>
+  <text x="72" y="350" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#b45309">结构化描述需求更精准</text>
+  <rect x="314" y="172" width="252" height="214" rx="10" fill="#fffbeb" stroke="#b45309" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="330" y="190" width="64" height="24" rx="6" fill="#b45309"/>
+  <text x="362" y="206" text-anchor="middle" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#ffffff">执行过程</text>
+  <text x="330" y="240" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#451a03">观察生成与推理</text>
+  <text x="330" y="268" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="13" fill="#44403c">调用：网页端文生图、生成式填充（去路人</text>
+  <text x="330" y="292" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="13" fill="#44403c">等待核心结果流式返回</text>
+  <rect x="330" y="324" width="220" height="44" rx="8" fill="#ffffff" stroke="#e7e2d8"/>
+  <text x="342" y="350" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#b45309">必要时中途暂停或微调</text>
+  <rect x="584" y="172" width="252" height="214" rx="10" fill="#fffbeb" stroke="#b45309" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="600" y="190" width="64" height="24" rx="6" fill="#b45309"/>
+  <text x="632" y="206" text-anchor="middle" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#ffffff">输出验收</text>
+  <text x="600" y="240" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#451a03">核对并二次迭代</text>
+  <text x="600" y="268" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="13" fill="#44403c">检查关键事实与格式细节</text>
+  <text x="600" y="292" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="13" fill="#44403c">复制、导出或局部继续修改</text>
+  <rect x="600" y="324" width="220" height="44" rx="8" fill="#ffffff" stroke="#e7e2d8"/>
+  <text x="612" y="350" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#b45309">保存成果至本地工作流</text>
+
+  <!-- Footer Note -->
+  <text x="44" y="422" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="12" fill="#78716c">所属分类：AI图片与设计 | 提供方：Adobe | 2027专线机场研究站原创操作示意图（非真实界面截屏）</text>
+</svg>

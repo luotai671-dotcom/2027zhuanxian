@@ -1,76 +1,159 @@
 ---
-import { PILLARS, SITE_CONFIG } from '@/config/site';
+import { ChevronDown } from 'lucide-astro';
+import { SITE_CONFIG } from '@/config/site';
+import { getFooterData } from '@/utils/footer';
+
+const footer = await getFooterData();
 ---
 
 <footer class="mt-20 border-t border-[var(--border-subtle)] bg-[#f3ede2]/75 dark:bg-[#1a1714]">
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="grid gap-10 lg:grid-cols-12">
-      <!-- 品牌与研究定位 -->
-      <div class="lg:col-span-5 space-y-3">
+    <!-- 顶部：网站品牌介绍与数据透明度声明 -->
+    <div class="flex flex-col gap-5 border-b border-[var(--border-subtle)] pb-8 lg:flex-row lg:items-center lg:justify-between">
+      <div class="max-w-3xl space-y-2.5">
         <div class="flex items-center gap-2.5">
-          <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#0f2942] text-xs font-bold text-white dark:bg-[#1d4ed8]">
-            27
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0f2942] text-white shadow-sm ring-1 ring-[#1d4ed8]/30 dark:bg-[#1d4ed8]">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17L10 11L14 15L20 7" stroke="#14b8a6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="4" cy="17" r="2" fill="#ffffff" />
+              <circle cx="10" cy="11" r="2" fill="#ffffff" />
+              <circle cx="14" cy="15" r="2" fill="#ffffff" />
+              <circle cx="20" cy="7" r="2" fill="#14b8a6" />
+            </svg>
           </span>
-          <span class="text-base font-bold text-[#0f2942] dark:text-stone-100">
+          <span class="text-base font-extrabold text-[#0f2942] dark:text-stone-100">
             {SITE_CONFIG.brandName}
           </span>
+          <span class="rounded-md border border-[#0d9488]/30 bg-[#0d9488]/10 px-2 py-0.5 text-[11px] font-semibold text-[#0d9488] dark:text-teal-300">
+            独立研究 · 资料核实
+          </span>
         </div>
-        <p class="text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-          {SITE_CONFIG.defaultDescription}
+        <p class="text-sm leading-relaxed text-stone-700 dark:text-stone-300">
+          专注机场行业研究、线路技术解析、品牌资料核实、套餐结构分析、客户端配置与网络知识科普，提供系统化的技术参考和独立研究内容。
         </p>
-        <p class="text-xs text-stone-500 dark:text-stone-500">
-          所有技术参数与品牌资料均标注来源与核实日期，拒绝虚构测速或商业软文排序。
+        <p class="text-xs text-stone-500 dark:text-stone-400">
+          本站内容基于公开资料、技术文档与可核实信息整理，明确区分公开信息、推广合作和实际测试结果。
         </p>
       </div>
 
-      <!-- 六大研究板块直达 -->
-      <div class="lg:col-span-4 space-y-3">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
-          研究板块索引
-        </h2>
-        <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-          {PILLARS.map((pillar) => (
-            <li>
-              <a
-                href={pillar.path}
-                class="text-stone-700 transition-colors hover:text-[#1d4ed8] dark:text-stone-300 dark:hover:text-sky-400"
-              >
-                {pillar.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- 站点工具与开源规范 -->
-      <div class="lg:col-span-3 space-y-3">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
-          索引与开放协议
-        </h2>
-        <ul class="space-y-2 text-sm text-stone-700 dark:text-stone-300">
-          <li>
-            <a href="/brands/" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">23 家机场品牌排行榜</a>
-          </li>
-          <li>
-            <a href="/compare/" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">品牌横向对比工具</a>
-          </li>
-          <li>
-            <a href="/search/" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">站内全文搜索</a>
-          </li>
-          <li>
-            <a href="/rss.xml" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">RSS 订阅源</a>
-          </li>
-          <li>
-            <a href="/sitemap.xml" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">站点地图 (Sitemap)</a>
-          </li>
-          <li>
-            <a href="/llms.txt" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">LLMs.txt 索引说明</a>
-          </li>
-        </ul>
+      <!-- 站内检索与开放协议快捷入口 -->
+      <div class="flex flex-wrap items-center gap-2 lg:justify-end">
+        {footer.utilityLinks.map((u) => (
+          <a
+            href={u.href}
+            class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[#0f2942] transition-colors hover:border-[#0d9488]/50 hover:text-[#0d9488] dark:text-stone-200 dark:hover:text-teal-300"
+          >
+            {u.label}
+          </a>
+        ))}
       </div>
     </div>
 
-    <div class="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[var(--border-subtle)] pt-6 text-xs text-stone-500 sm:flex-row sm:items-center dark:text-stone-400">
+    <!-- 中部（PC 端）：五栏响应式 SEO 语义导航网格 -->
+    <nav aria-label="全站核心研究栏目导航" class="hidden pt-9 lg:grid lg:grid-cols-5 lg:gap-7">
+      {footer.columns.map((col) => (
+        <div class="space-y-3">
+          <div class="border-b border-[var(--border-subtle)] pb-2">
+            <h2 class="text-sm font-extrabold text-[#0f2942] dark:text-stone-100">
+              {col.title}
+            </h2>
+            <p class="mt-0.5 text-[11px] font-medium text-[#0d9488] dark:text-teal-400">
+              核心主题：{col.primaryKeyword}
+            </p>
+          </div>
+          <ul class="space-y-1.5 text-xs leading-relaxed">
+            {col.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class:list={[
+                    'block rounded py-0.5 transition-colors hover:text-[#1d4ed8] dark:hover:text-sky-400',
+                    link.kind === 'longtail'
+                      ? 'text-stone-500 dark:text-stone-400'
+                      : 'font-medium text-stone-700 dark:text-stone-300',
+                  ]}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {col.ctaLink && (
+            <div class="pt-1">
+              <a
+                href={col.ctaLink.href}
+                class="inline-flex items-center text-xs font-bold text-[#0d9488] hover:underline dark:text-teal-300"
+              >
+                {col.ctaLink.label}
+              </a>
+            </div>
+          )}
+        </div>
+      ))}
+    </nav>
+
+    <!-- 中部（移动端/平板）：手风琴折叠栏目 -->
+    <nav aria-label="移动端研究栏目导航" class="divide-y divide-[var(--border-subtle)] pt-4 lg:hidden">
+      {footer.columns.map((col, idx) => (
+        <details class="group py-2.5" open={idx === 0}>
+          <summary class="flex cursor-pointer list-none items-center justify-between py-1.5 text-sm font-bold text-[#0f2942] dark:text-stone-100">
+            <span>
+              {col.title}
+              <span class="ml-2 text-[11px] font-medium text-[#0d9488] dark:text-teal-400">
+                {col.primaryKeyword}
+              </span>
+            </span>
+            <ChevronDown class="h-4 w-4 text-stone-500 transition-transform group-open:rotate-180" />
+          </summary>
+          <ul class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 pb-2 text-xs">
+            {col.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="block truncate py-1 text-stone-600 hover:text-[#1d4ed8] dark:text-stone-300 dark:hover:text-sky-400"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+            {col.ctaLink && (
+              <li class="col-span-2 pt-1">
+                <a
+                  href={col.ctaLink.href}
+                  class="inline-flex items-center text-xs font-bold text-[#0d9488] dark:text-teal-300"
+                >
+                  {col.ctaLink.label}
+                </a>
+              </li>
+            )}
+          </ul>
+        </details>
+      ))}
+    </nav>
+
+    <!-- 下部：热门研究专题聚合入口 -->
+    {footer.hotTopics.length > 0 && (
+      <div class="mt-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/80 p-4 sm:p-5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h2 class="shrink-0 text-xs font-bold uppercase tracking-wider text-[#0f2942] dark:text-stone-200">
+            热门研究专题
+          </h2>
+          <div class="flex flex-wrap gap-2">
+            {footer.hotTopics.map((topic) => (
+              <a
+                href={topic.href}
+                class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-page)] px-2.5 py-1 text-xs font-medium text-stone-700 transition-colors hover:border-[#0d9488]/60 hover:text-[#0d9488] dark:text-stone-300 dark:hover:text-teal-300"
+              >
+                {topic.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    )}
+
+    <!-- 底部版权与正式域名 -->
+    <div class="mt-8 flex flex-col items-start justify-between gap-3 border-t border-[var(--border-subtle)] pt-6 text-xs text-stone-500 sm:flex-row sm:items-center dark:text-stone-400">
       <p>
         © 2026–2027 {SITE_CONFIG.brandName} ({SITE_CONFIG.englishName}). 基于 {SITE_CONFIG.license} 开源许可证构建。
       </p>

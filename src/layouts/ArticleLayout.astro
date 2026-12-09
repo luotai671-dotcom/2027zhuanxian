@@ -13,7 +13,7 @@ import {
   ShieldCheck,
 } from 'lucide-astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import ArticleCard from '@/components/ArticleCard.astro';
+import RelatedArticles from '@/components/RelatedArticles.astro';
 import { PILLAR_MAP } from '@/config/site';
 import {
   estimateReadingMinutes,
@@ -32,6 +32,9 @@ export interface Props {
 
 const { entry, headings, relatedArticles, prevArticle, nextArticle } = Astro.props;
 const pillar = PILLAR_MAP[entry.data.category];
+const subTopicObj = entry.data.subTopic
+  ? pillar.subTopics.find((s) => s.slug === entry.data.subTopic)
+  : undefined;
 const articleUrl = getArticleUrl(entry);
 const readMinutes = estimateReadingMinutes(entry.body);
 const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
@@ -39,6 +42,9 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 const breadcrumbs = [
   { name: '首页', url: '/' },
   { name: pillar.name, url: pillar.path },
+  ...(subTopicObj
+    ? [{ name: subTopicObj.label, url: `/${pillar.id}/${subTopicObj.slug}/` }]
+    : []),
   { name: entry.data.title, url: articleUrl },
 ];
 
@@ -86,6 +92,14 @@ const statusBadge = statusLabels[entry.data.reviewStatus] || statusLabels.verifi
       <a href="/" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">首页</a>
       <ChevronRight class="h-3.5 w-3.5" />
       <a href={pillar.path} class="hover:text-[#1d4ed8] dark:hover:text-sky-400">{pillar.name}</a>
+      {subTopicObj && (
+        <>
+          <ChevronRight class="h-3.5 w-3.5" />
+          <a href={`/${pillar.id}/${subTopicObj.slug}/`} class="hover:text-[#1d4ed8] dark:hover:text-sky-400">
+            {subTopicObj.label}
+          </a>
+        </>
+      )}
       <ChevronRight class="h-3.5 w-3.5" />
       <span class="font-medium text-stone-800 dark:text-stone-200 line-clamp-1">{entry.data.title}</span>
     </nav>
@@ -397,22 +411,10 @@ const statusBadge = statusLabels[entry.data.reviewStatus] || statusLabels.verifi
     </div>
 
     <!-- 延伸阅读 -->
-    {relatedArticles.length > 0 && (
-      <section class="mt-16 border-t border-[var(--border-subtle)] pt-10">
-        <div class="mb-6 flex items-center justify-between">
-          <h2 class="text-xl font-bold text-[#0f2942] dark:text-stone-100">
-            相关延伸研究
-          </h2>
-          <a href={pillar.path} class="text-sm font-medium text-[#1d4ed8] hover:underline dark:text-sky-400">
-            查看全部{pillar.shortName} →
-          </a>
-        </div>
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {relatedArticles.map((item) => (
-            <ArticleCard article={item} />
-          ))}
-        </div>
-      </section>
-    )}
+    <RelatedArticles
+      articles={relatedArticles}
+      pillarName={pillar.shortName}
+      pillarPath={pillar.path}
+    />
   </div>
 </BaseLayout>

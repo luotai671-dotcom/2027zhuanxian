@@ -163,7 +163,7 @@ for (const file of htmlFiles) {
     }
   }
 
-  if (!html.includes('application/ld+json')) {
+  if (!html.includes('application/ld+json') && rel !== '/go.html') {
     warn(`Missing JSON-LD structured data on ${rel}`);
   }
 
@@ -208,8 +208,12 @@ for (const mdFile of mdFiles) {
   const cjkCount = (body.match(/[\u4e00-\u9fa5]/g) || []).length;
   const relMd = path.relative(CONTENT_DIR, mdFile).replace(/\\/g, '/');
 
-  const category = parseFrontmatterField(fm, 'category');
-  const slug = parseFrontmatterField(fm, 'slug');
+  const isReview = relMd.startsWith('reviews/');
+  const isAiGuide = relMd.startsWith('ai-guides/');
+  const brandId = parseFrontmatterField(fm, 'brandId');
+  const toolId = parseFrontmatterField(fm, 'toolId');
+  const category = isReview ? 'reviews' : isAiGuide ? 'clients/ai' : parseFrontmatterField(fm, 'category');
+  const slug = isReview ? brandId : isAiGuide ? toolId : parseFrontmatterField(fm, 'slug');
   const title = parseFrontmatterField(fm, 'title');
   const subTopic = parseFrontmatterField(fm, 'subTopic');
   const primaryKeyword = parseFrontmatterField(fm, 'primaryKeyword');
@@ -220,12 +224,18 @@ for (const mdFile of mdFiles) {
   const updatedAt = parseFrontmatterField(fm, 'updatedAt');
   const url = `/${category}/${slug}/`;
 
-  // All 6 core pillars (Batches 1-6) require >= 2200 effective CJK chars
-  const minRequired = 2200;
+  // All 6 core pillars require >= 2200 effective CJK chars; brand deep reviews require >= 2500; AI guides require >= 1500
+  const minRequired = isReview ? 2500 : isAiGuide ? 1500 : 2200;
   if (cjkCount < minRequired) {
     fail(`Article ${relMd} has only ${cjkCount} Chinese characters (minimum ${minRequired} required).`);
   } else {
     pass(`Article ${relMd}: ${cjkCount} Chinese characters (min ${minRequired}).`);
+  }
+  if (isReview) {
+    const tableCount = (body.match(/\| :---/g) || []).length;
+    if (tableCount < 2) {
+      fail(`Review ${relMd} has only ${tableCount} markdown table(s) (minimum 2 required).`);
+    }
   }
 
   if (primaryKeywordToUrl.has(primaryKeyword)) {
@@ -342,6 +352,57 @@ if (!fs.existsSync(SERVICES_PATH)) {
       fail('Missing built /brands/index.html');
     }
     pass('Verified 23 brands in services.json, exact rank 1-23 order, all /brands/, /reviews/, /compare/, and 9 /best/ routes.');
+  }
+}
+
+// 7. Verify 35 AI tools database, 35 illustrated guides (>= 1500 CJK chars), 210 SVG diagrams, and built routes
+const AI_TOOLS_PATH = path.resolve('src/data/ai-tools.json');
+const AI_GUIDES_DIR = path.resolve('src/content/ai-guides');
+if (!fs.existsSync(AI_TOOLS_PATH)) {
+  fail('Missing src/data/ai-tools.json');
+} else {
+  const aiTools = JSON.parse(fs.readFileSync(AI_TOOLS_PATH, 'utf-8'));
+  if (aiTools.length !== 35) {
+    fail(`Expected 35 AI tools in src/data/ai-tools.json, got ${aiTools.length}`);
+  } else {
+    const slugs = new Set();
+    for (const tool of aiTools) {
+      if (slugs.has(tool.slug)) {
+        fail(`Duplicate AI tool slug: ${tool.slug}`);
+      }
+      slugs.add(tool.slug);
+      const guidePath = path.join(AI_GUIDES_DIR, `${tool.slug}.md`);
+      if (!fs.existsSync(guidePath)) {
+        fail(`Missing AI guide markdown: ${guidePath}`);
+      } else {
+        const raw = fs.readFileSync(guidePath, 'utf-8');
+        const m = raw.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n([\s\S]*)$/);
+        const body = m ? m[1] : raw;
+        const cjk = (body.match(/[\u4e00-\u9fff]/g) || []).length;
+        if (cjk < 1500) {
+          fail(`AI guide ${tool.slug}.md below 1500 CJK chars (${cjk})`);
+        }
+        const imgMatches = body.match(/\/images\/ai-tools\/[^\s)"']+\.svg/g) || [];
+        if (imgMatches.length < 5) {
+          fail(`AI guide ${tool.slug}.md has fewer than 5 tutorial diagrams (${imgMatches.length})`);
+        }
+        for (const imgRel of imgMatches) {
+          const publicImg = path.resolve('public', imgRel.replace(/^\/+/, ''));
+          if (!fs.existsSync(publicImg)) {
+            fail(`Missing AI tutorial diagram in public/: ${publicImg}`);
+          }
+        }
+      }
+      const builtToolHtml = path.join(DIST_DIR, 'clients', 'ai', tool.slug, 'index.html');
+      if (!fs.existsSync(builtToolHtml)) {
+        fail(`Missing built AI tool page: ${builtToolHtml}`);
+      }
+    }
+    const compareHtml = path.join(DIST_DIR, 'clients', 'ai', 'compare', 'index.html');
+    const clientsHomeHtml = path.join(DIST_DIR, 'clients', 'index.html');
+    if (!fs.existsSync(compareHtml)) fail(`Missing built AI compare page: ${compareHtml}`);
+    if (!fs.existsSync(clientsHomeHtml)) fail(`Missing built AI tools hub page: ${clientsHomeHtml}`);
+    pass('Verified 35 AI tools in ai-tools.json, 35 illustrated guides (>= 1500 CJK chars, 5+ diagrams each), /clients/, /clients/ai/<slug>/, and /clients/ai/compare/.');
   }
 }
 

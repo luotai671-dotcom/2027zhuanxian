@@ -1,0 +1,85 @@
+---
+interface Props {
+  slug: string;
+  name: string;
+  category: string;
+  size?: 'sm' | 'md';
+}
+
+const { slug, name, category, size = 'md' } = Astro.props;
+
+const paletteByCategory: Record<string, { bg: string; fg: string; accent: string }> = {
+  'ai-chat': { bg: '#0f2942', fg: '#ffffff', accent: '#0d9488' },
+  'ai-search': { bg: '#1e3a8a', fg: '#ffffff', accent: '#38bdf8' },
+  'ai-coding': { bg: '#0f172a', fg: '#f8fafc', accent: '#10b981' },
+  'ai-image': { bg: '#4c1d95', fg: '#ffffff', accent: '#f472b6' },
+  'ai-video': { bg: '#7c2d12', fg: '#ffffff', accent: '#fb923c' },
+  'ai-office': { bg: '#065f46', fg: '#ffffff', accent: '#34d399' },
+};
+
+const shortMarkMap: Record<string, string> = {
+  chatgpt: 'GPT',
+  claude: 'CL',
+  gemini: 'GM',
+  deepseek: 'DS',
+  doubao: '豆包',
+  kimi: 'KM',
+  qwen: '千问',
+  'ernie-bot': '文心',
+  yuanbao: '元宝',
+  grok: 'GK',
+  perplexity: 'PX',
+  notebooklm: 'NL',
+  metaso: '秘塔',
+  'microsoft-copilot': 'CP',
+  cursor: 'CR',
+  'github-copilot': 'GH',
+  windsurf: 'WS',
+  'claude-code': 'CC',
+  cline: 'CN',
+  continue: 'CT',
+  midjourney: 'MJ',
+  'adobe-firefly': 'FF',
+  'chatgpt-image': 'IMG',
+  jimeng: '即梦',
+  'canva-ai': 'CV',
+  ideogram: 'ID',
+  sora: 'SR',
+  runway: 'RW',
+  keling: '可灵',
+  pika: 'PK',
+  'google-veo': 'VEO',
+  'notion-ai': 'NT',
+  gamma: 'GM',
+  'napkin-ai': 'NP',
+  'feishu-ai': '飞书',
+};
+
+const palette = paletteByCategory[category] ?? paletteByCategory['ai-chat'];
+const mark = shortMarkMap[slug] ?? name.slice(0, 2).toUpperCase();
+const isChinese = /[\u4e00-\u9fff]/.test(mark);
+const fontSize = isChinese ? '14' : mark.length >= 3 ? '12' : '15';
+const boxClass = size === 'sm' ? 'h-9 w-9 rounded-lg' : 'h-11 w-11 rounded-xl';
+---
+
+<span
+  class={`inline-flex ${boxClass} shrink-0 items-center justify-center overflow-hidden border border-white/10 shadow-sm`}
+  aria-hidden="true"
+>
+  <svg viewBox="0 0 44 44" class="h-full w-full" role="presentation">
+    <rect width="44" height="44" rx="10" fill={palette.bg} />
+    <circle cx="36" cy="8" r="5" fill={palette.accent} fill-opacity="0.9" />
+    <text
+      x="22"
+      y="27"
+      text-anchor="middle"
+      font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif"
+      font-size={fontSize}
+      font-weight="800"
+      fill={palette.fg}
+      letter-spacing={isChinese ? '0' : '0.5'}
+    >
+      {mark}
+    </text>
+  </svg>
+</span>

@@ -17,6 +17,7 @@ export interface PillarConfig {
   name: string;
   shortName: string;
   englishName: string;
+  seoTitle: string;
   path: string;
   description: string;
   icon: string;
@@ -26,13 +27,13 @@ export interface PillarConfig {
 
 export const SITE_CONFIG = {
   brandName: '2027专线机场研究站',
-  englishName: '2027 Dedicated Network Research Lab',
+  englishName: '2027 Dedicated Network Research Station',
   shortName: '2027专线研究站',
   domain: 'https://2027zhuanxiancsz.top',
   locale: 'zh-CN',
-  defaultTitle: '2027专线机场研究站 — 专线网络技术、品牌资料与客户端研究平台',
+  defaultTitle: '2027机场推荐与深度评测｜专线机场排行榜、IEPL/IPLC线路解析与选购指南',
   defaultDescription:
-    '专注机场行业的线路技术研究、品牌资料核实、套餐结构分析、客户端配置、网络知识科普与行业观察，建立系统化的开源技术参考资料库。',
+    '2027专线机场研究站专注机场品牌推荐、机场深度评测、IEPL/IPLC专线技术解析、机场套餐价格对比、线路协议研究及客户端使用教程，提供品牌资料核实、选购参考与网络技术知识。',
   hero: {
     eyebrow: '2027 DEDICATED NETWORK RESEARCH LAB',
     title: '专线网络与机场行业研究中心',
@@ -59,6 +60,7 @@ export const PILLARS: PillarConfig[] = [
     name: '线路技术研究',
     shortName: '线路技术',
     englishName: 'Line Technology',
+    seoTitle: '机场线路技术解析｜IEPL、IPLC、VLESS与传输架构研究',
     path: '/technology/',
     description:
       '深入解析 IEPL、IPLC、BGP、网络中转与直连架构，研究延迟、丢包、流量倍率与晚高峰拥堵的底层成因。',
@@ -82,6 +84,7 @@ export const PILLARS: PillarConfig[] = [
     name: '机场品牌观察',
     shortName: '品牌观察',
     englishName: 'Provider Observatory',
+    seoTitle: '2027机场品牌排行榜与深度评测｜机场品牌资料库',
     path: '/providers/',
     description:
       '建立可核实的机场品牌资料档案，记录官网信息、套餐结构、线路构成、协议兼容性与服务限制，拒绝虚构宣传。',
@@ -101,6 +104,7 @@ export const PILLARS: PillarConfig[] = [
     name: '使用场景研究',
     shortName: '使用场景',
     englishName: 'Use Cases',
+    seoTitle: '2027机场推荐指南｜不同预算、设备与使用场景选购',
     path: '/use-cases/',
     description:
       '从真实业务与日常使用需求切入，分析 AI 协同开发、跨境办公、流媒体、移动漫游与多设备并发对网络的具体要求。',
@@ -121,6 +125,7 @@ export const PILLARS: PillarConfig[] = [
     name: '客户端实验室',
     shortName: '客户端',
     englishName: 'Client Lab',
+    seoTitle: 'AI工具与网络客户端使用教程｜安装、配置与操作指南',
     path: '/clients/',
     description:
       '系统梳理主流代理客户端的内核差异、安装方法、订阅导入、分流规则配置与常见故障排查手册。',
@@ -144,6 +149,7 @@ export const PILLARS: PillarConfig[] = [
     name: '网络知识库',
     shortName: '网络知识',
     englishName: 'Network Knowledge',
+    seoTitle: '网络知识库｜IP地址、ASN、DNS与网络安全研究',
     path: '/knowledge/',
     description:
       '系统化科普代理协议原理、DNS 解析机制、TUN 虚拟网卡、分流路由与 IP 地址属性，夯实网络基础认知。',
@@ -168,6 +174,7 @@ export const PILLARS: PillarConfig[] = [
     name: '行业观察与实用指南',
     shortName: '行业观察',
     englishName: 'Industry Insights',
+    seoTitle: '机场行业观察与技术研究｜2027行业趋势与资料分析',
     path: '/insights/',
     description:
       '追踪有可靠来源的行业结构变化、支付与合规风险、套餐购买决策框架及高频技术问题解答。',

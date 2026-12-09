@@ -54,7 +54,7 @@ faqs:
 
 > **研究结论**：Shadowsocks 并非过时的协议，而是**最轻量、CPU 开销最低的无状态加密代理协议**。经过 AEAD 与 **Shadowsocks 2022（SIP022）** 两代安全升级后，它在配合 **IEPL/IPLC 专线或加密隧道中转** 时具备极佳的吞吐与续航表现；但在**裸奔公网直连**环境下，它仍不如自带 TLS 伪装的 Trojan 或 VLESS-Reality 稳妥。
 
-在跨境代理技术发展史上，Shadowsocks（简称 SS）奠定了现代轻量级加密代理的基本范式：去掉了繁重的 VPN 虚拟网卡握手，直接在应用层通过 SOCKS5 语义将 TCP/UDP 数据流加密转发。然而，随着网络检测技术从“静态端口封锁”演进到“主动探测（Active Probing）与流量熵值统计”，Shadowsocks 自身也经历了三次重大的架构迭代。
+在跨境代理技术发展史上，Shadowsocks（简称 SS）奠定了现代轻量级加密代理的基本范式：去掉了繁重的 VPN [虚拟网卡](/knowledge/tun-mode-virtual-nic-principles/)握手，直接在应用层通过 SOCKS5 语义将 TCP/UDP 数据流加密转发。然而，随着网络检测技术从“静态端口封锁”演进到“主动探测（Active Probing）与流量熵值统计”，Shadowsocks 自身也经历了三次重大的架构迭代。
 
 ---
 
@@ -96,14 +96,14 @@ Shadowsocks 2022 是近年来社区主导的一次彻底重构，核心改进包
 
 ### 1. 为什么专线机场依然偏爱 Shadowsocks？
 
-在“国内 BGP 入口 → IEPL 专线 → 境外落地”的架构中，跨境核心段运行在运营商二层私有隧道内，**不存在公网深度包检测（DPI）**。此时，协议的抗审查伪装不再是主要矛盾，真正影响用户体验的是：
+在“国内 BGP 入口 → [IEPL 专线](/technology/iepl-vs-iplc-architecture/) → 境外落地”的架构中，跨境核心段运行在运营商二层私有隧道内，**不存在公网深度包检测（DPI）**。此时，协议的抗审查伪装不再是主要矛盾，真正影响用户体验的是：
 - **建连延迟**：SS 无需外层 TLS 1.3 握手，TCP 建连后首包即可携带业务请求，比 TLS 类协议少 1 个 RTT；
 - **服务器并发承载力**：去掉 TLS 状态机后，单台落地机处理上千并发连接的 CPU 与内存开销明显更低；
 - **移动端省电表现**：纯 AEAD 对称加密对手机芯片几乎零负担。
 
 ### 2. 不适用场景与风险边界
 
-- **严禁用于纯公网直连**：由于 Shadowsocks 数据流全程表现为高熵随机字节（不像 HTTPS 有明文 ClientHello 与证书交互），在严格审查的公网直连线路上极易触发协议阻断；
+- **严禁用于纯公网直连**：由于 Shadowsocks 数据流全程表现为高熵随机字节（不像 HTTPS 有明文 ClientHello 与证书交互），在严格审查的公网[直连线路](/technology/direct-connection-routing-analysis/)上极易触发协议阻断；
 - **对设备系统时间敏感**：使用 Shadowsocks 2022 时，用户电脑或手机的系统时间与标准 UTC 时间偏差不能超过 30 秒，否则会全部认证失败。
 
 ---
@@ -118,11 +118,11 @@ Shadowsocks 2022 是近年来社区主导的一次彻底重构，核心改进包
 
 在实际社区讨论中，关于 Shadowsocks 存在三个高频误区需要澄清：
 - **误区一：“Shadowsocks 已经被彻底淘汰了”**
-  被淘汰的是早期不安全的流加密（如 `rc4-md5`、`aes-256-cfb`）以及在公网裸连的使用方式；在企业内部隧道、国内 BGP + IEPL 专线中转节点上，AEAD 与 Shadowsocks 2022 依然凭借极低延迟和极高单核吞吐占据主力地位。
+  被淘汰的是早期不安全的流加密（如 `rc4-md5`、`aes-256-cfb`）以及在公网裸连的使用方式；在企业内部隧道、国内 BGP + IEPL 专线[中转节点](/technology/relay-vs-direct-routing/)上，AEAD 与 Shadowsocks 2022 依然凭借极低延迟和极高单核吞吐占据主力地位。
 - **误区二：“换用 `aes-256-gcm` 比 `aes-128-gcm` 更不容易被封”**
   两种算法的加密强度在工程上均远超暴力破解边界，而外部流量分析识别的并不是密钥长度，而是数据包长度分布、握手交互特征与连接行为。在同为 AEAD 的前提下，优先选择 `aes-128-gcm` 还能获得更高的加解密效率。
 - **误区三：“只要用了 Shadowsocks 2022 就能无视公网检测放心直连”**
-  Shadowsocks 2022 解决的是主动探测重放与固定包长指纹问题，但它依然没有标准的 HTTPS/TLS 外层伪装。在严格审查的公网直连环境下，仍应优先选择 VLESS-Reality 或 Trojan。
+  Shadowsocks 2022 解决的是主动探测重放与固定包长指纹问题，但它依然没有标准的 HTTPS/TLS 外层伪装。在严格审查的公网直连环境下，仍应优先选择 VLESS-Reality 或 [Trojan](/knowledge/trojan-tls-camouflage-mechanism/)。
 
 ### 4. 常见加密套件性能与兼容性对照
 

@@ -1,0 +1,93 @@
+{
+  "ai-work": {
+    "topicName": "AI科研与开发",
+    "topicUrl": "/use-cases/ai-work/",
+    "targetCount": 5,
+    "currentCount": 5,
+    "articleUrls": [
+      "/use-cases/ai-api-timeout-and-disconnect-diagnosis/",
+      "/use-cases/ai-coding-assistant-network-setup/",
+      "/use-cases/ai-development-and-research-network/",
+      "/use-cases/ai-model-download-and-dependency-cache/",
+      "/use-cases/developer-cli-and-container-proxy-workflow/"
+    ]
+  },
+  "cross-border-office": {
+    "topicName": "跨境办公",
+    "topicUrl": "/use-cases/cross-border-office/",
+    "targetCount": 5,
+    "currentCount": 5,
+    "articleUrls": [
+      "/use-cases/cross-border-office-collaboration/",
+      "/use-cases/cross-border-office-network-security-guide/",
+      "/use-cases/cross-border-team-daily-network-planning/",
+      "/use-cases/cross-border-team-file-transfer-optimization/",
+      "/use-cases/overseas-saas-access-instability-diagnosis/"
+    ]
+  },
+  "streaming": {
+    "topicName": "流媒体解析",
+    "topicUrl": "/use-cases/streaming/",
+    "targetCount": 5,
+    "currentCount": 5,
+    "articleUrls": [
+      "/use-cases/streaming-buffering-jitter-and-packet-loss/",
+      "/use-cases/streaming-cdn-and-dns-unlock-analysis/",
+      "/use-cases/streaming-playback-quality-evaluation-metrics/",
+      "/use-cases/streaming-regional-cdn-experience-differences/",
+      "/use-cases/streaming-video-loading-cdn-and-dns/"
+    ]
+  },
+  "mobile": {
+    "topicName": "移动端漫游",
+    "topicUrl": "/use-cases/mobile/",
+    "targetCount": 5,
+    "currentCount": 5,
+    "articleUrls": [
+      "/use-cases/mobile-ios-android-background-power-limits/",
+      "/use-cases/mobile-network-latency-spike-diagnosis/",
+      "/use-cases/mobile-public-wifi-dns-and-privacy-safety/",
+      "/use-cases/mobile-roaming-and-5g-stability/",
+      "/use-cases/mobile-wifi-cellular-handoff-troubleshooting/"
+    ]
+  },
+  "multi-device": {
+    "topicName": "多设备协同",
+    "topicUrl": "/use-cases/multi-device/",
+    "targetCount": 5,
+    "currentCount": 5,
+    "articleUrls": [
+      "/use-cases/multi-device-and-home-gateway-setup/",
+      "/use-cases/multi-device-concurrent-meetings-and-transfers/",
+      "/use-cases/multi-device-home-and-small-team-scaling/",
+      "/use-cases/multi-device-speed-inconsistency-wifi-diagnosis/",
+      "/use-cases/multi-device-unified-desktop-mobile-tablet-env/"
+    ]
+  },
+  "remote-work": {
+    "topicName": "远程协作",
+    "topicUrl": "/use-cases/remote-work/",
+    "targetCount": 5,
+    "currentCount": 5,
+    "articleUrls": [
+      "/use-cases/remote-work-cross-region-file-sync-efficiency/",
+      "/use-cases/remote-work-git-repository-access-troubleshooting/",
+      "/use-cases/remote-work-remote-desktop-lag-diagnosis/",
+      "/use-cases/remote-work-ssh-and-git-sessions/",
+      "/use-cases/remote-work-ssh-keepalive-and-disconnect-fix/"
+    ]
+  },
+  "data-usage": {
+    "topicName": "流量规划",
+    "topicUrl": "/use-cases/data-usage/",
+    "targetCount": 5,
+    "currentCount": 5,
+    "articleUrls": [
+      "/use-cases/data-usage-large-file-download-and-cloud-sync/",
+      "/use-cases/data-usage-multi-device-shared-network-budget/",
+      "/use-cases/data-usage-personal-budget-sheet-and-peak-risk/",
+      "/use-cases/data-usage-video-meetings-and-hd-streaming-cost/",
+      "/use-cases/monthly-data-usage-planning-guide/"
+    ]
+  }
+}

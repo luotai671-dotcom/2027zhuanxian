@@ -54,7 +54,7 @@ faqs:
 
 > **研究结论**：**VLESS + XTLS-Vision + Reality** 是目前公网直连场景下综合抗干扰能力最强的 TCP 代理方案之一。VLESS 负责极简无状态转发，**XTLS-Vision** 消除“TLS 套 TLS”的包长时序特征，而 **Reality** 则彻底免除了自建域名与 SSL 证书的运维成本与暴露风险。
 
-在 Trojan 与早期 VMess 时代，服务端要么必须维护真实域名与证书（在域名注册与证书透明日志 CT Log 中留下可追踪痕迹），要么面临“代理外层 TLS 包裹网页内层 TLS”的嵌套特征识别问题。VLESS 及其配套的 Vision 与 Reality 技术正是为了从根源上解决这两大难题而诞生的。
+在 [Trojan](/knowledge/trojan-tls-camouflage-mechanism/) 与早期 VMess 时代，服务端要么必须维护真实域名与证书（在域名注册与证书透明日志 CT Log 中留下可追踪痕迹），要么面临“代理外层 TLS 包裹网页内层 TLS”的嵌套特征识别问题。VLESS 及其配套的 Vision 与 Reality 技术正是为了从根源上解决这两大难题而诞生的。
 
 ---
 
@@ -112,12 +112,12 @@ VLESS（V Less）的设计非常纯粹：
 2. **务必设置客户端指纹（uTLS）**：
    使用 Reality 时，客户端必须配置 `client-fingerprint`（如 `chrome`、`firefox` 或 `safari`），确保发出的 `ClientHello` 指纹与真实浏览器一致。
 3. **专线机场场景下的取舍**：
-   如果你的代理服务本身走的是国内 BGP + IEPL 专线，跨境段无需对抗公网 DPI，此时启用 Reality 的收益不如在公网直连服务器上那么显著；但对于个人自建直连服务器或公网优化直连节点，VLESS + Vision + Reality 是目前最值得优先采用的组合。
+   如果你的代理服务本身走的是国内 BGP + [IEPL 专线](/technology/iepl-vs-iplc-architecture/)，跨境段无需对抗公网 DPI，此时启用 Reality 的收益不如在公网直连服务器上那么显著；但对于个人自建直连服务器或公网优化直连节点，VLESS + Vision + Reality 是目前最值得优先采用的组合。
 4. **ShortId 与公钥长度校验**：
    在实际导入或手动配置 Reality 节点时，客户端必须准确填写服务端导出的 `public-key` 与对应的 `short-id`（通常为 2–16 位十六进制字符串）。若两者有任意一位拼写错误，握手阶段会直接被服务端当作非法探测流量透明回落到伪装目标站点，表现为“始终无法代理但也不报明显证书错误”。
 5. **常见选型误区：Reality 并不是“无需任何配置条件的万能隐身衣”**：
    - **误区 A：“所有网站都能拿来当 Reality 的伪装目标”**——实际上，若目标网站不支持 TLS 1.3、不支持 X25519 密钥交换、或者本身在国内网络环境下已被阻断，Reality 握手就会直接失败或暴露异常；
-   - **误区 B：“开启了 XTLS-Vision 就不需要关注服务器线路质量”**——Vision 优化的是 TLS-in-TLS 嵌套效率与抗特征能力，但它无法修复公网国际出口本身的物理丢包或绕路；在存在严重丢包的公网直连环境下，仍需服务端开启 BBR 或切换至 Hysteria2 / 专线中转。
+   - **误区 B：“开启了 XTLS-Vision 就不需要关注服务器线路质量”**——Vision 优化的是 TLS-in-TLS 嵌套效率与抗特征能力，但它无法修复公网[国际出口](/technology/cross-border-network-routing-paths/)本身的物理丢包或绕路；在存在严重丢包的公网直连环境下，仍需服务端开启 BBR 或切换至 Hysteria2 / 专线中转。
 
 ---
 
@@ -129,8 +129,8 @@ VLESS（V Less）的设计非常纯粹：
   对正常探测流量而言，Reality 服务器相当于一个透明的 TLS 反向代理，把探测流量直接转发给目标真实网站完成握手；目标网站只会看到来自你服务器 IP 的普通 TLS 连接，并不需要对方配合或授权，但建议选择路由邻近、支持 TLS 1.3 且不被屏蔽的稳定站点作为 SNI。
 - **Q3：为什么 Reality 不适合套在 Cloudflare CDN 后面使用？**
   CDN（如 Cloudflare）会终结外层 TLS 连接并要求你配置标准的 HTTP/WebSocket 回源；而 Reality 的核心机制是在外层 TLS 握手阶段直接注入临时认证密钥并借用外部站点证书，无法穿过第三方 CDN 代理。
-- **Q4：老旧版 Clash 或 v2rayN 能连接 VLESS-Reality 节点吗？**
-  不能。原版 Clash 与停更的老版本客户端不支持 Reality；必须使用基于 Mihomo（Clash.Meta）、sing-box 或 Xray-core 内核的现代客户端。
+- **Q4：老旧版 Clash 或 [v2rayN](/clients/v2rayn-windows-client-guide/) 能连接 VLESS-Reality 节点吗？**
+  不能。原版 Clash 与停更的老版本客户端不支持 Reality；必须使用基于 [Mihomo](/clients/clash-mihomo-configuration-guide/)（Clash.Meta）、sing-box 或 Xray-core 内核的现代客户端。
 
 ---
 

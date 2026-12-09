@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-label="公共 Wi-Fi 连接风险与防护边界 - 核心原理流程概览">
+  <rect width="880" height="440" rx="16" fill="#faf7f2"/>
+  <rect x="16" y="16" width="848" height="408" rx="12" fill="#ffffff" stroke="#d6d0c4" stroke-width="1.5"/>
+  <rect x="16" y="16" width="848" height="50" rx="12" fill="#0f2942"/>
+  <rect x="16" y="52" width="848" height="14" fill="#0f2942"/>
+  <text x="36" y="47" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="16" font-weight="800" fill="#ffffff">公共 Wi-Fi 连接风险与防护边界</text>
+  <rect x="692" y="27" width="152" height="28" rx="14" fill="#0d9488"/>
+  <text x="768" y="45" text-anchor="middle" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#ffffff">技术原理图解 · 1/3</text>
+
+  <text x="36" y="96" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#0f2942">当前聚焦视角：核心原理流程概览（开放热点风险）</text>
+  <line x1="36" y1="112" x2="844" y2="112" stroke="#e7e2d8" stroke-width="1.5"/>
+
+  
+  <rect x="36" y="134" width="256" height="222" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+  <rect x="52" y="152" width="224" height="32" rx="6" fill="#0d9488"/>
+  <text x="164" y="173" text-anchor="middle" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#ffffff">开放热点风险</text>
+  <text x="54" y="218" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="13" fill="#292524">• 明文流量易被同网窃听</text>
+  <text x="54" y="252" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="13" fill="#44403c">• 警惕同名钓鱼 SSID</text>
+  <rect x="52" y="294" width="224" height="44" rx="8" fill="#ffffff" stroke="#e7e2d8"/>
+  <text x="164" y="321" text-anchor="middle" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#0d9488">当前步骤核心要点</text>
+  <rect x="310" y="134" width="256" height="222" rx="10" fill="#fafaf9" stroke="#d6d0c4" stroke-width="1.2"/>
+  <rect x="326" y="152" width="224" height="32" rx="6" fill="#0f2942"/>
+  <text x="438" y="173" text-anchor="middle" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#ffffff">协议与认证防护</text>
+  <text x="328" y="218" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="13" fill="#292524">• 强制 HTTPS 访问站点</text>
+  <text x="328" y="252" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="13" fill="#44403c">• 重要账号启用 2FA 验证</text>
+  <rect x="326" y="294" width="224" height="44" rx="8" fill="#ffffff" stroke="#e7e2d8"/>
+  <text x="438" y="321" text-anchor="middle" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#57534e">协同关联环节</text>
+  <rect x="584" y="134" width="256" height="222" rx="10" fill="#fafaf9" stroke="#d6d0c4" stroke-width="1.2"/>
+  <rect x="600" y="152" width="224" height="32" rx="6" fill="#0f2942"/>
+  <text x="712" y="173" text-anchor="middle" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#ffffff">系统隔离检查</text>
+  <text x="602" y="218" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="13" fill="#292524">• 关闭局域网文件共享</text>
+  <text x="602" y="252" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="13" fill="#44403c">• 断开后清理自动连接</text>
+  <rect x="600" y="294" width="224" height="44" rx="8" fill="#ffffff" stroke="#e7e2d8"/>
+  <text x="712" y="321" text-anchor="middle" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#57534e">协同关联环节</text>
+
+  <text x="36" y="396" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="12" fill="#78716c">2027专线机场研究站原创技术原理示意图（非实测数据） | 所属专题：network-security</text>
+</svg>

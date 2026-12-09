@@ -50,10 +50,10 @@ const samePricePeers = ALL_BRANDS.filter(
 
 const rankTierNote =
   brand.rank === 1
-    ? '在当前 23 家品牌固定榜单中位列第 1 名（永久固定主推品牌），处于核心展示位。'
+    ? '属于本站重点推荐与优先观察品牌，基础资料与优惠信息已核对收录。'
     : brand.rank <= 7
-      ? `在当前 23 家品牌固定榜单中位列第 ${brand.rank} 名，属于前七名核心观察序列。`
-      : `在当前 23 家品牌固定榜单中位列第 ${brand.rank} 名，属于第 8–23 名固定观察序列。`;
+      ? '属于本站重点观察品牌，已纳入 2027 专线机场研究数据库核心对比序列。'
+      : '属于本站常态观察品牌，已纳入 2027 专线机场研究数据库横向对比清单。';
 
 const breadcrumbs = [
   { name: '首页', url: '/' },
@@ -126,7 +126,7 @@ const faqs = [
         <p>
           <strong>{brand.name}</strong>（品牌标识 ID：<code>{brand.id}</code>）在 2027 专线机场研究站收录的 23 家服务商数据库中处于<strong>第 {brand.rank} 名</strong>。
           {brand.featured
-            ? '作为本站永久固定主推品牌，其在首页推荐位与全站排行榜首位展示，但本站仍明确披露其包含商业合作关系，读者应结合自身运营商与实际使用场景理性决策。'
+            ? '作为本站重点推荐品牌，其在首页推荐位与全站排行榜首位展示，但本站仍明确披露其包含商业合作关系，读者应结合自身运营商与实际使用场景理性决策。'
             : `从起步价门槛来看，${brand.name}当前公开的入门月付价格为 ${brand.starting_price}，在同价位段品牌中${samePricePeers.length > 0 ? `与 ${samePricePeers.map((p) => p.name).join('、')} 处于相近价格带` : '具备独立定价梯度'}。`}
         </p>
       </section>

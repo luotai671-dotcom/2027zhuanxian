@@ -1,0 +1,2590 @@
+[
+  {
+    "title": "多线 BGP 路由调度原理：自治系统公告、三网协同与跨境选路机制",
+    "url": "/technology/bgp-anycast-routing-principles/",
+    "filePath": "src/content/technology/bgp-anycast-routing-principles.md",
+    "category": "technology",
+    "subTopic": "bgp",
+    "primaryKeyword": "BGP线路",
+    "secondaryKeywords": [
+      "机场线路",
+      "中转线路",
+      "路由调度",
+      "网络延迟"
+    ],
+    "longTailKeywords": [
+      "机场说的三网BGP是什么意思",
+      "BGP入口为什么能解决跨网慢的问题",
+      "单线入口和BGP入口有什么区别"
+    ],
+    "searchIntent": "理解 BGP 协议的基本工作原理，以及为何机场国内入口常强调多线 BGP 接入。",
+    "effectiveCjkChars": 2490,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "跨境网络去回程路由与 ASN 互联调度机制：对称路由、绕路识别与 IXP 价值",
+    "url": "/technology/cross-border-network-routing-paths/",
+    "filePath": "src/content/technology/cross-border-network-routing-paths.md",
+    "category": "technology",
+    "subTopic": "network-routing",
+    "primaryKeyword": "路由调度",
+    "secondaryKeywords": [
+      "去回程路由",
+      "ASN",
+      "IXP",
+      "BGP线路"
+    ],
+    "longTailKeywords": [
+      "什么是去程路由和回程路由不一致",
+      "为什么香港节点访问日本网站会绕道美国",
+      "IXP互联网交换中心对代理落地有什么用"
+    ],
+    "searchIntent": "理解跨境网络中的非对称路由、绕路机制与海外机房互联结构，学会用路由追踪工具识别劣质绕行节点。",
+    "effectiveCjkChars": 2208,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "公网直连线路与三大运营商国际出口特性分析：163、CN2 GIA、AS9929 与 CMIN2 对比",
+    "url": "/technology/direct-connection-routing-analysis/",
+    "filePath": "src/content/technology/direct-connection-routing-analysis.md",
+    "category": "technology",
+    "subTopic": "direct-connection",
+    "primaryKeyword": "直连线路",
+    "secondaryKeywords": [
+      "CN2 GIA",
+      "AS9929",
+      "CMIN2",
+      "机场线路"
+    ],
+    "longTailKeywords": [
+      "直连线路和精品优化直连有什么区别",
+      "电信163和CN2 GIA在晚高峰差多少",
+      "移动宽带用什么直连线路比较好"
+    ],
+    "searchIntent": "理解中国大陆三大运营商不同等级国际出口的技术差异，判断直连线路在自身宽带下的可用性。",
+    "effectiveCjkChars": 2418,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "IEPL 与 IPLC 国际专线架构解析：二层以太网、物理通道与跨境传输差异",
+    "url": "/technology/iepl-vs-iplc-architecture/",
+    "filePath": "src/content/technology/iepl-vs-iplc-architecture.md",
+    "category": "technology",
+    "subTopic": "iepl",
+    "primaryKeyword": "IEPL机场",
+    "secondaryKeywords": [
+      "IPLC机场",
+      "专线机场",
+      "国际专线",
+      "机场线路"
+    ],
+    "longTailKeywords": [
+      "IEPL和IPLC有什么区别",
+      "IEPL专线为什么比公网直连稳定",
+      "机场标注IEPL专线如何辨别"
+    ],
+    "searchIntent": "理解 IEPL 与 IPLC 两种国际专线在底层传输、成本结构及代理服务中的实际差异。",
+    "effectiveCjkChars": 2538,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "代理节点高延迟与丢包定位手册：RTT 构成、TCP 重传与 QoS 限速排查",
+    "url": "/technology/latency-and-packet-loss-diagnosis/",
+    "filePath": "src/content/technology/latency-and-packet-loss-diagnosis.md",
+    "category": "technology",
+    "subTopic": "latency",
+    "primaryKeyword": "网络延迟",
+    "secondaryKeywords": [
+      "机场测速",
+      "丢包",
+      "网络拥堵",
+      "机场线路"
+    ],
+    "longTailKeywords": [
+      "机场节点延迟低为什么还是很慢",
+      "怎么判断是本地网络丢包还是节点丢包",
+      "Ping延迟和实际网页打开速度的关系"
+    ],
+    "searchIntent": "学会科学分析代理节点的延迟与丢包数据，准确区分客户端测速指标与真实可用性。",
+    "effectiveCjkChars": 2400,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "晚高峰跨境网络拥堵形成机制：国际出口队列饱和、Bufferbloat 与带宽争抢解析",
+    "url": "/technology/network-congestion-peak-hour-mechanism/",
+    "filePath": "src/content/technology/network-congestion-peak-hour-mechanism.md",
+    "category": "technology",
+    "subTopic": "network-congestion",
+    "primaryKeyword": "网络拥堵",
+    "secondaryKeywords": [
+      "晚高峰",
+      "国际出口",
+      "网络延迟",
+      "丢包"
+    ],
+    "longTailKeywords": [
+      "为什么晚上八点半之后机场网速变慢",
+      "什么是国际出口拥堵和Bufferbloat",
+      "晚高峰卡顿怎么区分是出口拥堵还是节点超卖"
+    ],
+    "searchIntent": "理解跨境网络在晚高峰集中恶化的底层物理与队列机制，学会区分公网出口拥堵与服务商节点过载。",
+    "effectiveCjkChars": 2223,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "跨境链路丢包与抖动深度排查：从 ICMP 限速误判到 TCP 重传、UDP QoS 识别",
+    "url": "/technology/packet-loss-and-jitter-troubleshooting/",
+    "filePath": "src/content/technology/packet-loss-and-jitter-troubleshooting.md",
+    "category": "technology",
+    "subTopic": "packet-loss",
+    "primaryKeyword": "丢包",
+    "secondaryKeywords": [
+      "网络抖动",
+      "MTR",
+      "TCP重传",
+      "QoS限速"
+    ],
+    "longTailKeywords": [
+      "MTR测出中间节点丢包是不是线路坏了",
+      "跨境网络丢包1%对网速有多大影响",
+      "如何排查UDP协议被运营商QoS限速"
+    ],
+    "searchIntent": "学会使用 MTR、路由追踪与协议对照测试准确识别真实丢包，避免对网络诊断结果产生误判。",
+    "effectiveCjkChars": 2203,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "中转转发与公网直连链路对比：跨境入口架构、稳定性与成本结构分析",
+    "url": "/technology/relay-vs-direct-routing/",
+    "filePath": "src/content/technology/relay-vs-direct-routing.md",
+    "category": "technology",
+    "subTopic": "relay",
+    "primaryKeyword": "中转线路",
+    "secondaryKeywords": [
+      "机场线路",
+      "直连线路",
+      "IEPL机场",
+      "网络延迟"
+    ],
+    "longTailKeywords": [
+      "机场中转和直连有什么区别",
+      "为什么直连节点晚上会卡顿",
+      "隧道中转和端口转发的区别"
+    ],
+    "searchIntent": "对比直连与中转两种机场主流线路架构，了解各自原理、优势及晚高峰表现差异。",
+    "effectiveCjkChars": 2535,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "机场流量倍率计费模型拆解：专线带宽成本、倍率换算与套餐真实单价评估",
+    "url": "/technology/traffic-multiplier-billing-model/",
+    "filePath": "src/content/technology/traffic-multiplier-billing-model.md",
+    "category": "technology",
+    "subTopic": "traffic-multiplier",
+    "primaryKeyword": "机场流量倍率",
+    "secondaryKeywords": [
+      "机场套餐",
+      "机场价格",
+      "IEPL机场",
+      "专线机场"
+    ],
+    "longTailKeywords": [
+      "机场节点后面的2x倍率是什么意思",
+      "为什么专线节点流量倍率这么高",
+      "机场套餐真实流量怎么计算"
+    ],
+    "searchIntent": "弄懂机场节点倍率的扣费方式、背后的带宽成本逻辑，以及如何计算套餐的真实性价比。",
+    "effectiveCjkChars": 2409,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "IEPL 专线型机场品牌观察档案与能力基准：结构、SLA 与成本边界",
+    "url": "/providers/iepl-dedicated-provider-profile-benchmark/",
+    "filePath": "src/content/providers/iepl-dedicated-provider-profile-benchmark.md",
+    "category": "providers",
+    "subTopic": "directory",
+    "primaryKeyword": "IEPL专线机场档案",
+    "secondaryKeywords": [
+      "IEPL专线机场",
+      "高端专线机场特征",
+      "专线机场套餐结构"
+    ],
+    "longTailKeywords": [
+      "IEPL专线机场的典型套餐和价格结构是什么",
+      "如何核实一家机场是否真的使用了IEPL专线",
+      "IEPL专线机场适合哪些高频用户群体"
+    ],
+    "searchIntent": "提供 IEPL 专线型机场服务商的标准化观察档案与能力基准，帮助用户判断专线服务是否匹配自身需求及如何核实真实性",
+    "effectiveCjkChars": 2207,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "低价直连机场与高端专线机场全面对比：从基础设施成本到长期使用价值",
+    "url": "/providers/low-cost-direct-vs-premium-iepl-comparison/",
+    "filePath": "src/content/providers/low-cost-direct-vs-premium-iepl-comparison.md",
+    "category": "providers",
+    "subTopic": "comparison",
+    "primaryKeyword": "直连与专线机场对比",
+    "secondaryKeywords": [
+      "低价直连机场",
+      "高端专线机场",
+      "机场基础设施差异"
+    ],
+    "longTailKeywords": [
+      "几块钱的直连机场和几十块的专线机场到底差在哪里",
+      "什么时候有必要从直连机场升级到IEPL专线机场",
+      "低价直连机场长期使用有哪些潜在风险"
+    ],
+    "searchIntent": "深入对比低价直连型与高端专线型机场的成本结构与体验边界，帮助用户根据预算与场景决定是否需要升级专线",
+    "effectiveCjkChars": 2200,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "机场品牌名录与服务商定位分类指南：基础设施架构、门槛与档案标准",
+    "url": "/providers/provider-architecture-directory-guide/",
+    "filePath": "src/content/providers/provider-architecture-directory-guide.md",
+    "category": "providers",
+    "subTopic": "directory",
+    "primaryKeyword": "机场品牌名录",
+    "secondaryKeywords": [
+      "机场服务商分类",
+      "专线机场与中转机场区别",
+      "机场品牌档案标准"
+    ],
+    "longTailKeywords": [
+      "机场品牌有哪些主要架构类型",
+      "如何根据基础设施分辨机场服务商定位",
+      "机场品牌名录应该重点记录哪些核实字段"
+    ],
+    "searchIntent": "建立机场服务商的系统化分类框架，帮助用户从底层基础设施与信息披露维度识别不同定位的机场品牌",
+    "effectiveCjkChars": 2214,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "机场服务深度评测方法论：晚高峰稳定性、并发、解锁与真实速率测试标准",
+    "url": "/providers/provider-evaluation-methodology/",
+    "filePath": "src/content/providers/provider-evaluation-methodology.md",
+    "category": "providers",
+    "subTopic": "reviews",
+    "primaryKeyword": "机场服务评测标准",
+    "secondaryKeywords": [
+      "机场测速方法",
+      "晚高峰稳定性测试",
+      "机场评测指标体系"
+    ],
+    "longTailKeywords": [
+      "如何科学测试一个机场晚高峰的真实网络质量",
+      "为什么只看单次测速图不能代表机场真实水平",
+      "机场评测中的单线程和多线程测速有什么区别"
+    ],
+    "searchIntent": "提供一套标准化的机场服务测评方法与指标解读指南，帮助用户识别虚假营销测速图并自行完成客观验证",
+    "effectiveCjkChars": 2203,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "机场品牌资料核实清单：官网真伪辨别、ASN 归属、审计条款与信息分级标准",
+    "url": "/providers/provider-information-verification-checklist/",
+    "filePath": "src/content/providers/provider-information-verification-checklist.md",
+    "category": "providers",
+    "subTopic": "verification",
+    "primaryKeyword": "机场品牌资料核实",
+    "secondaryKeywords": [
+      "机场官网真伪辨别",
+      "ASN归属查询",
+      "机场信息分级标准"
+    ],
+    "longTailKeywords": [
+      "怎么验证一家机场官网是不是假冒钓鱼网站",
+      "如何通过ASN查询核实机场是不是真专线",
+      "阅读机场评测时如何区分官方宣传和实测数据"
+    ],
+    "searchIntent": "提供可实操的机场服务商资料核实清单与信息可信度分级标准，帮助用户独立排查虚假宣传与仿冒风险",
+    "effectiveCjkChars": 2204,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "机场套餐价格与计费模型拆解：月付、按量、重置周期与隐性倍率核算",
+    "url": "/providers/provider-plan-pricing-and-billing-models/",
+    "filePath": "src/content/providers/provider-plan-pricing-and-billing-models.md",
+    "category": "providers",
+    "subTopic": "pricing",
+    "primaryKeyword": "机场套餐价格分析",
+    "secondaryKeywords": [
+      "机场计费模型",
+      "流量倍率核算",
+      "按量付费机场"
+    ],
+    "longTailKeywords": [
+      "机场套餐怎么算真实单GB价格最划算",
+      "月付机场和不限时按量机场分别适合什么人",
+      "购买机场套餐时有哪些隐性倍率与重置坑"
+    ],
+    "searchIntent": "解析机场服务商常见的套餐定价结构与计费规则，帮助用户核算真实有效流量成本并规避预付费风险",
+    "effectiveCjkChars": 2205,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "机场动态追踪指南：节点变更、协议升级、域名迁移与稳定性监测方法",
+    "url": "/providers/provider-updates-and-domain-tracking/",
+    "filePath": "src/content/providers/provider-updates-and-domain-tracking.md",
+    "category": "providers",
+    "subTopic": "updates",
+    "primaryKeyword": "机场动态追踪方法",
+    "secondaryKeywords": [
+      "机场域名迁移",
+      "节点变更监测",
+      "机场跑路前兆"
+    ],
+    "longTailKeywords": [
+      "如何判断机场是不是偷偷把专线换成了直连",
+      "机场官网打不开或域名迁移时怎么验证真伪",
+      "如何通过订阅日志追踪机场日常运维稳定性"
+    ],
+    "searchIntent": "提供机场服务商日常运维动态的观测与追踪方法，帮助用户及时发现节点降级、域名变更及潜在停服风险",
+    "effectiveCjkChars": 2209,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "公网中转型高性价比机场架构观察与对比分析：单线入口、三网 BGP 与混合中转",
+    "url": "/providers/relay-cost-effective-provider-benchmark/",
+    "filePath": "src/content/providers/relay-cost-effective-provider-benchmark.md",
+    "category": "providers",
+    "subTopic": "comparison",
+    "primaryKeyword": "公网中转机场观察",
+    "secondaryKeywords": [
+      "三网BGP中转机场",
+      "高性价比机场架构",
+      "单线中转与BGP中转对比"
+    ],
+    "longTailKeywords": [
+      "公网中转机场和IEPL专线机场差距有多大",
+      "为什么三网BGP入口对中转机场如此重要",
+      "高性价比公网中转机场适合哪些日常使用场景"
+    ],
+    "searchIntent": "解析公网中转型机场的细分架构差异与性价比边界，帮助预算敏感或大流量需求用户做出合理选择",
+    "effectiveCjkChars": 2201,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "AI API 调用超时与连接中断排查：从 DNS 解析到代理链路的完整诊断流程",
+    "url": "/use-cases/ai-api-timeout-and-disconnect-diagnosis/",
+    "filePath": "src/content/use-cases/ai-api-timeout-and-disconnect-diagnosis.md",
+    "category": "use-cases",
+    "subTopic": "ai-work",
+    "primaryKeyword": "AI API连接",
+    "secondaryKeywords": [
+      "API调用超时",
+      "SSE流式中断",
+      "TLS握手排查",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "AI API调用经常超时ConnectTimeout怎么排查",
+      "OpenAI或Claude接口流式输出中途断开怎么解决",
+      "Python脚本调用AI接口不走系统代理超时原因"
+    ],
+    "searchIntent": "帮助开发者系统定位 AI API 请求超时、TLS 异常与 SSE 断流的根因，区分本地进程未走代理与跨境链路丢包问题。",
+    "effectiveCjkChars": 2533,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "AI 编程助手的网络环境配置：IDE 插件、终端工具与远程开发连接差异",
+    "url": "/use-cases/ai-coding-assistant-network-setup/",
+    "filePath": "src/content/use-cases/ai-coding-assistant-network-setup.md",
+    "category": "use-cases",
+    "subTopic": "ai-work",
+    "primaryKeyword": "AI开发网络",
+    "secondaryKeywords": [
+      "IDE插件代理",
+      "AI编程助手",
+      "远程开发网络",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "VSCode或Cursor里的AI插件无法联网怎么配置代理",
+      "SSH连接远程服务器使用AI编程助手怎么走本地代理",
+      "AI代码补全延迟高卡顿怎么优化网络分流"
+    ],
+    "searchIntent": "帮助开发者解决本地 IDE、终端 Agent 与 SSH Remote 远程开发环境下 AI 编程助手的网络连通与低延迟分流配置问题。",
+    "effectiveCjkChars": 2529,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "AI 科研与交互式开发网络需求分析：长连接稳定性、IP 纯净度与固定出口策略",
+    "url": "/use-cases/ai-development-and-research-network/",
+    "filePath": "src/content/use-cases/ai-development-and-research-network.md",
+    "category": "use-cases",
+    "subTopic": "ai-work",
+    "primaryKeyword": "AI工具网络",
+    "secondaryKeywords": [
+      "AI开发代理",
+      "长连接稳定性",
+      "IP纯净度",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "为什么用AI对话经常中途断流报错",
+      "AI编程工具需要什么样的代理线路和客户端设置",
+      "怎么防止因为节点切换导致AI账号触发风控"
+    ],
+    "searchIntent": "明确 AI 科研、代码补全与 API 调用场景对网络的核心技术要求，掌握防断流与防风控的客户端配置方法。",
+    "effectiveCjkChars": 2532,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "AI 模型下载与依赖安装的网络优化：权重文件、npm/pip 与镜像缓存策略",
+    "url": "/use-cases/ai-model-download-and-dependency-cache/",
+    "filePath": "src/content/use-cases/ai-model-download-and-dependency-cache.md",
+    "category": "use-cases",
+    "subTopic": "ai-work",
+    "primaryKeyword": "AI模型下载",
+    "secondaryKeywords": [
+      "依赖安装优化",
+      "模型权重缓存",
+      "包管理器代理",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "HuggingFace下载大模型经常断流超时怎么解决",
+      "pip和npm安装海外依赖包太慢用国内镜像还是走代理",
+      "怎么减少AI容器构建和模型下载的重复流量消耗"
+    ],
+    "searchIntent": "提供大模型权重文件与研发依赖包下载的分流、断点续传及本地镜像缓存架构方案，降低下载失败率与流量成本。",
+    "effectiveCjkChars": 2521,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "跨境办公与视频会议网络优化指南：低抖动传输、SaaS 鉴权稳定与企业 VPN 共存",
+    "url": "/use-cases/cross-border-office-collaboration/",
+    "filePath": "src/content/use-cases/cross-border-office-collaboration.md",
+    "category": "use-cases",
+    "subTopic": "cross-border-office",
+    "primaryKeyword": "跨境办公",
+    "secondaryKeywords": [
+      "视频会议网络",
+      "SaaS访问",
+      "企业VPN共存",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "跨国视频会议卡顿破音怎么排查网络",
+      "开着公司内网VPN怎么同时使用代理工具",
+      "跨境办公用什么线路和协议最稳"
+    ],
+    "searchIntent": "解决跨境远程办公中视频会议卡顿、SaaS 频繁掉登录以及公司内网 VPN 与代理工具冲突的实际问题。",
+    "effectiveCjkChars": 2539,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "跨境办公网络安全指南：公共无线接入、账号隔离与企业远程访问防护",
+    "url": "/use-cases/cross-border-office-network-security-guide/",
+    "filePath": "src/content/use-cases/cross-border-office-network-security-guide.md",
+    "category": "use-cases",
+    "subTopic": "cross-border-office",
+    "primaryKeyword": "跨境办公安全",
+    "secondaryKeywords": [
+      "公共Wi-Fi安全",
+      "账号安全隔离",
+      "企业远程访问",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "出差在酒店或机场公共Wi-Fi跨境办公安全吗",
+      "跨境办公如何防止海外工作账号触发异常安全锁定",
+      "公司配发电脑配置网络代理需要注意哪些合规红线"
+    ],
+    "searchIntent": "建立跨境办公场景下的终端接入安全、凭据隔离与企业合规使用规范，防范公共网络窃听、账号风控与订阅凭据泄漏。",
+    "effectiveCjkChars": 2536,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "跨境业务团队如何建立稳定的日常办公网络：人员分工、终端与带宽规划",
+    "url": "/use-cases/cross-border-team-daily-network-planning/",
+    "filePath": "src/content/use-cases/cross-border-team-daily-network-planning.md",
+    "category": "use-cases",
+    "subTopic": "cross-border-office",
+    "primaryKeyword": "海外办公网络",
+    "secondaryKeywords": [
+      "跨境团队网络",
+      "企业带宽规划",
+      "办公终端配置",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "外贸或跨境电商团队几十个人怎么统一规划办公网络",
+      "跨境团队需要多大的出口带宽和流量预算",
+      "公司内部多人同时开跨国视频会议卡顿怎么规划网络"
+    ],
+    "searchIntent": "为跨境业务与出海团队提供按岗位分层、按终端隔离且具备容灾冗余的日常办公网络架构与带宽规划方法论。",
+    "effectiveCjkChars": 2515,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "跨境团队日常文件传输优化：大文件上传、云盘同步与断点续传机制",
+    "url": "/use-cases/cross-border-team-file-transfer-optimization/",
+    "filePath": "src/content/use-cases/cross-border-team-file-transfer-optimization.md",
+    "category": "use-cases",
+    "subTopic": "cross-border-office",
+    "primaryKeyword": "跨境文件传输",
+    "secondaryKeywords": [
+      "大文件上传优化",
+      "云盘同步网络",
+      "断点续传机制",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "跨境办公上传大文件到GoogleDrive或Dropbox总是失败怎么办",
+      "跨国团队传输GB级设计视频素材用什么方式最稳",
+      "云盘客户端后台不断重传消耗代理流量怎么排查"
+    ],
+    "searchIntent": "为跨境协作团队提供稳定、低耗且支持断点续传的大文件跨国传输方案与云盘分流规范，解决上传中断与重复流量浪费。",
+    "effectiveCjkChars": 2501,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "大文件下载与云端同步的流量计算：文件大小、重复传输与缓存影响",
+    "url": "/use-cases/data-usage-large-file-download-and-cloud-sync/",
+    "filePath": "src/content/use-cases/data-usage-large-file-download-and-cloud-sync.md",
+    "category": "use-cases",
+    "subTopic": "data-usage",
+    "primaryKeyword": "下载流量计算",
+    "secondaryKeywords": [
+      "云端同步流量",
+      "重复传输损耗",
+      "本地缓存影响",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "明明只下载了一个5GB文件为什么代理后台却扣了8GB流量",
+      "怎么防止云盘同步和Docker反复拉取耗尽每月代理配额",
+      "大文件下载计费流量和文件实际大小的换算关系"
+    ],
+    "searchIntent": "帮助开发者与办公人员算清大体积文件下载及云同步的隐形放大开销（协议开销、重传损耗、倍率扣费），学会用缓存消除重复消耗。",
+    "effectiveCjkChars": 2447,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "多设备共享网络的流量规划：家庭与协同终端月度数据需求估算",
+    "url": "/use-cases/data-usage-multi-device-shared-network-budget/",
+    "filePath": "src/content/use-cases/data-usage-multi-device-shared-network-budget.md",
+    "category": "use-cases",
+    "subTopic": "data-usage",
+    "primaryKeyword": "共享流量规划",
+    "secondaryKeywords": [
+      "多设备流量预算",
+      "家庭网络用量",
+      "设备数据估算",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "手机电脑平板电视多设备共用一个代理套餐每月需要多少流量",
+      "家庭成员共享机场网络怎么估算月度总流量才不会超额",
+      "怎么防止智能电视和NAS在多设备共享网关下偷跑流量"
+    ],
+    "searchIntent": "提供可复制的多设备家庭与小团队流量叠加估算模型、设备级配额管控策略及防偷跑隔离指南。",
+    "effectiveCjkChars": 2506,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "如何建立个人网络流量预算表：使用记录、峰值预测与超额风险管理",
+    "url": "/use-cases/data-usage-personal-budget-sheet-and-peak-risk/",
+    "filePath": "src/content/use-cases/data-usage-personal-budget-sheet-and-peak-risk.md",
+    "category": "use-cases",
+    "subTopic": "data-usage",
+    "primaryKeyword": "网络流量规划",
+    "secondaryKeywords": [
+      "个人流量预算表",
+      "峰值流量预测",
+      "超额风险管理",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "怎么制作个人每月的代理流量统计表和预算规划",
+      "月底快到流量限额突然用完怎么办怎么提前预警",
+      "月付流量套餐和按量付费应急包怎么搭配最省钱"
+    ],
+    "searchIntent": "提供标准化的个人月度流量预算表模板、前两周用量外推预测法以及应对超额断流的分级应急管理体系。",
+    "effectiveCjkChars": 2488,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "视频会议和高清视频播放的流量消耗：码率、时长与月度成本计算",
+    "url": "/use-cases/data-usage-video-meetings-and-hd-streaming-cost/",
+    "filePath": "src/content/use-cases/data-usage-video-meetings-and-hd-streaming-cost.md",
+    "category": "use-cases",
+    "subTopic": "data-usage",
+    "primaryKeyword": "视频流量消耗",
+    "secondaryKeywords": [
+      "视频会议流量",
+      "码率换算公式",
+      "网络流量规划",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "看1小时1080P和4K流媒体视频到底消耗多少GB流量",
+      "每天开2小时跨国视频会议一个月需要买多大流量套餐",
+      "怎么区分视频实际传输流量和机场扣费倍率流量"
+    ],
+    "searchIntent": "为用户提供清晰可复算的视频流媒体与跨国会议流量计算公式及月度成本估算案例，避免盲目购买过大或过小套餐。",
+    "effectiveCjkChars": 2471,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "开发者命令行与容器代理工作流：终端环境变量、Docker 拉取与 WSL2 镜像网络",
+    "url": "/use-cases/developer-cli-and-container-proxy-workflow/",
+    "filePath": "src/content/use-cases/developer-cli-and-container-proxy-workflow.md",
+    "category": "use-cases",
+    "subTopic": "ai-work",
+    "primaryKeyword": "开发者代理配置",
+    "secondaryKeywords": [
+      "Docker代理",
+      "WSL2代理",
+      "终端代理",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "Docker pull拉取镜像怎么走代理",
+      "Windows WSL2怎么共享Clash代理",
+      "PowerShell和Bash怎么一键开关终端代理"
+    ],
+    "searchIntent": "解决开发者在终端 CLI、包管理器、Docker 容器与 WSL2 子系统中访问海外仓库和镜像的网络配置难题。",
+    "effectiveCjkChars": 2530,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "iOS 与 Android 移动网络权限解析：后台保活、省电限制与系统级连接策略",
+    "url": "/use-cases/mobile-ios-android-background-power-limits/",
+    "filePath": "src/content/use-cases/mobile-ios-android-background-power-limits.md",
+    "category": "use-cases",
+    "subTopic": "mobile",
+    "primaryKeyword": "手机网络连接",
+    "secondaryKeywords": [
+      "iOS后台保活",
+      "Android电池优化",
+      "移动端权限",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "安卓手机锁屏几分钟后代理软件被系统杀后台断网怎么办",
+      "苹果手机iOS锁屏后VPN自动断开怎么设置按需连接",
+      "Android分应用代理和电池无限制权限怎么配置最稳"
+    ],
+    "searchIntent": "帮助移动端用户解决系统省电策略误杀后台网络服务、锁屏断流与权限受限问题，区分 iOS 与 Android 的系统级机制差异。",
+    "effectiveCjkChars": 2517,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "手机网络延迟突然升高的原因：无线信号质量、基站切换与链路状态诊断",
+    "url": "/use-cases/mobile-network-latency-spike-diagnosis/",
+    "filePath": "src/content/use-cases/mobile-network-latency-spike-diagnosis.md",
+    "category": "use-cases",
+    "subTopic": "mobile",
+    "primaryKeyword": "移动网络优化",
+    "secondaryKeywords": [
+      "手机延迟升高",
+      "5G信号质量",
+      "差旅热点网络",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "手机5G信号满格为什么网络延迟还是突然很高",
+      "手机开热点给笔记本办公延迟抖动大怎么优化",
+      "怎么判断手机网慢是基站信号差还是代理节点拥堵"
+    ],
+    "searchIntent": "帮助移动端用户区分无线空口信号恶化、运营商基站拥塞与代理链路故障，并提供出行移动热点的稳态优化策略。",
+    "effectiveCjkChars": 2501,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "手机公共 Wi-Fi 使用安全指南：DNS 风险、账号保护与隐私设置",
+    "url": "/use-cases/mobile-public-wifi-dns-and-privacy-safety/",
+    "filePath": "src/content/use-cases/mobile-public-wifi-dns-and-privacy-safety.md",
+    "category": "use-cases",
+    "subTopic": "mobile",
+    "primaryKeyword": "手机公共Wi-Fi安全",
+    "secondaryKeywords": [
+      "公共Wi-Fi DNS风险",
+      "手机隐私设置",
+      "移动端防劫持",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "手机连酒店或咖啡店免费Wi-Fi怎么防止隐私和账号泄露",
+      "公共Wi-Fi弹出认证页面时代理连不上怎么处理最安全",
+      "手机设置私有无线局域网地址MAC随机化有什么用"
+    ],
+    "searchIntent": "提供手机接入陌生公共无线网络时的标准安全流程、Captive Portal 处理技巧与隐私防护设置，避免认证劫持与凭据泄露。",
+    "effectiveCjkChars": 2523,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "移动端漫游与 5G 切换网络研究：防断流重连、低功耗协议选择与 App 分流",
+    "url": "/use-cases/mobile-roaming-and-5g-stability/",
+    "filePath": "src/content/use-cases/mobile-roaming-and-5g-stability.md",
+    "category": "use-cases",
+    "subTopic": "mobile",
+    "primaryKeyword": "移动端代理",
+    "secondaryKeywords": [
+      "5G漫游",
+      "手机续航",
+      "断线重连",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "手机从Wi-Fi切到5G代理断网怎么解决",
+      "手机用什么代理协议最省电不发热",
+      "移动端代理怎么配置才能又稳又省流"
+    ],
+    "searchIntent": "解决手机端日常外出漫游、跨网切换时的断流与高耗电问题，提升移动端代理的长期可用性。",
+    "effectiveCjkChars": 2519,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "手机在 Wi-Fi 与移动数据之间频繁切换怎么办：连接保持与断流排查",
+    "url": "/use-cases/mobile-wifi-cellular-handoff-troubleshooting/",
+    "filePath": "src/content/use-cases/mobile-wifi-cellular-handoff-troubleshooting.md",
+    "category": "use-cases",
+    "subTopic": "mobile",
+    "primaryKeyword": "Wi-Fi切换",
+    "secondaryKeywords": [
+      "移动网络优化",
+      "5G切换断流",
+      "手机假死排查",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "手机从家里Wi-Fi出门切到5G后代理断网转圈怎么办",
+      "Wi-Fi助理和智能切换功能导致手机网络反复断开怎么关",
+      "手机在电梯或信号边缘频繁切换网络如何保活长连接"
+    ],
+    "searchIntent": "帮助手机用户理解 Wi-Fi 与蜂窝网络切换时的路由重建与假死原因，掌握关闭冗余智能切换、优化 DNS 与快速恢复连接的方法。",
+    "effectiveCjkChars": 2512,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "不同工作负载下的月度代理流量规划指南：真实用量测算与倍率优化模型",
+    "url": "/use-cases/monthly-data-usage-planning-guide/",
+    "filePath": "src/content/use-cases/monthly-data-usage-planning-guide.md",
+    "category": "use-cases",
+    "subTopic": "data-usage",
+    "primaryKeyword": "流量规划",
+    "secondaryKeywords": [
+      "月度流量",
+      "机场套餐",
+      "流量倍率",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "每个月100G机场流量够用吗",
+      "普通上班族和程序员一个月用多少代理流量",
+      "为什么流量没看视频也莫名其妙少了很多"
+    ],
+    "searchIntent": "科学估算自己每月的真实代理流量需求，识别隐性偷跑流量的源头，合理匹配套餐档位。",
+    "effectiveCjkChars": 2516,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "多设备协同与家庭网络代理架构：并发 IP 限制原理、局域网共享与软路由选型",
+    "url": "/use-cases/multi-device-and-home-gateway-setup/",
+    "filePath": "src/content/use-cases/multi-device-and-home-gateway-setup.md",
+    "category": "use-cases",
+    "subTopic": "multi-device",
+    "primaryKeyword": "多设备代理",
+    "secondaryKeywords": [
+      "并发IP限制",
+      "局域网共享",
+      "软路由网关",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "机场套餐限制3个设备是怎么统计的",
+      "家里多台设备怎么共享一个机场账号不超限",
+      "软路由透明代理和每台设备单独装客户端哪个好"
+    ],
+    "searchIntent": "搞懂服务商的设备与 IP 并发限制机制，合理规划家庭与多终端设备的接入架构。",
+    "effectiveCjkChars": 2500,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "多台设备同时进行视频会议和文件传输的网络需求与带宽分配",
+    "url": "/use-cases/multi-device-concurrent-meetings-and-transfers/",
+    "filePath": "src/content/use-cases/multi-device-concurrent-meetings-and-transfers.md",
+    "category": "use-cases",
+    "subTopic": "multi-device",
+    "primaryKeyword": "并发网络规划",
+    "secondaryKeywords": [
+      "多设备并发",
+      "带宽分配",
+      "QoS队列管理",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "家里一台电脑下东西另一台电脑开视频会议就卡怎么办",
+      "多设备同时在线怎么分配上下行带宽防止延迟飙升",
+      "路由器开启SQM或QoS限速能解决视频会议卡顿吗"
+    ],
+    "searchIntent": "帮助家庭与小型办公用户在多设备并发重负载下消除缓冲区膨胀引发的延迟飙升，建立合理的带宽留白与 QoS 优先级策略。",
+    "effectiveCjkChars": 2504,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "家庭与小型团队网络规划：终端数量增长、带宽预算与长期扩展架构",
+    "url": "/use-cases/multi-device-home-and-small-team-scaling/",
+    "filePath": "src/content/use-cases/multi-device-home-and-small-team-scaling.md",
+    "category": "use-cases",
+    "subTopic": "multi-device",
+    "primaryKeyword": "家庭网络协同",
+    "secondaryKeywords": [
+      "网络长期扩展",
+      "终端数量增长",
+      "带宽预算规划",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "家里智能家居和电脑设备越来越多路由器带不动怎么升级",
+      "小型工作室设备数量增加如何低成本扩展网络架构",
+      "家庭NAS与多设备代理分流怎么长期规划不冲突"
+    ],
+    "searchIntent": "提供随终端数与业务增长平滑演进的家庭与小型工作室网络架构蓝图，避免重复买错硬件与反复推倒重布线。",
+    "effectiveCjkChars": 2500,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "多设备网络速度不一致怎么办：无线信道干扰、频段衰减与路由器性能排查",
+    "url": "/use-cases/multi-device-speed-inconsistency-wifi-diagnosis/",
+    "filePath": "src/content/use-cases/multi-device-speed-inconsistency-wifi-diagnosis.md",
+    "category": "use-cases",
+    "subTopic": "multi-device",
+    "primaryKeyword": "家庭网络排查",
+    "secondaryKeywords": [
+      "无线信道干扰",
+      "多设备网速差异",
+      "Wi-Fi频段衰减",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "同一Wi-Fi下电脑网速很快手机却很慢是什么原因",
+      "家里2.4G和5G Wi-Fi双频合一导致部分设备卡顿怎么办",
+      "路由器跑代理插件后千兆宽带只剩几十兆怎么排查"
+    ],
+    "searchIntent": "帮助多设备家庭用户定位同一网络下不同终端网速差异的物理层与局域网原因，消除无线干扰与老旧路由硬件转发瓶颈。",
+    "effectiveCjkChars": 2511,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "手机、电脑与平板如何建立统一的网络使用环境：配置同步与规则协同",
+    "url": "/use-cases/multi-device-unified-desktop-mobile-tablet-env/",
+    "filePath": "src/content/use-cases/multi-device-unified-desktop-mobile-tablet-env.md",
+    "category": "use-cases",
+    "subTopic": "multi-device",
+    "primaryKeyword": "多设备网络",
+    "secondaryKeywords": [
+      "配置同步",
+      "跨平台规则",
+      "多端协同",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "手机电脑平板多台设备怎么统一管理代理配置和分流规则",
+      "Clash和sing-box配置文件怎么在多设备之间自动同步",
+      "为什么电脑能打开的海外网站手机连同一机场却打不开"
+    ],
+    "searchIntent": "提供跨桌面与移动端的统一配置同步思路、标准客户端生态对齐方案与规则维护规范，减少多设备重复折腾。",
+    "effectiveCjkChars": 2581,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "海外 SaaS 平台访问不稳定怎么办：DNS 解析、连接延迟与跨国路径诊断",
+    "url": "/use-cases/overseas-saas-access-instability-diagnosis/",
+    "filePath": "src/content/use-cases/overseas-saas-access-instability-diagnosis.md",
+    "category": "use-cases",
+    "subTopic": "cross-border-office",
+    "primaryKeyword": "海外SaaS访问",
+    "secondaryKeywords": [
+      "跨境办公网络",
+      "SaaS访问排查",
+      "DNS解析调度",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "海外SaaS系统页面打开慢或者样式丢失怎么办",
+      "跨境办公访问Salesforce或HubSpot经常掉登录原因",
+      "为什么代理开了还是连不上海外企业后台"
+    ],
+    "searchIntent": "帮助跨境办公人员排查海外 SaaS 平台加载残缺、认证跳转死循环及连接超时问题，建立可复用的域名分流与 DNS 诊断规范。",
+    "effectiveCjkChars": 2507,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "跨地域团队文件同步方案：增量同步、锁冲突规避与带宽效率优化",
+    "url": "/use-cases/remote-work-cross-region-file-sync-efficiency/",
+    "filePath": "src/content/use-cases/remote-work-cross-region-file-sync-efficiency.md",
+    "category": "use-cases",
+    "subTopic": "remote-work",
+    "primaryKeyword": "远程协作网络",
+    "secondaryKeywords": [
+      "跨地域文件同步",
+      "增量同步",
+      "版本冲突规避",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "跨国远程团队多地同步大文件用网盘还是Syncthing或Rsync好",
+      "多人同时修改同步文件夹老是产生冲突副本怎么解决",
+      "怎么在跨国弱网环境下做到只传文件修改部分不重传整个文件"
+    ],
+    "searchIntent": "为跨地域分布式团队提供高效率、支持块级增量同步且能有效规避并发写冲突的网络文件同步架构选型与实操准则。",
+    "effectiveCjkChars": 2524,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "Git 远程仓库访问异常分析：DNS 解析、认证失败、端口拦截与大仓库超时解决",
+    "url": "/use-cases/remote-work-git-repository-access-troubleshooting/",
+    "filePath": "src/content/use-cases/remote-work-git-repository-access-troubleshooting.md",
+    "category": "use-cases",
+    "subTopic": "remote-work",
+    "primaryKeyword": "Git远程访问",
+    "secondaryKeywords": [
+      "git clone超时",
+      "SSH 443端口",
+      "Git代理配置",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "git clone和git push海外仓库经常超时Recv failure怎么办",
+      "Git使用SSH协议走22端口被拦截怎么改443端口绕过",
+      "同一个电脑既要拉GitHub又要拉公司内网GitLab怎么配置互不冲突"
+    ],
+    "searchIntent": "帮助开发者快速定位并修复 Git 远程仓库在 HTTPS 与 SSH 双协议下的连接超时、SSL 异常与内外网仓库分流冲突。",
+    "effectiveCjkChars": 2501,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "远程桌面卡顿如何排查：延迟抖动、编码压缩与 UDP/TCP 传输调优",
+    "url": "/use-cases/remote-work-remote-desktop-lag-diagnosis/",
+    "filePath": "src/content/use-cases/remote-work-remote-desktop-lag-diagnosis.md",
+    "category": "use-cases",
+    "subTopic": "remote-work",
+    "primaryKeyword": "远程桌面网络",
+    "secondaryKeywords": [
+      "RDP卡顿排查",
+      "远程控制延迟",
+      "画面编码调优",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "远程桌面连接海外服务器鼠标延迟卡顿怎么优化",
+      "RDP开启UDP传输和仅TCP传输在代理下哪个更稳",
+      "RustDesk或VNC跨国远程控制画面模糊掉帧怎么调"
+    ],
+    "searchIntent": "帮助远程工作者诊断图形桌面控制的卡顿源头，掌握降低 RTT 抖动、优化图像色彩压缩及合理取舍 UDP/TCP 通道的方法。",
+    "effectiveCjkChars": 2503,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "远程运维与 SSH / Git / 远程桌面网络研究：会话保活、低抖动与终端接管",
+    "url": "/use-cases/remote-work-ssh-and-git-sessions/",
+    "filePath": "src/content/use-cases/remote-work-ssh-and-git-sessions.md",
+    "category": "use-cases",
+    "subTopic": "remote-work",
+    "primaryKeyword": "远程办公网络",
+    "secondaryKeywords": [
+      "SSH代理",
+      "Git加速",
+      "远程桌面",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "SSH连接海外服务器老是自动断开怎么解决",
+      "Git pull和push走代理怎么配置最稳定",
+      "远程桌面卡顿和延迟抖动有什么关系"
+    ],
+    "searchIntent": "解决远程开发运维中 SSH 频繁断开、Git 同步超时以及远程桌面输入延迟等实际网络痛点。",
+    "effectiveCjkChars": 2510,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "SSH 连接频繁断开怎么办：KeepAlive 保活、NAT 超时与会话持久化排查",
+    "url": "/use-cases/remote-work-ssh-keepalive-and-disconnect-fix/",
+    "filePath": "src/content/use-cases/remote-work-ssh-keepalive-and-disconnect-fix.md",
+    "category": "use-cases",
+    "subTopic": "remote-work",
+    "primaryKeyword": "SSH连接保活",
+    "secondaryKeywords": [
+      "Broken pipe排查",
+      "NAT超时",
+      "会话持久化",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "SSH连接几分钟不动就自动断开Broken pipe怎么解决",
+      "代理环境下SSH ServerAliveInterval参数怎么设置最稳",
+      "跨国SSH经常掉线用tmux还是Mosh更合适"
+    ],
+    "searchIntent": "提供可复用的 SSH 防断连客户端/服务端保活配置与断线无缝恢复方案，解决跨国远程运维中的空闲掉线与终端卡死。",
+    "effectiveCjkChars": 2506,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "视频播放频繁缓冲怎么办：带宽吞吐、抖动、丢包与缓冲策略排查",
+    "url": "/use-cases/streaming-buffering-jitter-and-packet-loss/",
+    "filePath": "src/content/use-cases/streaming-buffering-jitter-and-packet-loss.md",
+    "category": "use-cases",
+    "subTopic": "streaming",
+    "primaryKeyword": "视频缓冲排查",
+    "secondaryKeywords": [
+      "ABR自适应缓冲",
+      "单线程速率",
+      "流媒体卡顿",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "百兆宽带看海外视频为什么还是频繁缓冲转圈",
+      "视频清晰度自动从1080P降到480P怎么排查原因",
+      "怎么看Stats for Nerds里的Buffer Health排查卡顿"
+    ],
+    "searchIntent": "提供可落地的视频缓冲卡顿诊断指南，教会用户分辨单线程吞吐不足、丢包抖动、QUIC 限速与本地硬件解码瓶颈。",
+    "effectiveCjkChars": 2516,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "高清流媒体网络传输原理：4K HDR 码率核算、ABR 自适应缓冲与低倍率分流策略",
+    "url": "/use-cases/streaming-cdn-and-dns-unlock-analysis/",
+    "filePath": "src/content/use-cases/streaming-cdn-and-dns-unlock-analysis.md",
+    "category": "use-cases",
+    "subTopic": "streaming",
+    "primaryKeyword": "流媒体网络",
+    "secondaryKeywords": [
+      "4K码率",
+      "CDN调度",
+      "流量规划",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "看4K视频每小时消耗多少机场流量",
+      "为什么网速很快但YouTube依然只缓冲360P",
+      "流媒体分流怎么设置才不浪费专线流量"
+    ],
+    "searchIntent": "理解流媒体传输与 CDN 调度机制，学会合理估算流量并配置低倍率专属分流策略。",
+    "effectiveCjkChars": 2528,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "流媒体播放质量如何科学评估：首帧加载时间、卡顿率与码率波动指标",
+    "url": "/use-cases/streaming-playback-quality-evaluation-metrics/",
+    "filePath": "src/content/use-cases/streaming-playback-quality-evaluation-metrics.md",
+    "category": "use-cases",
+    "subTopic": "streaming",
+    "primaryKeyword": "视频播放网络",
+    "secondaryKeywords": [
+      "流媒体评估指标",
+      "重缓冲率",
+      "首帧加载时间",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "怎么科学测试一条网络线路看高清视频稳不稳",
+      "流媒体播放质量看哪些核心数据比测速跑分更准",
+      "视频播放器Buffer Health保持多少秒才算不卡"
+    ],
+    "searchIntent": "为个人用户与评测人员提供可量化、可复现的流媒体播放质量评估框架与指标记录表，科学对比不同线路的实际观影体验。",
+    "effectiveCjkChars": 2506,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "不同地区视频播放体验差异解析：边缘节点密度、跨网调度与延迟影响",
+    "url": "/use-cases/streaming-regional-cdn-experience-differences/",
+    "filePath": "src/content/use-cases/streaming-regional-cdn-experience-differences.md",
+    "category": "use-cases",
+    "subTopic": "streaming",
+    "primaryKeyword": "流媒体节点调度",
+    "secondaryKeywords": [
+      "节点地区差异",
+      "边缘缓存命中",
+      "跨网调度",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "看流媒体视频选香港日本还是美国节点延迟更低",
+      "为什么冷门视频在亚太节点加载比热门视频慢很多",
+      "不同地区节点观看海外流媒体缓冲差异原因"
+    ],
+    "searchIntent": "客观看待不同地理区域出口对流媒体边缘缓存命中率、回源延迟与带宽稳定性的影响，帮助用户按自身物理宽带匹配合理地区节点。",
+    "effectiveCjkChars": 2505,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "流媒体视频加载原理：CDN 边缘调度、DNS 解析与网络路径机制",
+    "url": "/use-cases/streaming-video-loading-cdn-and-dns/",
+    "filePath": "src/content/use-cases/streaming-video-loading-cdn-and-dns.md",
+    "category": "use-cases",
+    "subTopic": "streaming",
+    "primaryKeyword": "流媒体CDN调度",
+    "secondaryKeywords": [
+      "DNS边缘调度",
+      "HLS分片原理",
+      "流媒体网络",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "流媒体视频加载缓慢是DNS解析还是CDN调度问题",
+      "HLS和DASH视频分片传输是怎么在代理环境下工作的",
+      "为什么本地DNS设置错误会导致视频连到跨洲CDN节点"
+    ],
+    "searchIntent": "帮助用户理解流媒体视频加载全流程中的 DNS 解析、CDN 边缘节点选择与分片拉取机制，消除跨洲绕路引起的首帧延迟。",
+    "effectiveCjkChars": 2501,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "Clash（Mihomo 内核）入门配置指南：订阅导入、分流规则、TUN 模式与常见排错",
+    "url": "/clients/clash-mihomo-configuration-guide/",
+    "filePath": "src/content/clients/clash-mihomo-configuration-guide.md",
+    "category": "clients",
+    "subTopic": "clash",
+    "primaryKeyword": "客户端教程",
+    "secondaryKeywords": [
+      "机场客户端",
+      "Clash Verge",
+      "订阅转换",
+      "TUN模式"
+    ],
+    "longTailKeywords": [
+      "Clash Verge怎么导入订阅链接",
+      "Clash系统代理和TUN模式有什么区别",
+      "Clash开启后部分软件不走代理怎么办"
+    ],
+    "searchIntent": "掌握现代 Clash（Mihomo 内核）客户端的正确安装、订阅配置、模式选择与日常故障排查方法。",
+    "effectiveCjkChars": 2286,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "Clash Verge Rev 桌面端深度指南：服务模式、全局扩展覆写与内核切换教程",
+    "url": "/clients/clash-verge-rev-desktop-guide/",
+    "filePath": "src/content/clients/clash-verge-rev-desktop-guide.md",
+    "category": "clients",
+    "subTopic": "clash-verge",
+    "primaryKeyword": "Clash Verge Rev",
+    "secondaryKeywords": [
+      "Clash Verge",
+      "Mihomo",
+      "全局覆写",
+      "客户端教程"
+    ],
+    "longTailKeywords": [
+      "Clash Verge Rev服务模式安装失败怎么办",
+      "Clash Verge怎么写全局扩展脚本自定义分流",
+      "Clash Verge Rev和原版Clash Verge有什么区别"
+    ],
+    "searchIntent": "掌握桌面端主力开源客户端 Clash Verge Rev 的进阶配置、扩展覆写与常见报错解决方法。",
+    "effectiveCjkChars": 2209,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "代理客户端安全下载与安装校验手册：识别假冒镜像站、SHA256 哈希核验与权限卫生",
+    "url": "/clients/client-installation-security-verification/",
+    "filePath": "src/content/clients/client-installation-security-verification.md",
+    "category": "clients",
+    "subTopic": "installation",
+    "primaryKeyword": "客户端安全下载",
+    "secondaryKeywords": [
+      "SHA256校验",
+      "钓鱼网站识别",
+      "开源客户端",
+      "网络安全"
+    ],
+    "longTailKeywords": [
+      "怎么验证下载的Clash Verge和v2rayN是不是正版",
+      "Windows怎么用命令检查软件SHA256哈希值",
+      "为什么不要在百度搜索下载代理客户端"
+    ],
+    "searchIntent": "学会从官方开源渠道获取代理软件，掌握哈希校验与防钓鱼识别方法，避免安装被植入木马的篡改包。",
+    "effectiveCjkChars": 2207,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "Shadowrocket（iOS / iPadOS）完整使用指南：延迟测试逻辑、分流配置与省电设置",
+    "url": "/clients/shadowrocket-ios-setup-guide/",
+    "filePath": "src/content/clients/shadowrocket-ios-setup-guide.md",
+    "category": "clients",
+    "subTopic": "shadowrocket",
+    "primaryKeyword": "Shadowrocket",
+    "secondaryKeywords": [
+      "iOS代理客户端",
+      "小火箭教程",
+      "规则分流",
+      "机场客户端"
+    ],
+    "longTailKeywords": [
+      "Shadowrocket怎么设置按规则分流",
+      "Shadowrocket延迟测试Connect和HTTP有什么区别",
+      "Shadowrocket锁屏后断网怎么解决"
+    ],
+    "searchIntent": "掌握 iOS 端经典代理工具 Shadowrocket 的正确配置、延迟测速解读与移动端续航稳定性优化。",
+    "effectiveCjkChars": 2206,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "sing-box 通用代理平台入门与配置架构解析：JSON 规则结构、SRS 规则集与官方客户端",
+    "url": "/clients/sing-box-universal-client-guide/",
+    "filePath": "src/content/clients/sing-box-universal-client-guide.md",
+    "category": "clients",
+    "subTopic": "sing-box",
+    "primaryKeyword": "sing-box",
+    "secondaryKeywords": [
+      "SFI",
+      "SFA",
+      "SRS规则集",
+      "客户端教程"
+    ],
+    "longTailKeywords": [
+      "sing-box和Clash Mihomo有什么区别",
+      "苹果手机sing-box SFI怎么导入配置",
+      "sing-box 1.11和1.12版本配置变化注意事项"
+    ],
+    "searchIntent": "理解新一代通用代理内核 sing-box 的配置架构、官方客户端生态及版本迁移注意事项。",
+    "effectiveCjkChars": 2200,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "Stash（iOS / macOS / tvOS）苹果生态全场景指南：Clash 规则兼容、覆写与客厅网关",
+    "url": "/clients/stash-apple-ecosystem-guide/",
+    "filePath": "src/content/clients/stash-apple-ecosystem-guide.md",
+    "category": "clients",
+    "subTopic": "stash",
+    "primaryKeyword": "Stash",
+    "secondaryKeywords": [
+      "Apple TV代理",
+      "iOS客户端",
+      "Clash生态",
+      "客户端教程"
+    ],
+    "longTailKeywords": [
+      "Stash和Shadowrocket哪个更适合苹果用户",
+      "Stash怎么用覆写脚本修改机场订阅",
+      "Apple TV安装Stash配置过程和注意事项"
+    ],
+    "searchIntent": "了解 Stash 在苹果全生态设备中的定位、与 Clash 规则的互通优势及实际配置方法。",
+    "effectiveCjkChars": 2202,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "机场订阅管理与订阅转换安全指南：格式差异、User-Agent 识别与自建转换防泄漏",
+    "url": "/clients/subscription-management-and-conversion/",
+    "filePath": "src/content/clients/subscription-management-and-conversion.md",
+    "category": "clients",
+    "subTopic": "subscription",
+    "primaryKeyword": "订阅转换",
+    "secondaryKeywords": [
+      "订阅链接",
+      "订阅安全",
+      "机场客户端",
+      "Subconverter"
+    ],
+    "longTailKeywords": [
+      "在线订阅转换网站安全吗会盗取节点吗",
+      "为什么同一条订阅链接在浏览器打开和Clash导入不一样",
+      "订阅更新失败提示403或超时怎么处理"
+    ],
+    "searchIntent": "理解机场订阅下发的底层机制、不同格式差异与订阅转换过程中的密钥安全防护方法。",
+    "effectiveCjkChars": 2233,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "v2rayN（Windows）客户端使用指南：多内核调度、系统代理与 TUN 路由设置",
+    "url": "/clients/v2rayn-windows-client-guide/",
+    "filePath": "src/content/clients/v2rayn-windows-client-guide.md",
+    "category": "clients",
+    "subTopic": "v2rayn",
+    "primaryKeyword": "v2rayN",
+    "secondaryKeywords": [
+      "Windows代理",
+      "Xray-core",
+      "sing-box",
+      "客户端教程"
+    ],
+    "longTailKeywords": [
+      "v2rayN怎么切换Xray和sing-box内核",
+      "v2rayN开启TUN模式没反应怎么办",
+      "v2rayN系统代理自动配置和清除系统代理区别"
+    ],
+    "searchIntent": "学会在 Windows 电脑上正确安装与配置 v2rayN，理解其多内核调度架构与规则分流设置。",
+    "effectiveCjkChars": 2201,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "v2rayNG（Android）移动端配置教程：分应用代理、电池白名单与防断流设置",
+    "url": "/clients/v2rayng-android-client-guide/",
+    "filePath": "src/content/clients/v2rayng-android-client-guide.md",
+    "category": "clients",
+    "subTopic": "v2rayng",
+    "primaryKeyword": "v2rayNG",
+    "secondaryKeywords": [
+      "Android代理",
+      "分应用代理",
+      "安卓客户端",
+      "客户端教程"
+    ],
+    "longTailKeywords": [
+      "v2rayNG怎么设置分应用代理让微信国内App直连",
+      "安卓v2rayNG锁屏后自动断开怎么解决",
+      "v2rayNG支持VLESS Reality和Hysteria2吗"
+    ],
+    "searchIntent": "学会在 Android 手机上正确配置 v2rayNG，利用分应用代理与后台保活机制获得稳定流畅的移动端体验。",
+    "effectiveCjkChars": 2203,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "代理环境下的 DNS 机制解析：DoH/DoT 加密解析、Fake-IP 原理与 DNS 泄漏防护",
+    "url": "/knowledge/dns-doh-fakeip-leak-prevention/",
+    "filePath": "src/content/knowledge/dns-doh-fakeip-leak-prevention.md",
+    "category": "knowledge",
+    "subTopic": "dns",
+    "primaryKeyword": "DNS",
+    "secondaryKeywords": [
+      "Fake-IP",
+      "DoH",
+      "DNS泄漏",
+      "网络知识"
+    ],
+    "longTailKeywords": [
+      "Clash的Fake-IP和Redir-Host有什么区别",
+      "如何检测和防止DNS泄漏",
+      "代理软件里nameserver和fallback怎么配合"
+    ],
+    "searchIntent": "彻底搞懂代理客户端中 DNS 的解析顺序、加密协议选择与 Fake-IP 防泄漏机制。",
+    "effectiveCjkChars": 2209,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "Hysteria2 协议原理与性能边界：QUIC 传输、Brutal 拥塞控制及 UDP QoS 限制",
+    "url": "/knowledge/hysteria2-quic-brutal-congestion/",
+    "filePath": "src/content/knowledge/hysteria2-quic-brutal-congestion.md",
+    "category": "knowledge",
+    "subTopic": "hysteria2",
+    "primaryKeyword": "Hysteria2",
+    "secondaryKeywords": [
+      "QUIC",
+      "Brutal拥塞控制",
+      "UDP QoS",
+      "网络协议"
+    ],
+    "longTailKeywords": [
+      "Hysteria2为什么能无视丢包跑满网速",
+      "Hysteria2在哪些情况下会断流或变慢",
+      "Hysteria2和TUIC有什么区别"
+    ],
+    "searchIntent": "深入理解 Hysteria2 协议基于 QUIC 与 Brutal 算法的弱网加速原理，以及何时该使用或避开它。",
+    "effectiveCjkChars": 2209,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "代理落地 IP 属性深度科普：数据中心 IP、住宅 IP（家宽）、原生 IP 与风控机制",
+    "url": "/knowledge/ip-address-residential-vs-datacenter/",
+    "filePath": "src/content/knowledge/ip-address-residential-vs-datacenter.md",
+    "category": "knowledge",
+    "subTopic": "residential-ip",
+    "primaryKeyword": "住宅IP",
+    "secondaryKeywords": [
+      "原生IP",
+      "数据中心IP",
+      "IP纯净度",
+      "网络知识"
+    ],
+    "longTailKeywords": [
+      "什么是原生IP和广播IP有什么区别",
+      "为什么用机房IP访问AI或流媒体容易被封",
+      "怎么查询一个代理IP是家宽还是机房IP"
+    ],
+    "searchIntent": "厘清机场行业中常见的原生 IP、广播 IP、ISP 与住宅 IP 概念，理解目标网站风控与 IP 类型的真实关系。",
+    "effectiveCjkChars": 2201,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "Shadowsocks、Trojan、VLESS 与 Hysteria2 协议架构演进与传输特性对比",
+    "url": "/knowledge/proxy-protocols-comparison/",
+    "filePath": "src/content/knowledge/proxy-protocols-comparison.md",
+    "category": "knowledge",
+    "subTopic": "protocols",
+    "primaryKeyword": "网络协议",
+    "secondaryKeywords": [
+      "Shadowsocks",
+      "Trojan",
+      "VLESS",
+      "Hysteria2"
+    ],
+    "longTailKeywords": [
+      "VLESS和Trojan哪个更好用",
+      "Hysteria2为什么在丢包环境下很快",
+      "Shadowsocks 2022和老版本有什么区别"
+    ],
+    "searchIntent": "全面对比 Shadowsocks、Trojan、VLESS 与 Hysteria2 的底层原理与实际优劣，指导节点协议选择。",
+    "effectiveCjkChars": 2380,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "Shadowsocks 协议技术原理演进：从流加密漏洞到 AEAD 与 Shadowsocks 2022（SIP022）",
+    "url": "/knowledge/shadowsocks-protocol-principles/",
+    "filePath": "src/content/knowledge/shadowsocks-protocol-principles.md",
+    "category": "knowledge",
+    "subTopic": "shadowsocks",
+    "primaryKeyword": "Shadowsocks",
+    "secondaryKeywords": [
+      "Shadowsocks 2022",
+      "AEAD",
+      "SIP022",
+      "代理协议"
+    ],
+    "longTailKeywords": [
+      "Shadowsocks 2022和传统SS有什么区别",
+      "为什么Shadowsocks在专线机场依然是主流",
+      "Shadowsocks的AEAD加密是怎么防止篡改的"
+    ],
+    "searchIntent": "理解 Shadowsocks 协议的加密演进、抗探测局限性，以及为何它在专线中转与公网直连中表现截然不同。",
+    "effectiveCjkChars": 2203,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "代理分流路由规则原理：GeoSite、GeoIP 匹配优先级与 no-resolve 避坑指南",
+    "url": "/knowledge/split-routing-geosite-geoip-rules/",
+    "filePath": "src/content/knowledge/split-routing-geosite-geoip-rules.md",
+    "category": "knowledge",
+    "subTopic": "routing",
+    "primaryKeyword": "分流路由",
+    "secondaryKeywords": [
+      "GeoSite",
+      "GeoIP",
+      "no-resolve",
+      "规则配置"
+    ],
+    "longTailKeywords": [
+      "Clash分流规则IP-CIDR为什么要加no-resolve",
+      "GeoSite和Rule-Set有什么区别",
+      "为什么配置了国内直连规则还是走了代理"
+    ],
+    "searchIntent": "掌握现代代理客户端分流规则的匹配顺序与底层触发逻辑，写出高效且不泄漏的自定义分流策略。",
+    "effectiveCjkChars": 2203,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "Trojan 协议伪装机制解析：TLS 1.3 通道复用、Fallback 回落与特征边界",
+    "url": "/knowledge/trojan-tls-camouflage-mechanism/",
+    "filePath": "src/content/knowledge/trojan-tls-camouflage-mechanism.md",
+    "category": "knowledge",
+    "subTopic": "trojan",
+    "primaryKeyword": "Trojan",
+    "secondaryKeywords": [
+      "TLS伪装",
+      "Fallback回落",
+      "代理协议",
+      "网络协议"
+    ],
+    "longTailKeywords": [
+      "Trojan协议是怎么防封锁的",
+      "Trojan的回落Fallback机制是什么意思",
+      "Trojan和VLESS哪个更适合直连"
+    ],
+    "searchIntent": "理解 Trojan 协议的 TLS 伪装原理、回落机制及在现代网络环境下的优缺点。",
+    "effectiveCjkChars": 2201,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "TUN 模式与虚拟网卡底层原理：三层流量接管、协议栈差异与系统代理对比",
+    "url": "/knowledge/tun-mode-virtual-nic-principles/",
+    "filePath": "src/content/knowledge/tun-mode-virtual-nic-principles.md",
+    "category": "knowledge",
+    "subTopic": "tun",
+    "primaryKeyword": "TUN模式",
+    "secondaryKeywords": [
+      "虚拟网卡",
+      "系统代理",
+      "gvisor",
+      "网络知识"
+    ],
+    "longTailKeywords": [
+      "Clash开启TUN模式有什么作用",
+      "TUN模式里的system和gvisor协议栈选哪个",
+      "开启TUN模式后无法连接公司VPN怎么办"
+    ],
+    "searchIntent": "理解 TUN 虚拟网卡在操作系统网络层的作用机制、协议栈选择及常见路由冲突解决方法。",
+    "effectiveCjkChars": 2207,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "VLESS 与 Reality / XTLS-Vision 架构解析：无状态传输、消除嵌套 TLS 与免域名伪装",
+    "url": "/knowledge/vless-reality-xtls-architecture/",
+    "filePath": "src/content/knowledge/vless-reality-xtls-architecture.md",
+    "category": "knowledge",
+    "subTopic": "vless",
+    "primaryKeyword": "VLESS",
+    "secondaryKeywords": [
+      "Reality",
+      "XTLS-Vision",
+      "Xray-core",
+      "网络协议"
+    ],
+    "longTailKeywords": [
+      "VLESS Reality为什么不需要买域名",
+      "XTLS-Vision解决了什么问题",
+      "VLESS和VMess有什么区别"
+    ],
+    "searchIntent": "掌握 VLESS 协议与 Vision/Reality 组合的技术原理，理解其在公网直连抗干扰场景中的工程优势。",
+    "effectiveCjkChars": 2220,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "跨境网络使用合规边界、数据安全与个人数字隐私保护原则",
+    "url": "/insights/cross-border-network-compliance-and-privacy-boundary/",
+    "filePath": "src/content/insights/cross-border-network-compliance-and-privacy-boundary.md",
+    "category": "insights",
+    "subTopic": "industry-research",
+    "primaryKeyword": "跨境网络隐私与安全边界",
+    "secondaryKeywords": [
+      "传输加密安全",
+      "代理隐私保护",
+      "合规使用边界"
+    ],
+    "longTailKeywords": [
+      "使用第三方机场代理传输工作代码或密码安全吗",
+      "代理节点管理员能看到我浏览网页的具体内容吗",
+      "跨境办公环境下如何兼顾网络访问效率与数据安全"
+    ],
+    "searchIntent": "厘清代理传输链路上的加密与可见性边界，指导研发与办公用户保护敏感凭据、工作代码与个人隐私",
+    "effectiveCjkChars": 2203,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "跨境代理行业成本结构与市场供给分析：从物理带宽到运维门槛的底层拆解",
+    "url": "/insights/industry-cost-structure-and-supply-analysis/",
+    "filePath": "src/content/insights/industry-cost-structure-and-supply-analysis.md",
+    "category": "insights",
+    "subTopic": "industry-research",
+    "primaryKeyword": "机场行业成本结构",
+    "secondaryKeywords": [
+      "跨境带宽成本",
+      "IDC机房定价",
+      "机场运营门槛"
+    ],
+    "longTailKeywords": [
+      "运营一个专线机场每个月固定硬件和带宽成本有多高",
+      "为什么同样100G流量不同机场成本差距能达十倍",
+      "机场行业未来供给格局会朝什么方向演变"
+    ],
+    "searchIntent": "从基础设施经济学角度拆解跨境代理服务的真实成本构成，帮助用户理解定价逻辑与辨别不可持续的商业模式",
+    "effectiveCjkChars": 2203,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "机场行业技术演进与市场变化观察：协议栈升级、上游调整与客户端统一趋势",
+    "url": "/insights/market-protocol-and-upstream-trends-2027/",
+    "filePath": "src/content/insights/market-protocol-and-upstream-trends-2027.md",
+    "category": "insights",
+    "subTopic": "market-changes",
+    "primaryKeyword": "机场行业技术趋势",
+    "secondaryKeywords": [
+      "协议栈演进",
+      "客户端内核统一",
+      "上游链路调整"
+    ],
+    "longTailKeywords": [
+      "2027年主流机场协议和客户端架构发生了哪些变化",
+      "为什么老旧SSR和早期VMess正在被主流服务商淘汰",
+      "上游机房调整对个人用户日常使用有什么实际影响"
+    ],
+    "searchIntent": "梳理跨境网络代理领域的技术迭代脉络与市场变化规律，帮助用户及时更新客户端与认知以适应最新环境",
+    "effectiveCjkChars": 2204,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "专线网络与机场使用高频常见问题合集（FAQ）：概念澄清与实战答疑",
+    "url": "/insights/network-proxy-terminology-and-common-faq/",
+    "filePath": "src/content/insights/network-proxy-terminology-and-common-faq.md",
+    "category": "insights",
+    "subTopic": "faq",
+    "primaryKeyword": "机场常见问题合集",
+    "secondaryKeywords": [
+      "专线网络FAQ",
+      "代理概念澄清",
+      "新手常见疑问"
+    ],
+    "longTailKeywords": [
+      "开了全局代理为什么国内软件反而变慢甚至打不开",
+      "客户端测速延迟低为什么实际打开网页还是卡",
+      "路由器和电脑同时开代理会冲突吗"
+    ],
+    "searchIntent": "集中澄清代理网络与机场使用中的高频概念误区，为不同阶段用户提供快速准确的百科式答疑入口",
+    "effectiveCjkChars": 2207,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "机场付款方式、账单安全与个人隐私最小化保护实用指南",
+    "url": "/insights/payment-channels-and-privacy-safety-guide/",
+    "filePath": "src/content/insights/payment-channels-and-privacy-safety-guide.md",
+    "category": "insights",
+    "subTopic": "payment-methods",
+    "primaryKeyword": "机场付款方式与隐私",
+    "secondaryKeywords": [
+      "支付渠道风险",
+      "账号隐私隔离",
+      "预付费风控"
+    ],
+    "longTailKeywords": [
+      "购买机场套餐用什么付款方式更安全",
+      "注册机场账号时如何做好个人隐私与密码隔离",
+      "机场支付后没到账或遇到恶意扣费怎么处理"
+    ],
+    "searchIntent": "提供机场订阅消费过程中的支付渠道评估与个人隐私最小化保护方案，降低资金与账号安全风险",
+    "effectiveCjkChars": 2207,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "机场套餐结构拆解与选购决策框架：流量周期、并发限制与服务风险识别",
+    "url": "/insights/proxy-plan-buying-guide/",
+    "filePath": "src/content/insights/proxy-plan-buying-guide.md",
+    "category": "insights",
+    "subTopic": "buying-guide",
+    "primaryKeyword": "机场套餐",
+    "secondaryKeywords": [
+      "机场",
+      "机场价格",
+      "机场评测",
+      "专线机场"
+    ],
+    "longTailKeywords": [
+      "机场按月付费和按量付费哪个划算",
+      "买机场需要注意哪些隐藏限制",
+      "如何判断一个机场靠不靠谱"
+    ],
+    "searchIntent": "提供一套客观、可量化的机场套餐评估与避坑方法论，帮助用户根据自身用量与风险承受力做决策。",
+    "effectiveCjkChars": 2276,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "机场服务风险识别、突发跑路预警与高可用冗余应急预案",
+    "url": "/insights/service-risk-and-outage-contingency-guide/",
+    "filePath": "src/content/insights/service-risk-and-outage-contingency-guide.md",
+    "category": "insights",
+    "subTopic": "service-risks",
+    "primaryKeyword": "机场服务风险应对",
+    "secondaryKeywords": [
+      "机场跑路预警",
+      "订阅中断应急",
+      "异构备用线路"
+    ],
+    "longTailKeywords": [
+      "主力机场突然全部节点超时失联了怎么办",
+      "有哪些早期信号说明一家机场可能快要停服了",
+      "如何低成本搭建不断网的双机场冗余备用方案"
+    ],
+    "searchIntent": "帮助用户提前识别机场运营中断风险，并建立低成本、可快速切换的本地高可用应急备份体系",
+    "effectiveCjkChars": 2210,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "代理故障系统性排查手册：断连、部分网页打不开、SSL 报错与高延迟诊断流",
+    "url": "/insights/systematic-proxy-troubleshooting-handbook/",
+    "filePath": "src/content/insights/systematic-proxy-troubleshooting-handbook.md",
+    "category": "insights",
+    "subTopic": "troubleshooting",
+    "primaryKeyword": "代理故障排查手册",
+    "secondaryKeywords": [
+      "代理断连排查",
+      "DNS故障定位",
+      "SSL证书报错"
+    ],
+    "longTailKeywords": [
+      "代理连上了但全部网页打不开怎么一步步排查",
+      "为什么只有部分海外网站报错证书错误或连接重置",
+      "如何通过Clash Connections面板定位分流与超时故障"
+    ],
+    "searchIntent": "提供结构化的代理网络故障诊断流程，帮助用户脱离盲目重启软件，在几分钟内精准定位问题出在本地、DNS还是节点端",
+    "effectiveCjkChars": 2209,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "边缘节点深度评测（2027）：线路类型未提供下的资料透明度审计与 VLESS 核查",
+    "url": "/reviews/bianyuanjiedian/",
+    "filePath": "src/content/reviews/bianyuanjiedian.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "边缘节点机场评测",
+    "secondaryKeywords": [
+      "边缘节点怎么样",
+      "边缘节点VLESS",
+      "边缘节点xk808优惠码"
+    ],
+    "longTailKeywords": [
+      "边缘节点机场22元套餐是什么线路",
+      "没有标明IEPL或IPLC的机场怎么判断线路质量",
+      "边缘节点xk808优惠码使用前需要核查什么"
+    ],
+    "searchIntent": "边缘节点为本站收录的独立观察品牌之一，公开起步价为 22 元/月（全站唯一 22 元档），支持 VLESS 协议与优惠码 xk808，但当前“线路类型尚未提供”。根据本站严禁在缺少资料时推断线路质量的原则，本篇研究不对其底层是直连、中转还是专线做任何猜测，而是重点教用户如何在购买前通过官网问询与入网实测自行核清其真实线路属性。",
+    "effectiveCjkChars": 2564,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "大佬云深度评测（2027）：低门槛 IEPL 专线套餐研究与 8 元档选购标尺",
+    "url": "/reviews/dalaoyun/",
+    "filePath": "src/content/reviews/dalaoyun.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "大佬云机场评测",
+    "secondaryKeywords": [
+      "大佬云怎么样",
+      "大佬云8元IEPL",
+      "大佬云dly88优惠码"
+    ],
+    "longTailKeywords": [
+      "大佬云机场8元一个月靠谱吗",
+      "大佬云IEPL专线和普通中转有什么区别",
+      "大佬云升级长期套餐前需要核实哪些条款"
+    ],
+    "searchIntent": "大佬云为本站收录的独立观察品牌之一，以 8 元/月起步价、IEPL 专线标称、VLESS 协议与优惠码 dly88 构成低门槛专线选项。但在缺乏实测延迟、丢包与套餐流量细则的当下，8 元档更适合作为验证本地宽带路由兼容性的低成本起点，长期升级高档位前必须先核实倍率与并发限制。",
+    "effectiveCjkChars": 2541,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "二猫云深度评测（2027）：25 元档 IEPL 套餐结构核实、透明度与长期使用注意",
+    "url": "/reviews/ermaoyun/",
+    "filePath": "src/content/reviews/ermaoyun.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "二猫云机场评测",
+    "secondaryKeywords": [
+      "二猫云怎么样",
+      "二猫云25元IEPL",
+      "二猫云套餐结构"
+    ],
+    "longTailKeywords": [
+      "二猫云25元IEPL套餐和飞V有什么区别",
+      "二猫云没有优惠码怎么评估真实性价比",
+      "长期使用二猫云前需要核实哪些官网资料"
+    ],
+    "searchIntent": "二猫云为本站收录的独立观察品牌之一，公开起步价为 25 元/月，标称 IEPL 专线与 VLESS 协议，当前暂未提供公开优惠码（官网通过邀请码 Vf45aB7S 入口访问）。在全站 IEPL 品牌中，二猫云与飞V同处于 25 元较高起步线，但二猫云缺少优惠码缓冲，因此更需要通过官网套餐结构与透明度审计来验证这 25 元实价是否具备对等的资源含金量。",
+    "effectiveCjkChars": 2577,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "飞V深度评测（2027）：25 元中高预算 IEPL 专线选型、参数对比与长期使用注意事项",
+    "url": "/reviews/feiv/",
+    "filePath": "src/content/reviews/feiv.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "飞V机场评测",
+    "secondaryKeywords": [
+      "飞V怎么样",
+      "飞V 25元IEPL",
+      "飞V fly1111优惠码"
+    ],
+    "longTailKeywords": [
+      "飞V机场25元一个月贵吗和8元15元IEPL有什么区别",
+      "飞V使用fly1111优惠码后值得长期买吗",
+      "购买飞V等中高价位IEPL套餐需要注意什么"
+    ],
+    "searchIntent": "飞V为本站收录的独立观察品牌之一，公开起步价为 25 元/月，标称 IEPL 专线与 VLESS 协议，支持优惠码 fly1111。作为前十名中起步价格门槛最高（25元/月）的 IEPL 品牌，飞V显然面向有一定月度预算、期望减少低价超售拥挤的中高阶用户；但在缺乏实测延迟与官方流量明细前，高起步价并不自动等于高品质，仍需月付试水并核实长期条款。",
+    "effectiveCjkChars": 2534,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "光年梯深度评测（2027）：10 元档 IEPL 入门价格意义与流量设备核查指南",
+    "url": "/reviews/guangnianti/",
+    "filePath": "src/content/reviews/guangnianti.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "光年梯机场评测",
+    "secondaryKeywords": [
+      "光年梯怎么样",
+      "光年梯10元IEPL",
+      "10元机场推荐对比"
+    ],
+    "longTailKeywords": [
+      "光年梯10元一个月IEPL套餐有什么限制",
+      "光年梯和8元15元IEPL机场比性价比怎么样",
+      "光年梯rN3ybxa7注册后需要核查哪些参数"
+    ],
+    "searchIntent": "光年梯为本站收录的独立观察品牌之一，以全站唯一的 10 元/月 IEPL 起步价切入市场，支持 VLESS 协议，当前暂未提供优惠码（官网通过邀请码 rN3ybxa7 入口访问）。10 元/月既保留了比 8 元档稍宽裕一点的成本缓冲，又显著低于 15–25 元主力线，适合预算严格控制在十元级别的轻度用户先作月付验证。",
+    "effectiveCjkChars": 2579,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "光速云深度评测（2027）：15 元档 IPLC 入门预算研究与无优惠码性价比核算",
+    "url": "/reviews/guangsuyun/",
+    "filePath": "src/content/reviews/guangsuyun.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "光速云机场评测",
+    "secondaryKeywords": [
+      "光速云怎么样",
+      "15元IPLC机场",
+      "光速云入门套餐"
+    ],
+    "longTailKeywords": [
+      "光速云15元IPLC套餐和20元IPLC有什么区别",
+      "光速云没有优惠码怎么算真实性价比",
+      "预算15元左右选光速云还是IEPL机场"
+    ],
+    "searchIntent": "光速云为本站收录的独立观察品牌之一，公开起步价为 15 元/月，标称 IPLC 专线与 VLESS 协议，当前优惠码为空（暂无公开优惠活动）。在全站 IPLC 专线阵营中，15 元/月属于较低的入门门槛（显著低于 20–30 元主流 IPLC 线），因此研究光速云的关键在于核实低起步价背后是否限制了流量配额、在线设备数或节点权限。",
+    "effectiveCjkChars": 2543,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "环球梯深度评测（2027）：内网专线与 IEPL 组合架构解析及线路描述核查方法",
+    "url": "/reviews/huanqiuti/",
+    "filePath": "src/content/reviews/huanqiuti.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "环球梯机场评测",
+    "secondaryKeywords": [
+      "环球梯怎么样",
+      "内网专线与IEPL区别",
+      "环球梯hq66优惠码"
+    ],
+    "longTailKeywords": [
+      "环球梯内网专线加IEPL是什么意思",
+      "如何判断环球梯8元套餐的线路描述是否完整",
+      "环球梯VLESS协议支持哪些客户端"
+    ],
+    "searchIntent": "环球梯为本站收录的独立观察品牌之一，公开起步价为 8 元/月，协议为 VLESS，并提供优惠码 hq66。其最大技术观察点在于“内网专线+IEPL”的双重表述：用户需学会区分运营商物理二层专线与机房内网隧道转发的边界，并通过实际入口 ASN 与昼夜延迟差值来验证套餐内各节点的真实线路构成。",
+    "effectiveCjkChars": 2567,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "极连云深度评测（2027）：18 元档 IEPL 专线定位与前七强差异化对照",
+    "url": "/reviews/jilianyun/",
+    "filePath": "src/content/reviews/jilianyun.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "极连云机场评测",
+    "secondaryKeywords": [
+      "极连云怎么样",
+      "极连云18元IEPL",
+      "极连云jly888优惠码"
+    ],
+    "longTailKeywords": [
+      "极连云18元套餐和前面几家8元15元机场有什么区别",
+      "极连云jly888优惠码怎么用划算吗",
+      "极连云VLESS节点使用前需要确认哪些问题"
+    ],
+    "searchIntent": "极连云为本站收录的独立观察品牌之一，公开起步价为 18 元/月，采用 IEPL 专线与 VLESS 协议，支持优惠码 jly888。作为前七名核心观察序列中定价门槛最高的一家（高于 8 元与 15 元档），研究极连云的核心价值在于验证这 18 元起步价是否对应更完整的专线节点权限或更充裕的基础流量配额。",
+    "effectiveCjkChars": 2515,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "鲲鹏加速深度评测（2027）：15 元档 IPLC 套餐核对方法与同价位差异化比较",
+    "url": "/reviews/kunpeng/",
+    "filePath": "src/content/reviews/kunpeng.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "鲲鹏加速机场评测",
+    "secondaryKeywords": [
+      "鲲鹏加速怎么样",
+      "鲲鹏加速15元IPLC",
+      "鲲鹏加速套餐核实"
+    ],
+    "longTailKeywords": [
+      "鲲鹏加速15元IPLC套餐和其他15元机场有什么区别",
+      "鲲鹏加速没有优惠码值得入手试用吗",
+      "购买鲲鹏加速前怎么核实官方套餐限制"
+    ],
+    "searchIntent": "鲲鹏加速为本站收录的独立观察品牌之一，公开起步价为 15 元/月，标称 IPLC 专线与 VLESS 协议，当前暂未提供优惠码。在全站五家 15 元起步品牌中，鲲鹏加速属于不依赖折扣码营销的 IPLC 阵营成员；用户在购买前应重点登录官网核对其 15 元档的流量总额、节点开放范围与并发设备限制。",
+    "effectiveCjkChars": 2576,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "浪网深度评测（2027）：30 元全站最高起步价与 IPLC 专线价值研判",
+    "url": "/reviews/langwang/",
+    "filePath": "src/content/reviews/langwang.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "浪网机场评测",
+    "secondaryKeywords": [
+      "浪网怎么样",
+      "浪网30元IPLC",
+      "浪网lw888优惠码"
+    ],
+    "longTailKeywords": [
+      "浪网机场30元一个月值不值得买",
+      "浪网IPLC专线和15元20元机场比强在哪里",
+      "浪网lw888优惠码怎么核实折后价格"
+    ],
+    "searchIntent": "浪网为本站收录的独立观察品牌之一，公开起步价为 30 元/月——这是全站 23 家收录品牌中最高的入门门槛，标称 IPLC 专线与 VLESS 协议，支持优惠码 lw888。面对 30 元起步的高门槛，消费者绝不能“唯高价论”，必须用更严苛的冗余标准、流量配额、并发权限与晚高峰零丢包实测来检验这笔预算是否具备真实溢价价值。",
+    "effectiveCjkChars": 2576,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "灵动云深度评测（2027）：20 元档 IPLC 线路技术差异、适用场景与 ld888 核实指南",
+    "url": "/reviews/lingdongyun/",
+    "filePath": "src/content/reviews/lingdongyun.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "灵动云机场评测",
+    "secondaryKeywords": [
+      "灵动云怎么样",
+      "灵动云20元IPLC",
+      "灵动云ld888优惠码"
+    ],
+    "longTailKeywords": [
+      "灵动云IPLC线路和IEPL套餐有什么技术区别",
+      "灵动云20元套餐适合哪些跨境办公场景",
+      "灵动云ld888优惠码怎么核实实际折扣"
+    ],
+    "searchIntent": "灵动云为本站收录的独立观察品牌之一，公开起步价为 20 元/月，标称 IPLC 专线与 VLESS 协议，支持优惠码 ld888。在 20 元档 IPLC 阵营中，灵动云比无优惠码品牌多了一层折后核验空间；但实际选购仍需登录官网核对 20 元档流量总额、节点倍率与多端设备限制，切勿把 IPLC 名词直接等同于全线零丢包。",
+    "effectiveCjkChars": 2537,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "榴莲云深度评测（2027）：入门价格逻辑、IEPL 专线结构与低价套餐常见限制分析",
+    "url": "/reviews/liulianyun/",
+    "filePath": "src/content/reviews/liulianyun.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "榴莲云机场评测",
+    "secondaryKeywords": [
+      "榴莲云怎么样",
+      "榴莲云IEPL套餐",
+      "榴莲云ll88优惠码"
+    ],
+    "longTailKeywords": [
+      "榴莲云机场8元入门套餐有什么限制",
+      "榴莲云VLESS节点适合哪些日常使用场景",
+      "购买榴莲云前应该核对哪些套餐细节"
+    ],
+    "searchIntent": "榴莲云为本站收录的独立观察品牌之一，公开起步价为 8 元/月，标称 IEPL 专线与 VLESS 协议，支持优惠码 ll88。对于入门用户而言，核心研究重点不在于 8 元本身有多便宜，而在于逐项排查低价入门套餐常见的流量配额、倍率权限与设备并发限制，避免因信息缺口影响实际使用。",
+    "effectiveCjkChars": 2546,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "暮光加速深度评测（2027）：20 元档 IPLC 预算选型、mm88 核验与风险排查",
+    "url": "/reviews/muguang/",
+    "filePath": "src/content/reviews/muguang.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "暮光加速机场评测",
+    "secondaryKeywords": [
+      "暮光加速怎么样",
+      "暮光加速20元IPLC",
+      "暮光加速mm88优惠码"
+    ],
+    "longTailKeywords": [
+      "暮光加速20元IPLC套餐值得买吗",
+      "暮光加速mm88优惠码怎么用划算吗",
+      "购买暮光加速前需要做哪些风险检查"
+    ],
+    "searchIntent": "暮光加速为本站收录的独立观察品牌之一，公开起步价为 20 元/月，标称 IPLC 专线与 VLESS 协议，且提供了公开优惠码 mm88。在竞争激烈的五家 20 元 IPLC 品牌中，暮光加速与灵动云是仅有的两家附带公开优惠码的选项；用户在利用 mm88 降低首单试错门槛的同时，必须同步完成购买前五项风险检查，确保套餐限制符合实际需求。",
+    "effectiveCjkChars": 2559,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "闪电鼠深度评测（2027）：主推品牌专项研究、IEPL+内网专线组合与8元入门门槛拆解",
+    "url": "/reviews/shandianshu/",
+    "filePath": "src/content/reviews/shandianshu.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "闪电鼠机场评测",
+    "secondaryKeywords": [
+      "闪电鼠怎么样",
+      "闪电鼠IEPL内网专线",
+      "闪电鼠sd88优惠码"
+    ],
+    "longTailKeywords": [
+      "闪电鼠机场8元套餐适合什么人",
+      "闪电鼠IEPL加内网专线是什么意思",
+      "闪电鼠机场主推排名可信吗需要核实哪些数据"
+    ],
+    "searchIntent": "闪电鼠为本站重点推荐观察品牌，当前已公开的核心资料为 8 元/月起步、IEPL+内网专线标称、VLESS 协议与 sd88 优惠码；但推荐席位属于合作与编辑排序，不等同于已完成独立实测。下单前仍需通过月付最低档核实流量配额、倍率规则与晚高峰真实丢包表现。",
+    "effectiveCjkChars": 2649,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "闪跃深度评测（2027）：24 元档 IEPL 线路技术定位、shanyue 优惠码与决策标准",
+    "url": "/reviews/shanyue/",
+    "filePath": "src/content/reviews/shanyue.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "闪跃机场评测",
+    "secondaryKeywords": [
+      "闪跃怎么样",
+      "闪跃24元IEPL",
+      "闪跃shanyue优惠码"
+    ],
+    "longTailKeywords": [
+      "闪跃24元IEPL套餐和8元15元IEPL有什么区别",
+      "闪跃shanyue优惠码怎么用划算吗",
+      "闪跃机场购买前需要核查哪些限制"
+    ],
+    "searchIntent": "闪跃为本站收录的独立观察品牌之一，公开起步价为 24 元/月，标称 IEPL 专线与 VLESS 协议，支持同名优惠码 shanyue。在全站 IEPL 阵营中，闪跃（24元）与飞V、二猫云（25元）同处于中高起步价格带；用户在利用 shanyue 优惠码核实折后成本的同时，必须用更严格的套餐流量配额、入口 BGP 覆盖与晚高峰零丢包标准来检验它是否值得高出 8–15 元档的预算投入。",
+    "effectiveCjkChars": 2551,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "神行加速深度评测（2027）：15 元档中等入门价格与 IEPL 专线选型研究",
+    "url": "/reviews/shenxing/",
+    "filePath": "src/content/reviews/shenxing.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "神行加速机场评测",
+    "secondaryKeywords": [
+      "神行加速怎么样",
+      "15元档IEPL机场",
+      "神行加速sx0077优惠码"
+    ],
+    "longTailKeywords": [
+      "神行加速15元套餐和8元档机场有什么区别",
+      "神行加速IEPL专线适合哪些用户群体",
+      "神行加速购买前需要核实哪些服务信息"
+    ],
+    "searchIntent": "神行加速为本站收录的独立观察品牌之一，公开起步价为 15 元/月，标称 IEPL 专线与 VLESS 协议，支持优惠码 sx0077。相比 8 元入门阵营，15 元档通常意味着更高的单月基础定价起点，用户选型的核心在于核实这多出的 7 元门槛是否换来了更充裕的流量配额、更宽松的设备限制或更完整的专线节点池权限。",
+    "effectiveCjkChars": 2535,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "瞬云深度评测（2027）：20 元档 IPLC 专线技术概念、误区澄清与核实清单",
+    "url": "/reviews/shunyun/",
+    "filePath": "src/content/reviews/shunyun.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "瞬云机场评测",
+    "secondaryKeywords": [
+      "瞬云怎么样",
+      "瞬云IPLC专线",
+      "IPLC与IEPL区别"
+    ],
+    "longTailKeywords": [
+      "瞬云20元IPLC专线套餐值得买吗",
+      "瞬云没有优惠码怎么判断性价比",
+      "选择IPLC专线机场有哪些常见误区"
+    ],
+    "searchIntent": "瞬云为本站收录的独立观察品牌之一，公开起步价为 20 元/月，线路标称 IPLC 专线，采用 VLESS 协议，当前暂未提供公开优惠码。作为榜单前八家中第一家明确标注 IPLC 专线的品牌，研究瞬云的重点在于理解 IPLC 私有租用线路的成本逻辑，破除“只要是 IPLC 就一定强于 IEPL”的认知误区，并在购买前完成透明度核查。",
+    "effectiveCjkChars": 2539,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "速界深度评测（2027）：15 元档 IPLC 性价比逻辑、sujie80 优惠码与续费核查",
+    "url": "/reviews/sujie/",
+    "filePath": "src/content/reviews/sujie.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "速界机场评测",
+    "secondaryKeywords": [
+      "速界怎么样",
+      "速界15元IPLC",
+      "速界sujie80优惠码"
+    ],
+    "longTailKeywords": [
+      "速界sujie80优惠码打几折续费能用吗",
+      "速界15元IPLC套餐和光速云鲲鹏加速比怎么样",
+      "速界机场适合哪些低预算日常场景"
+    ],
+    "searchIntent": "速界为本站收录的独立观察品牌之一，公开起步价为 15 元/月，标称 IPLC 专线与 VLESS 协议，且在三家 15 元 IPLC 品牌中唯一提供了公开优惠码 sujie80。这使得速界的初始试错门槛具备一定价格弹性；但低价购买后仍需重点核查首单折扣与次月续费价格差、流量倍率以及并发限制，避免被“首月低价+高倍续费”反噬。",
+    "effectiveCjkChars": 2557,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "梯子云深度评测（2027）：25 元档 IPLC 套餐参数核查与设备流量决策指南",
+    "url": "/reviews/tiziyun/",
+    "filePath": "src/content/reviews/tiziyun.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "梯子云机场评测",
+    "secondaryKeywords": [
+      "梯子云怎么样",
+      "梯子云25元IPLC",
+      "梯子云2hy85优惠码"
+    ],
+    "longTailKeywords": [
+      "梯子云25元IPLC套餐限制多少设备",
+      "梯子云2hy85优惠码能打几折怎么用",
+      "25元选梯子云IPLC还是飞V的IEPL"
+    ],
+    "searchIntent": "梯子云为本站收录的独立观察品牌之一，公开起步价为 25 元/月，标称 IPLC 专线与 VLESS 协议，支持优惠码 2hy85。在 25 元档位上，梯子云处于 IPLC 阵营的中高入门线，用户选购的核心在于先用 2hy85 核实折后实付门槛，再逐条审计官方套餐中的设备并发上限与流量倍率规则，确保预算匹配真实使用场景。",
+    "effectiveCjkChars": 2544,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "星岛梦深度评测（2027）：20 元档 IPLC 套餐核实、透明度与差异化比较",
+    "url": "/reviews/xingdaomeng/",
+    "filePath": "src/content/reviews/xingdaomeng.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "星岛梦机场评测",
+    "secondaryKeywords": [
+      "星岛梦怎么样",
+      "星岛梦20元IPLC",
+      "星岛梦套餐核实"
+    ],
+    "longTailKeywords": [
+      "星岛梦机场20元一个月IPLC套餐靠谱吗",
+      "星岛梦和瞬云云图灵动云有什么区别",
+      "购买星岛梦前怎么核实服务信息透明度"
+    ],
+    "searchIntent": "星岛梦为本站收录的独立观察品牌之一，公开起步价为 20 元/月，标称 IPLC 专线与 VLESS 协议，当前暂未提供公开优惠码（官网通过邀请码 lSVhHFnY 入口访问）。作为榜单收官品牌，星岛梦处于竞争最密集的 20 元 IPLC 阵营；读者选型时不应受排名靠后或靠前的心理暗示影响，而应直接基于官网透明度、流量配额与晚高峰实测做出独立判断。",
+    "effectiveCjkChars": 2555,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "隐形人深度评测（2027）：24 元档 IPLC 套餐结构、yxr888 核验与待核实信息",
+    "url": "/reviews/yinxingren/",
+    "filePath": "src/content/reviews/yinxingren.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "隐形人机场评测",
+    "secondaryKeywords": [
+      "隐形人怎么样",
+      "隐形人24元IPLC",
+      "隐形人yxr888优惠码"
+    ],
+    "longTailKeywords": [
+      "隐形人机场24元IPLC套餐贵不贵",
+      "隐形人yxr888优惠码怎么用折后多少钱",
+      "隐形人机场有哪些信息需要进一步核实"
+    ],
+    "searchIntent": "隐形人为本站收录的独立观察品牌之一，公开起步价为 24 元/月，标称 IPLC 专线与 VLESS 协议，支持优惠码 yxr888。在 23 家收录品牌中，24 元/月属于较为少见的精细化定价（仅隐形人与第 21 名的闪跃位于 24 元档），用户选购的核心在于先用 yxr888 核算折后实付成本，并重点向官网补全流量配额、倍率与设备限制等核心信息。",
+    "effectiveCjkChars": 2569,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "云界线深度评测（2027）：15 元档 IEPL 套餐透明度审计与限制核对方法",
+    "url": "/reviews/yunjiexian/",
+    "filePath": "src/content/reviews/yunjiexian.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "云界线机场评测",
+    "secondaryKeywords": [
+      "云界线怎么样",
+      "云界线IEPL透明度",
+      "云界线yjx888优惠码"
+    ],
+    "longTailKeywords": [
+      "云界线15元套餐有哪些需要核对的限制",
+      "如何判断云界线品牌资料与宣传信息是否真实",
+      "云界线VLESS协议适合什么客户端"
+    ],
+    "searchIntent": "云界线为本站收录的独立观察品牌之一，公开起步价为 15 元/月，线路标称 IEPL，支持 VLESS 协议与 yjx888 优惠码。在当前行业信息不对称普遍存在的背景下，评估云界线的核心切入点是“基础资料透明度”——用户需在官方后台逐条核对流量、倍率、设备并发与退款边界，切勿把营销宣传词直接当作技术事实。",
+    "effectiveCjkChars": 2524,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  },
+  {
+    "title": "云图深度评测（2027）：20 元档 IPLC 线路配置核对、透明度与同价位比较框架",
+    "url": "/reviews/yuntu/",
+    "filePath": "src/content/reviews/yuntu.md",
+    "category": "reviews",
+    "subTopic": null,
+    "primaryKeyword": "云图机场评测",
+    "secondaryKeywords": [
+      "云图怎么样",
+      "云图20元IPLC",
+      "云图套餐核对"
+    ],
+    "longTailKeywords": [
+      "云图机场20元一个月IPLC套餐性价比如何",
+      "云图和瞬云灵动云暮光加速有什么区别",
+      "购买云图前需要核对哪些服务透明度信息"
+    ],
+    "searchIntent": "云图为本站收录的独立观察品牌之一，公开起步价为 20 元/月，标称 IPLC 专线与 VLESS 协议，当前暂无公开优惠码（官网通过邀请码 BKvuyYJI 注册）。在五家同处 20 元 IPLC 价格带的品牌中，云图既不依靠优惠码制造价格锚点，也未公布完整流量细则，因此选型核心在于先套用标准化比较框架去官网核对透明度，再决定是否月付试水。",
+    "effectiveCjkChars": 2538,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "status": "published",
+    "keywordConflict": false,
+    "duplicateContent": false
+  }
+]

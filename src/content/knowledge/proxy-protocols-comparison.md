@@ -55,10 +55,10 @@ faqs:
 
 代理协议的发展史，本质上是一部在**传输效率、握手延迟、抗特征识别能力**与**弱网适应性**之间不断寻找平衡的工程演进史。当前行业内最常见的四大协议各自代表了不同的设计哲学：
 
-1. **Shadowsocks（含 2022 规范）**：极简、低 CPU 开销的纯加密流协议，目前在 **IEPL/IPLC 专线中转** 场景中仍占据主导地位；
-2. **Trojan**：完全复用标准 HTTPS（TLS 1.3）通道并支持回落伪装，在公网直连环境下拥有良好的协议兼容性；
-3. **VLESS（常配合 Reality / XTLS-Vision）**：去除了冗余加密的轻量级无状态协议，配合 Reality 消除自签证书与 TLS 指纹特征，是当前公网直连抗干扰能力最强的 TCP 方案之一；
-4. **Hysteria2**：基于 UDP（QUIC）并结合定制拥塞控制算法（Brutal），专为高丢包、高延迟的恶劣公网直连链路设计，但在 UDP 被运营商限速的环境下表现受限。
+1. **Shadowsocks（含 2022 规范）**：极简、低 CPU 开销的纯加密流协议，目前在 **[IEPL](/technology/iepl-vs-iplc-architecture/)/IPLC 专线中转** 场景中仍占据主导地位；
+2. **[Trojan](/knowledge/trojan-tls-camouflage-mechanism/)**：完全复用标准 HTTPS（TLS 1.3）通道并支持回落伪装，在公网直连环境下拥有良好的协议兼容性；
+3. **[VLESS](/knowledge/vless-reality-xtls-architecture/)（常配合 Reality / XTLS-Vision）**：去除了冗余加密的轻量级无状态协议，配合 Reality 消除自签证书与 TLS 指纹特征，是当前公网直连抗干扰能力最强的 TCP 方案之一；
+4. **Hysteria2**：基于 UDP（QUIC）并结合定制拥塞控制算法（Brutal），专为高丢包、高延迟的恶劣公网[直连链路](/technology/direct-connection-routing-analysis/)设计，但在 UDP 被运营商限速的环境下表现受限。
 
 ---
 
@@ -66,7 +66,7 @@ faqs:
 
 ### 1. Shadowsocks（AEAD 与 2022 版）
 
-Shadowsocks 诞生之初采用的是轻量化对称加密。早期流加密（Stream Ciphers）曾因缺乏完整性校验而容易遭受重放与主动探测攻击，随后社区全面转向 **AEAD（Authenticated Encryption with Associated Data，带关联数据的认证加密）**，如 `aes-128-gcm`、`chacha20-ietf-poly1305`。
+[Shadowsocks](/knowledge/shadowsocks-protocol-principles/) 诞生之初采用的是轻量化对称加密。早期流加密（Stream Ciphers）曾因缺乏完整性校验而容易遭受重放与主动探测攻击，随后社区全面转向 **AEAD（Authenticated Encryption with Associated Data，带关联数据的认证加密）**，如 `aes-128-gcm`、`chacha20-ietf-poly1305`。
 
 **Shadowsocks 2022（SIP022）的改进**：
 - 引入了基于 BLAKE3 的密钥派生机制与时间戳防重放校验，彻底修复了早期 AEAD 协议在抗重放和抗主动探测上的结构性缺陷；

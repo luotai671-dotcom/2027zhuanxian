@@ -66,6 +66,33 @@ const articleSchema = z.object({
   providerProfile: providerProfileSchema.optional(),
 });
 
+const reviewSchema = z.object({
+  brandId: z.string().min(1),
+  title: z.string().min(4),
+  description: z.string().min(20),
+  focusArea: z.string().min(4),
+  coreConclusion: z.string().min(20),
+  primaryKeyword: z.string().min(1),
+  secondaryKeywords: z.array(z.string()).min(1),
+  longTailKeywords: z.array(z.string()).min(1),
+  publishedAt: z.coerce.date(),
+  updatedAt: z.coerce.date(),
+  tags: z.array(z.string()).min(1),
+  relatedArticles: z.array(z.string()).default([]),
+  faqs: z.array(faqSchema).min(4),
+});
+
+const aiGuideSchema = z.object({
+  toolId: z.string().min(1),
+  title: z.string().min(4),
+  description: z.string().min(20),
+  primaryKeyword: z.string().min(1),
+  secondaryKeywords: z.array(z.string()).min(1),
+  publishedAt: z.coerce.date(),
+  updatedAt: z.coerce.date(),
+  faqs: z.array(faqSchema).min(4),
+});
+
 const createPillarCollection = (dir: string) =>
   defineCollection({
     loader: glob({ pattern: '**/*.{md,mdx}', base: `./src/content/${dir}` }),
@@ -79,6 +106,14 @@ export const collections = {
   clients: createPillarCollection('clients'),
   knowledge: createPillarCollection('knowledge'),
   insights: createPillarCollection('insights'),
+  reviews: defineCollection({
+    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/reviews' }),
+    schema: reviewSchema,
+  }),
+  aiGuides: defineCollection({
+    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/ai-guides' }),
+    schema: aiGuideSchema,
+  }),
 };
 
 export type ArticleData = z.infer<typeof articleSchema>;

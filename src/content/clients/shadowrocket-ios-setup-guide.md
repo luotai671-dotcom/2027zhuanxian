@@ -54,15 +54,15 @@ faqs:
 
 > **研究结论**：**Shadowrocket** 是 iOS/iPadOS 平台资源占用极低、协议支持最全面的经典代理工具之一。日常使用必须将首页“全局路由”设为 **配置（Config）**、将测速方式调整为 **HTTP（URL 延迟测试）**，并在专线上优先搭配低功耗 TCP 协议以兼顾手机续航与稳定性。
 
-苹果 iOS 系统对第三方网络扩展（`NEPacketTunnelProvider`）施加了严格的内存上限限制（早期约 15MB–50MB）。Shadowrocket 凭借原生 C/Objective-C 底层实现，在极低内存约束下依然实现了对 Shadowsocks 2022、Trojan、VLESS-Reality、Hysteria2 与 WireGuard 的广泛支持，成为苹果移动端保有量最高的客户端之一。
+苹果 iOS 系统对第三方网络扩展（`NEPacketTunnelProvider`）施加了严格的内存上限限制（早期约 15MB–50MB）。Shadowrocket 凭借原生 C/Objective-C 底层实现，在极低内存约束下依然实现了对 Shadowsocks 2022、[Trojan](/knowledge/trojan-tls-camouflage-mechanism/)、VLESS-Reality、Hysteria2 与 WireGuard 的广泛支持，成为苹果移动端保有量最高的客户端之一。
 
 ---
 
 ## 一、软件定位、兼容性与安全下载原则
 
-- **支持平台**：iPhone（iOS）、iPad（iPadOS），以及搭载 Apple Silicon 芯片的 Mac（作为 iPad 兼容应用运行，但桌面端更推荐 Stash 或 Clash Verge Rev）；
-- **协议覆盖度**：新版 Shadowrocket 原生兼容 Shadowsocks（AEAD / 2022）、VMess、VLESS（含 Vision / Reality）、Trojan、Hysteria2、TUIC 与 SOCKS5；
-- **安全下载铁律**：
+- **支持平台**：iPhone（iOS）、iPad（iPadOS），以及搭载 Apple Silicon 芯片的 Mac（作为 iPad 兼容应用运行，但桌面端更推荐 Stash 或 [Clash Verge Rev](/clients/clash-verge-rev-desktop-guide/)）；
+- **协议覆盖度**：新版 Shadowrocket 原生兼容 Shadowsocks（AEAD / 2022）、VMess、[VLESS](/knowledge/vless-reality-xtls-architecture/)（含 Vision / Reality）、Trojan、Hysteria2、TUIC 与 SOCKS5；
+- **[安全下载](/clients/installation/)铁律**：
   1. 仅从 **Apple App Store** 官方正版页面下载（核对开发者名称为 Shadow Launch Technology Limited）；
   2. 如果使用非主力 Apple ID 登录下载，**只允许在 App Store 内登录下载，绝对不要在手机“设置”顶部的 iCloud 中登录他人共享账号**，以免设备被恶意开启“查找我的 iPhone”锁定。
 
@@ -72,7 +72,7 @@ faqs:
 
 ### 1. 导入机场订阅
 
-1. 在机场后台复制“通用订阅链接”或“Shadowrocket 专用订阅链接”；
+1. 在机场后台复制“通用[订阅链接](/clients/subscription-management-and-conversion/)”或“Shadowrocket 专用订阅链接”；
 2. 打开 Shadowrocket，点击右上角 **`+`** 号 → 类型选择 **Subscribe** → 在 `URL` 栏粘贴订阅链接 → 点击右上角“完成”；
 3. 返回首页下拉刷新，或进入“设置 → 订阅”开启 **“打开时更新”** 与 **“自动后台更新”**。
 

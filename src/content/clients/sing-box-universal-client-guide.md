@@ -79,7 +79,7 @@ faqs:
 ### 1. `dns`：精细化的前置解析引擎
 
 在 sing-box 中，DNS 服务器本身也像出站节点一样拥有独立的 `tag`（例如 `local`、`remote`、`fakeip`），并通过 `rules` 决定不同域名该发往哪一个 DNS 服务器：
-- 国内域名（匹配 `rule_set: geosite-cn`）直接发往国内加密 DoH；
+- 国内域名（匹配 `rule_set: geosite-cn`）直接发往国内加密 [DoH](/knowledge/dns-doh-fakeip-leak-prevention/)；
 - 海外域名则直接通过代理出站发往远程 DoH，或由内置 `fakeip` 引擎直接拦截返回虚拟网段。
 
 ### 2. `inbounds`：入站流量接管
@@ -116,7 +116,7 @@ faqs:
 
 1. **机场不直接提供 sing-box 链接怎么办？**
    - 优先查看机场后台是否已新增“sing-box 订阅”；
-   - 若仅有 Clash 或通用订阅，需使用**支持对应 sing-box 版本的本地或可信转换工具**生成 JSON 配置，切勿把带密钥的订阅链接随便粘贴到未知第三方网页。
+   - 若仅有 Clash 或通用订阅，需使用**支持对应 sing-box 版本的本地或可信转换工具**生成 JSON 配置，切勿把带密钥的[订阅链接](/clients/subscription-management-and-conversion/)随便粘贴到未知第三方网页。
 2. **启动时报 `geoip/geosite has been deprecated` 或字段废弃错误**：
    - 新版 sing-box（1.11+ / 1.12+）已彻底移除内置旧版 `geoip.db` / `geosite.db` 以及部分旧式 `dns`/`route` 写法；请使用针对现代版本生成的 `.srs` 规则集模板，并在“Profiles”中查看官方迁移提示。
 3. **iOS 端 SFI 提示内存警告或无法开启**：
@@ -128,17 +128,17 @@ faqs:
 6. **在 Linux / 软路由（OpenWrt）与桌面端的自动化运行优势**：
    - 除了图形化的 SFI/SFM/SFA，sing-box 的核心二进制文件在 Linux 服务器与 OpenWrt 软路由上具备极佳的资源效率。通过系统 `systemd` 守护进程或 `sing-box run -c config.json` 即可在 30MB 内存以内稳定承载家庭局域网百兆甚至千兆级透明代理。同时，官方提供的 `sing-box check -c config.json` 命令行校验工具能在启动前自动检查 JSON 语法、出站引用完整性与废弃字段警告，大幅降低了手工编辑配置文件出错的概率。
 7. **从 Clash 迁移到 sing-box 的思维转换要点**：
-   - Clash YAML 允许在节点配置里隐式依赖全局默认参数，而 sing-box 更加强调**显式声明与模块化组合**：例如出站节点里的 TLS、uTLS 指纹（`utls`）、Multiplex 多路复用与 Transport（WS/gRPC）都采用标准嵌套 JSON 对象表达；DNS 解析与路由分流也完全解耦，必须分别在 `dns.rules` 和 `route.rules` 中各自明确指定。习惯这种强结构化思维后，配置的可维护性与排错透明度反而会显著高于隐式规则。
+   - Clash YAML 允许在节点配置里隐式依赖全局默认参数，而 sing-box 更加强调**显式声明与模块化组合**：例如出站节点里的 TLS、uTLS 指纹（`utls`）、Multiplex 多路复用与 Transport（WS/gRPC）都采用标准嵌套 JSON 对象表达；DNS 解析与[路由分流](/knowledge/routing/)也完全解耦，必须分别在 `dns.rules` 和 `route.rules` 中各自明确指定。习惯这种强结构化思维后，配置的可维护性与排错透明度反而会显著高于隐式规则。
 8. **官方二进制规则集（Rule-Set）的离线缓存策略**：
    - 在网络环境不稳定时，如果远程 `.srs` 规则集下载超时可能导致 sing-box 启动缓慢。建议在配置中开启 `cache_file.enabled: true`，让客户端首次拉取远程规则集后自动将其持久化缓存在本地数据库（`cache.db`）中，后续重启即可秒级加载并支持在后台静默更新。
 9. **SFI / SFA 移动端使用场景的额外优化建议**：
-   - 在手机端使用官方 SFI（iOS）或 SFA（Android）时，除了精简 `.srs` 规则集数量外，还应尽量开启 `tun.auto_detect_interface: true`（在桌面端/移动端按平台支持情况配置）并保持 `strict_route: true` 的合理性，避免手机在蜂窝网络与 Wi-Fi 切换时发生路由泄漏。同时，在不需要调试排查的日常使用中，务必关闭 `trace` 或 `debug` 级别日志输出，既能减轻磁盘写入压力，也能进一步降低手机后台功耗，保证长连接会话稳定。
+   - 在手机端使用官方 SFI（iOS）或 SFA（Android）时，除了精简 `.srs` 规则集数量外，还应尽量开启 `tun.auto_detect_interface: true`（在桌面端/移动端按平台支持情况配置）并保持 `strict_route: true` 的合理性，避免手机在[蜂窝网络](/use-cases/mobile/)与 Wi-Fi 切换时发生路由泄漏。同时，在不需要调试排查的日常使用中，务必关闭 `trace` 或 `debug` 级别日志输出，既能减轻磁盘写入压力，也能进一步降低手机后台功耗，保证长连接会话稳定。
 
 ---
 
 ## 四、常见问题（FAQ）
 
-- **Q1：sing-box 和 Clash（Mihomo）应该怎么选？**
+- **Q1：sing-box 和 Clash（[Mihomo](/clients/clash-mihomo-configuration-guide/)）应该怎么选？**
   普通用户若机场直接提供完善的 Clash 订阅，使用 Clash Verge Rev 或 Shadowrocket 往往上手更快；如果你追求极致的低内存占用（如在 iOS 或软路由上）、需要高度统一的跨平台 JSON 配置，或者喜欢原生无第三方修改的官方应用，sing-box 是非常优秀的选择。
 - **Q2：为什么把旧版 sing-box 配置文件导入新版 SFI/SFA 时经常报错？**
   sing-box 内核迭代节奏非常快，且会定期在版本更新中废弃旧字段（例如从早期内置 geoip/geosite 迁移到现代 rule_set，以及 DNS 服务器新格式等）。使用第三方订阅转换时务必核对目标 sing-box 版本号。

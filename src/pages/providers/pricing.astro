@@ -1,0 +1,361 @@
+---
+import { ChevronRight, Calculator, Coins, AlertTriangle, ExternalLink } from 'lucide-astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import PromotionDisclosure from '@/components/PromotionDisclosure.astro';
+import { getArticlesByCategory } from '@/utils/content';
+import { ALL_BRANDS, getBrandGoUrl, getBrandProfileUrl, getBrandReviewUrl } from '@/utils/services';
+
+const providerArticles = await getArticlesByCategory('providers');
+const relatedArticles = providerArticles.slice(0, 4);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '品牌观察中心', url: '/providers/' },
+  { name: '套餐价格', url: '/providers/pricing/' },
+];
+
+const itemList = ALL_BRANDS.map((b) => ({
+  name: `${b.name}起步价格 ${b.starting_price}`,
+  url: getBrandProfileUrl(b.id),
+}));
+---
+
+<BaseLayout
+  title="2027 机场套餐价格专题 — 23家起步价总览、计费模型与每GB成本计算器"
+  description="汇总 23 家机场品牌真实起步价格，系统解析月付/年付、按量计费、流量倍率与重置周期，并提供交互式每GB实际成本估算工具，绝不推测未公开年付价格。"
+  schemaType="CollectionPage"
+  breadcrumbs={breadcrumbs}
+  itemList={itemList}
+>
+  <section class="border-b border-[var(--border-subtle)] bg-[#f3ede2]/65 py-10 dark:bg-[#1a1714]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="面包屑导航" class="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-stone-500 sm:text-sm dark:text-stone-400">
+        <a href="/" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">首页</a>
+        <ChevronRight class="h-3.5 w-3.5" />
+        <a href="/providers/" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">品牌观察中心</a>
+        <ChevronRight class="h-3.5 w-3.5" />
+        <span class="font-medium text-[#0f2942] dark:text-stone-200">套餐价格</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-800 dark:text-amber-300">
+          <Coins class="h-3.5 w-3.5" />
+          PRICING MODELS & COST CALCULATOR
+        </span>
+        <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-[#0f2942] sm:text-4xl dark:text-stone-100">
+          2027 机场套餐价格总览与每 GB 成本核算专题
+        </h1>
+        <p class="mt-3 text-sm leading-relaxed text-stone-600 sm:text-base dark:text-stone-300">
+          集中展示 23 家收录品牌的真实月付起步价格与公开优惠码，深入剖析流量倍率、计费重置周期与长周期付费风险。所有未公开的年付价格、流量额度与倍率参数均标明“暂无公开资料”，绝不根据月付价格主观推算年付折扣。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 交互式每GB实际成本计算工具 -->
+  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div class="research-card border-2 border-[#0d9488]/40 p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="flex items-center gap-2 text-xl font-extrabold text-[#0f2942] dark:text-stone-100">
+          <Calculator class="h-5 w-5 text-[#0d9488]" />
+          机场套餐每 GB 实际成本计算器
+        </h2>
+        <span class="rounded-full bg-amber-500/15 px-3 py-0.5 text-xs font-semibold text-amber-800 dark:text-amber-300">
+          用户输入参数估算工具
+        </span>
+      </div>
+      <p class="mt-1.5 text-xs text-stone-600 dark:text-stone-400">
+        公式：<code>实际每 GB 成本 = 套餐总价 ÷ (购买月数 × 每月标称流量 ÷ 平均节点倍率)</code>。以下计算结果完全基于你手动输入的参数实时估算，不代表任何品牌实际服务数据。
+      </p>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <label for="calc-price" class="block text-xs font-semibold text-[#0f2942] dark:text-stone-200">
+            套餐总价（元）
+          </label>
+          <input
+            id="calc-price"
+            type="number"
+            min="1"
+            step="0.1"
+            value="20"
+            class="mt-1 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-sm text-[#0f2942] focus:border-[#0d9488] focus:outline-none dark:text-stone-100"
+          />
+        </div>
+        <div>
+          <label for="calc-months" class="block text-xs font-semibold text-[#0f2942] dark:text-stone-200">
+            购买周期（月）
+          </label>
+          <select
+            id="calc-months"
+            class="mt-1 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-sm text-[#0f2942] focus:border-[#0d9488] focus:outline-none dark:text-stone-100"
+          >
+            <option value="1">月付（1 个月）</option>
+            <option value="3">季付（3 个月）</option>
+            <option value="6">半年付（6 个月）</option>
+            <option value="12">年付（12 个月）</option>
+          </select>
+        </div>
+        <div>
+          <label for="calc-gb" class="block text-xs font-semibold text-[#0f2942] dark:text-stone-200">
+            每月标称流量（GB）
+          </label>
+          <input
+            id="calc-gb"
+            type="number"
+            min="1"
+            step="10"
+            value="100"
+            class="mt-1 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-sm text-[#0f2942] focus:border-[#0d9488] focus:outline-none dark:text-stone-100"
+          />
+        </div>
+        <div>
+          <label for="calc-mult" class="block text-xs font-semibold text-[#0f2942] dark:text-stone-200">
+            常用节点平均倍率（x）
+          </label>
+          <input
+            id="calc-mult"
+            type="number"
+            min="0.1"
+            step="0.1"
+            value="1"
+            class="mt-1 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-sm text-[#0f2942] focus:border-[#0d9488] focus:outline-none dark:text-stone-100"
+          />
+        </div>
+      </div>
+
+      <div class="mt-5 grid gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 sm:grid-cols-3">
+        <div>
+          <span class="block text-xs text-stone-500 dark:text-stone-400">等效月均支出（估算）</span>
+          <strong id="calc-monthly-out" class="text-lg font-extrabold text-[#0f2942] dark:text-stone-100">20.00 元/月</strong>
+        </div>
+        <div>
+          <span class="block text-xs text-stone-500 dark:text-stone-400">折算可用总净流量（估算）</span>
+          <strong id="calc-effective-gb" class="text-lg font-extrabold text-[#0f2942] dark:text-stone-100">100.0 GB</strong>
+        </div>
+        <div>
+          <span class="block text-xs text-stone-500 dark:text-stone-400">实际每 GB 估算成本</span>
+          <strong id="calc-unit-out" class="text-lg font-extrabold text-[#0d9488] dark:text-teal-300">0.200 元/GB</strong>
+        </div>
+      </div>
+
+      <p class="mt-3 flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400">
+        <AlertTriangle class="h-3.5 w-3.5 shrink-0 text-amber-600" />
+        <span>声明：以上数值仅为基于用户输入参数的数学估算结果，不构成任何品牌的真实资费承诺。</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 23家机场起步价格总览与筛选 -->
+  <section class="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <h2 class="text-2xl font-extrabold text-[#0f2942] dark:text-stone-100">
+        23 家品牌真实起步价格与待核实字段对照表
+      </h2>
+      <div id="price-tier-btns" class="flex flex-wrap gap-2">
+        {[
+          { key: 'all', label: '全部价位 (23)' },
+          { key: 'le15', label: '≤ 15元/月' },
+          { key: '15to25', label: '15–25元/月' },
+          { key: 'gt25', label: '> 25元/月' },
+        ].map((b, idx) => (
+          <button
+            type="button"
+            data-tier={b.key}
+            class:list={[
+              'price-tier-btn rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors',
+              idx === 0
+                ? 'border-[#0f2942] bg-[#0f2942] text-white dark:border-[#1d4ed8] dark:bg-[#1d4ed8]'
+                : 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-stone-700 dark:text-stone-300',
+            ]}
+          >
+            {b.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-4 overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)]">
+      <table class="min-w-full divide-y divide-[var(--border-subtle)] text-left text-xs sm:text-sm">
+        <thead class="bg-[#f3ede2]/75 font-bold text-[#0f2942] dark:bg-[#1f1b18] dark:text-stone-200">
+          <tr>
+            <th class="px-4 py-3">品牌名称</th>
+            <th class="px-4 py-3">公开起步月价</th>
+            <th class="px-4 py-3">优惠码</th>
+            <th class="px-4 py-3">线路类型</th>
+            <th class="px-4 py-3">年付价格</th>
+            <th class="px-4 py-3">月流量额度 / 倍率</th>
+            <th class="px-4 py-3 text-right">核实与详情</th>
+          </tr>
+        </thead>
+        <tbody id="pricing-table-body" class="divide-y divide-[var(--border-subtle)]">
+          {ALL_BRANDS.map((brand) => (
+            <tr class="pricing-row hover:bg-[#f3ede2]/40 dark:hover:bg-[#221e1a]" data-price={brand.starting_price_num}>
+              <td class="whitespace-nowrap px-4 py-3 font-bold text-[#0f2942] dark:text-stone-100">
+                #{brand.rank} {brand.name}
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 font-extrabold text-[#0d9488] dark:text-teal-300">
+                {brand.starting_price}
+              </td>
+              <td class="whitespace-nowrap px-4 py-3">
+                {brand.coupon_code ? (
+                  <code class="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-xs text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">
+                    {brand.coupon_code}
+                  </code>
+                ) : (
+                  <span class="text-stone-400">暂无</span>
+                )}
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-stone-600 dark:text-stone-300">
+                {brand.line_type}
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-stone-500 dark:text-stone-400">
+                暂无公开资料
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-stone-500 dark:text-stone-400">
+                暂无公开资料（待官网核实）
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-right">
+                <div class="inline-flex items-center gap-1.5">
+                  <a href={getBrandProfileUrl(brand.id)} class="rounded border border-[var(--border-subtle)] px-2 py-1 text-xs font-semibold text-[#0f2942] dark:text-stone-200">
+                    档案
+                  </a>
+                  <a href={getBrandReviewUrl(brand.id)} class="rounded border border-[#0d9488]/30 bg-[#0d9488]/10 px-2 py-1 text-xs font-semibold text-[#0d9488] dark:text-teal-300">
+                    评测
+                  </a>
+                  <a
+                    href={getBrandGoUrl(brand.id)}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                    class="inline-flex items-center gap-1 rounded bg-[#0f2942] px-2 py-1 text-xs font-semibold text-white dark:bg-[#1d4ed8]"
+                  >
+                    官网
+                    <ExternalLink class="h-3 w-3" />
+                  </a>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 套餐计费科普与选购知识体系 -->
+  <section class="border-t border-[var(--border-subtle)] bg-[#f3ede2]/50 py-10 dark:bg-[#161412]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-extrabold text-[#0f2942] dark:text-stone-100">
+        套餐结构、计费模型与购前核查指南
+      </h2>
+      <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <article class="research-card p-5">
+          <h3 class="text-base font-bold text-[#0f2942] dark:text-stone-100">月付与年付如何权衡？</h3>
+          <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+            对于尚未完成个人本地宽带晚高峰实测的品牌，强烈建议先按月付费试水。虽然部分服务商年付单价更低，但在跨境链路存在跑路或上游调整风险的情况下，过早锁定长周期会放大沉没成本。
+          </p>
+        </article>
+        <article class="research-card p-5">
+          <h3 class="text-base font-bold text-[#0f2942] dark:text-stone-100">按量计费 vs 包月周期</h3>
+          <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+            包月套餐每月清零，适合固定高频日常使用；不限时按量计费适合作为冷备应急节点。即便主用 15–30 元包月专线，也建议搭配一份低额按量配置做容灾兜底。
+          </p>
+        </article>
+        <article class="research-card p-5">
+          <h3 class="text-base font-bold text-[#0f2942] dark:text-stone-100">流量倍率与重置周期陷阱</h3>
+          <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+            若标称 100GB 月流量但主力专线节点标注 2x 或 3x 倍率，实际可用仅剩 33–50GB。同时下单前须确认流量重置日是“按自然月 1 号”还是“按购买日顺延 30 天”。
+          </p>
+        </article>
+        <article class="research-card p-5">
+          <h3 class="text-base font-bold text-[#0f2942] dark:text-stone-100">不同预算档位选型思路</h3>
+          <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+            8–15 元档适合轻度文本查阅、学生党与备用节点；15–25 元档适合日常 AI 编程、常规办公协同；25–30 元以上则需重点核验是否换来了更宽松的并发设备数与更高余量带宽。
+          </p>
+        </article>
+        <article class="research-card p-5">
+          <h3 class="text-base font-bold text-[#0f2942] dark:text-stone-100">价格与线路宣传的关系</h3>
+          <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+            高价不自动等于优质 IEPL/IPLC，低价也不意味必然拥堵——核心变量在于单台落地/入口承载的并发用户密度与上游带宽配比，必须通过晚高峰实测验证。
+          </p>
+        </article>
+        <article class="research-card p-5">
+          <h3 class="text-base font-bold text-[#0f2942] dark:text-stone-100">下单前必查五项核对清单</h3>
+          <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+            核对：1）当月净流量与倍率；2）同时在线设备数上限；3）优惠码是否仅限首单（次月原价续费）；4）退款或试用政策；5）是否提供备用防失联域名与工单支持。
+          </p>
+        </article>
+      </div>
+
+      <div class="mt-10">
+        <h2 class="text-xl font-bold text-[#0f2942] dark:text-stone-100">价格核算与购买指南文章</h2>
+        <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {relatedArticles.map((article) => (
+            <ArticleCard article={article} />
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <PromotionDisclosure />
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const priceInput = document.getElementById('calc-price');
+      const monthsSelect = document.getElementById('calc-months');
+      const gbInput = document.getElementById('calc-gb');
+      const multInput = document.getElementById('calc-mult');
+      const monthlyOut = document.getElementById('calc-monthly-out');
+      const effectiveOut = document.getElementById('calc-effective-gb');
+      const unitOut = document.getElementById('calc-unit-out');
+
+      function recalc() {
+        const price = Math.max(0, Number(priceInput.value || 0));
+        const months = Math.max(1, Number(monthsSelect.value || 1));
+        const gb = Math.max(1, Number(gbInput.value || 1));
+        const mult = Math.max(0.1, Number(multInput.value || 1));
+
+        const monthlyCost = price / months;
+        const effectiveGb = (gb * months) / mult;
+        const unitCost = effectiveGb > 0 ? price / effectiveGb : 0;
+
+        if (monthlyOut) monthlyOut.textContent = `${monthlyCost.toFixed(2)} 元/月`;
+        if (effectiveOut) effectiveOut.textContent = `${effectiveGb.toFixed(1)} GB`;
+        if (unitOut) unitOut.textContent = `${unitCost.toFixed(3)} 元/GB`;
+      }
+
+      if (priceInput && monthsSelect && gbInput && multInput) {
+        [priceInput, monthsSelect, gbInput, multInput].forEach((el) => {
+          el.addEventListener('input', recalc);
+          el.addEventListener('change', recalc);
+        });
+        recalc();
+      }
+
+      const tierBtns = document.querySelectorAll('#price-tier-btns .price-tier-btn');
+      const rows = Array.from(document.querySelectorAll('#pricing-table-body .pricing-row'));
+      tierBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tier = btn.dataset.tier || 'all';
+          tierBtns.forEach((b) => {
+            const sel = b === btn;
+            b.className = sel
+              ? 'price-tier-btn rounded-lg border border-[#0f2942] bg-[#0f2942] px-3 py-1.5 text-xs font-semibold text-white transition-colors dark:border-[#1d4ed8] dark:bg-[#1d4ed8]'
+              : 'price-tier-btn rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-semibold text-stone-700 transition-colors dark:text-stone-300';
+          });
+          rows.forEach((r) => {
+            const p = Number(r.dataset.price || 0);
+            let show = true;
+            if (tier === 'le15') show = p <= 15;
+            else if (tier === '15to25') show = p >= 15 && p <= 25;
+            else if (tier === 'gt25') show = p > 25;
+            r.style.display = show ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

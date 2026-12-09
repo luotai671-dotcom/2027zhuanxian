@@ -1,0 +1,200 @@
+---
+import { ChevronRight, Scale, ArrowRight, Network, Cpu, ShieldCheck } from 'lucide-astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandComparison from '@/components/BrandComparison.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import PromotionDisclosure from '@/components/PromotionDisclosure.astro';
+import { getArticlesByCategory } from '@/utils/content';
+import { ALL_BRANDS, getBrandProfileUrl, getBrandReviewUrl } from '@/utils/services';
+
+const providerArticles = await getArticlesByCategory('providers');
+const techArticles = await getArticlesByCategory('technology');
+const relatedArticles = [
+  ...providerArticles.filter((a) =>
+    ['comparison', 'iepl-dedicated-provider-profile-benchmark', 'low-cost-direct-vs-premium-iepl-comparison', 'relay-cost-effective-provider-benchmark'].some((k) =>
+      a.data.slug.includes(k) || a.data.subTopic === 'comparison'
+    )
+  ),
+  ...techArticles.slice(0, 2),
+].slice(0, 4);
+
+const ieplCount = ALL_BRANDS.filter((b) => b.line_type.includes('IEPL')).length;
+const iplcCount = ALL_BRANDS.filter((b) => b.line_type.includes('IPLC')).length;
+const intranetCount = ALL_BRANDS.filter((b) => b.line_type.includes('内网专线')).length;
+const unknownLineCount = ALL_BRANDS.filter((b) => b.line_type.includes('未提供')).length;
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '品牌观察中心', url: '/providers/' },
+  { name: '架构对比', url: '/providers/comparison/' },
+];
+
+const topicGuides = [
+  {
+    title: '1. IEPL 与 IPLC 的底层技术区别',
+    body: 'IPLC（国际专线租用电路）通常指点到点物理层/传输层跨境专线，两端跨接与路由路径相对固定；IEPL（国际以太网专线）则运行在二层以太网帧转发层，更便于结合多线 BGP 入口做弹性调度。两者均为运营商级传输概念，实际体验仍取决于上游带宽冗余与入口调度质量，不能仅凭名称推断优劣。',
+    link: '/technology/iepl-vs-iplc-architecture/',
+    linkText: '阅读 IEPL vs IPLC 架构解析',
+  },
+  {
+    title: '2. 专线架构与普通公网中转的区别',
+    body: '普通公网中转仍需经过境内骨干网出境并受公网国际出口波动影响；而合法合规的企业级跨境传输或专线架构（如标注 IEPL/IPLC/内网专线的方案）通常在跨境段采用独立传输通道，减少公网拥塞抖动。但同一架构下，不同品牌的带宽超售比决定了晚高峰真实丢包率。',
+    link: '/technology/relay-vs-direct-routing/',
+    linkText: '阅读专线与中转路由对比',
+  },
+  {
+    title: '3. 不同线路架构的适用场景边界',
+    body: '轻度科研文本检索与 API 调用更看重连接保持与低抖动；高清流媒体与大型开源镜像拉取则高度依赖总带宽容量与流量倍率；高频交互式终端开发（SSH/Git）最敏感的是连续长会话零断流。选型时应先匹配自身负载模型，再对标品牌公开资料。',
+    link: '/providers/low-cost-direct-vs-premium-iepl-comparison/',
+    linkText: '阅读中转与 IEPL 场景对照',
+  },
+  {
+    title: '4. VLESS 协议的跨平台兼容性分析',
+    body: '当前数据库收录的 23 家品牌均标注支持 VLESS 协议。VLESS 具备零冗余加密头设计与良好的 XTLS/Vision 流控适配能力，已全面兼容 Clash Verge Rev（Mihomo 内核）、sing-box、v2rayN、v2rayNG、Shadowrocket 及 Stash 等主流客户端，便于用户在多设备间迁移而不被私有客户端锁定。',
+    link: '/knowledge/vless-reality-xtls-architecture/',
+    linkText: '阅读 VLESS 架构技术详解',
+  },
+  {
+    title: '5. 机场套餐参数的横向对比方法',
+    body: '不要只比较官网标注的“起步月费”。科学对比必须把“月付价格 ÷（标称流量 ÷ 节点平均倍率）”作为等效单 GB 成本，并同步核对同时在线设备限制、流量重置周期（按月顺延 vs 自然月清零）以及是否允许按月灵活升降级。',
+    link: '/providers/provider-plan-pricing-and-billing-models/',
+    linkText: '阅读套餐计费与倍率核算',
+  },
+  {
+    title: '6. 如何核实品牌线路宣传的真实性',
+    body: '购买前切忌轻信“全网最低延迟”“无限流量”等绝对化宣传。入手月付小包后，可通过客户端 Connections 面板核对入口域名归属 ASN（如电信 CN2/CMI/联通 CU 或三线 BGP），并在工作日晚高峰 21:00–22:30 连续采样握手延迟与 TCP 重传情况，用一手记录验证宣传口径。',
+    link: '/providers/provider-information-verification-checklist/',
+    linkText: '查看品牌信息核实清单',
+  },
+];
+---
+
+<BaseLayout
+  title="2027 机场架构对比专题 — IEPL / IPLC / 内网专线与 VLESS 横向对照"
+  description="系统解析 IEPL 与 IPLC 技术差异、专线与中转路由区别、VLESS 协议兼容性及宣传核实方法，并内嵌 23 家品牌交互式横向对比工具。"
+  schemaType="CollectionPage"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="border-b border-[var(--border-subtle)] bg-[#f3ede2]/65 py-10 dark:bg-[#1a1714]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="面包屑导航" class="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-stone-500 sm:text-sm dark:text-stone-400">
+        <a href="/" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">首页</a>
+        <ChevronRight class="h-3.5 w-3.5" />
+        <a href="/providers/" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">品牌观察中心</a>
+        <ChevronRight class="h-3.5 w-3.5" />
+        <span class="font-medium text-[#0f2942] dark:text-stone-200">架构对比</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-[#1d4ed8]/30 bg-[#1d4ed8]/10 px-3 py-1 text-xs font-semibold text-[#1d4ed8] dark:text-sky-300">
+          <Scale class="h-3.5 w-3.5" />
+          ARCHITECTURE & LINE COMPARISON
+        </span>
+        <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-[#0f2942] sm:text-4xl dark:text-stone-100">
+          机场线路架构对比与多品牌横向对照专题
+        </h1>
+        <p class="mt-3 text-sm leading-relaxed text-stone-600 sm:text-base dark:text-stone-300">
+          从 IEPL、IPLC 与内网专线的工程原理出发，结合 23 家收录品牌的真实公开参数（其中 IEPL {ieplCount} 家、IPLC {iplcCount} 家、含内网专线 {intranetCount} 家、未提供线路类型 {unknownLineCount} 家），建立不盲从宣传文案的客观对比体系。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 六大技术与对比方向 -->
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <h2 class="text-2xl font-extrabold text-[#0f2942] dark:text-stone-100">
+      六大架构与对比核心议题
+    </h2>
+    <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {topicGuides.map((g) => (
+        <article class="research-card flex flex-col justify-between p-5">
+          <div>
+            <h3 class="text-base font-bold text-[#0f2942] dark:text-stone-100">{g.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">{g.body}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[var(--border-subtle)]">
+            <a
+              href={g.link}
+              class="inline-flex items-center gap-1 text-xs font-semibold text-[#1d4ed8] hover:underline dark:text-sky-400"
+            >
+              {g.linkText}
+              <ArrowRight class="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 23家品牌横向对比工具 -->
+  <section class="border-t border-[var(--border-subtle)] bg-[#f3ede2]/40 py-10 dark:bg-[#161412]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-2xl font-extrabold text-[#0f2942] dark:text-stone-100">
+            23 家品牌交互式横向对比工具
+          </h2>
+          <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">
+            勾选 2–4 家品牌即可并排比较起步价格、线路类型、协议、优惠码、待核实字段与档案/评测入口。
+          </p>
+        </div>
+        <a
+          href="/compare/"
+          class="inline-flex items-center gap-1 text-xs font-semibold text-[#1d4ed8] hover:underline dark:text-sky-400"
+        >
+          在独立全屏对比页打开
+          <ArrowRight class="h-3.5 w-3.5" />
+        </a>
+      </div>
+
+      <BrandComparison />
+    </div>
+  </section>
+
+  <!-- 按线路分类快速直达 -->
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <h2 class="text-xl font-bold text-[#0f2942] dark:text-stone-100">按已录入线路类型快速查阅品牌</h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-3">
+      <a href="/best/iepl/" class="research-card p-4 hover:border-[#0d9488]/50">
+        <div class="flex items-center gap-2 text-sm font-bold text-[#0f2942] dark:text-stone-100">
+          <Network class="h-4 w-4 text-[#1d4ed8]" />
+          IEPL 专线专题（{ieplCount} 家）
+        </div>
+        <p class="mt-1 text-xs text-stone-500 dark:text-stone-400">
+          汇总明确标注 IEPL 或 IEPL+内网专线架构的品牌档案与起步价分布。
+        </p>
+      </a>
+      <a href="/best/iplc/" class="research-card p-4 hover:border-[#0d9488]/50">
+        <div class="flex items-center gap-2 text-sm font-bold text-[#0f2942] dark:text-stone-100">
+          <Cpu class="h-4 w-4 text-[#0d9488]" />
+          IPLC 专线专题（{iplcCount} 家）
+        </div>
+        <p class="mt-1 text-xs text-stone-500 dark:text-stone-400">
+          集中查看明确标注 IPLC 专线架构的 10 家品牌及同价位对照。
+        </p>
+      </a>
+      <a href="/providers/verification/" class="research-card p-4 hover:border-[#0d9488]/50">
+        <div class="flex items-center gap-2 text-sm font-bold text-[#0f2942] dark:text-stone-100">
+          <ShieldCheck class="h-4 w-4 text-amber-600" />
+          未提供线路类型核查（{unknownLineCount} 家）
+        </div>
+        <p class="mt-1 text-xs text-stone-500 dark:text-stone-400">
+          查看边缘节点、速界等尚未公开线路类型的品牌待核实字段清单。
+        </p>
+      </a>
+    </div>
+
+    <div class="mt-10">
+      <h2 class="text-xl font-bold text-[#0f2942] dark:text-stone-100">相关架构对比深度研究</h2>
+      <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {relatedArticles.map((article) => (
+          <ArticleCard article={article} />
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-8">
+      <PromotionDisclosure />
+    </div>
+  </section>
+</BaseLayout>

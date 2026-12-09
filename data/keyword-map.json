@@ -1,5 +1,460 @@
 [
   {
+    "url": "/clients/ai/adobe-firefly/",
+    "title": "Adobe Firefly 使用教程与档案：商用版权安全生图与创成式填充指南",
+    "category": "clients/ai",
+    "primaryKeyword": "Adobe Firefly教程",
+    "secondaryKeywords": [
+      "Firefly官网",
+      "创成式填充",
+      "商用AI生图"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/canva-ai/",
+    "title": "Canva AI 使用教程与工具档案：Magic Studio 一键抠图、生图与排版实战",
+    "category": "clients/ai",
+    "primaryKeyword": "Canva AI教程",
+    "secondaryKeywords": [
+      "Canva可画AI",
+      "Magic Studio",
+      "AI平面排版"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/chatgpt-image/",
+    "title": "ChatGPT 图像生成使用教程：自然语言对话改图、文字排版与信息图实战",
+    "category": "clients/ai",
+    "primaryKeyword": "ChatGPT画图教程",
+    "secondaryKeywords": [
+      "GPT图像生成",
+      "对话改图",
+      "AI信息图制作"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/chatgpt/",
+    "title": "ChatGPT 使用教程与工具档案：注册登录、多模态对话与自定义指令指南",
+    "category": "clients/ai",
+    "primaryKeyword": "ChatGPT教程",
+    "secondaryKeywords": [
+      "ChatGPT怎么用",
+      "OpenAI注册",
+      "ChatGPT网页版"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/claude-code/",
+    "title": "Claude Code 使用教程与工具档案：终端安装、CLAUDE.md 与自动化编码",
+    "category": "clients/ai",
+    "primaryKeyword": "Claude Code教程",
+    "secondaryKeywords": [
+      "终端AI编程",
+      "Anthropic CLI",
+      "CLAUDE.md配置"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/claude/",
+    "title": "Claude 使用教程与工具档案：Artifacts 预览、Projects 知识库与入门指南",
+    "category": "clients/ai",
+    "primaryKeyword": "Claude教程",
+    "secondaryKeywords": [
+      "Anthropic Claude",
+      "Artifacts怎么用",
+      "Claude Projects"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/cline/",
+    "title": "Cline 使用教程与工具档案：VS Code 开源编程 Agent 与自定义 API 配置指南",
+    "category": "clients/ai",
+    "primaryKeyword": "Cline教程",
+    "secondaryKeywords": [
+      "VS Code AI插件",
+      "开源AI编程",
+      "Cline配置API"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/continue/",
+    "title": "Continue 使用教程与工具档案：开源双模型混搭与本地 Ollama 离线编程",
+    "category": "clients/ai",
+    "primaryKeyword": "Continue教程",
+    "secondaryKeywords": [
+      "Continue dev",
+      "JetBrains开源AI",
+      "Ollama代码补全"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/cursor/",
+    "title": "Cursor 使用教程与工具档案：VS Code 无缝迁移、Tab 补全与 Agent 实战",
+    "category": "clients/ai",
+    "primaryKeyword": "Cursor教程",
+    "secondaryKeywords": [
+      "Cursor怎么用",
+      "AI代码编辑器",
+      "Cursor Agent"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/deepseek/",
+    "title": "DeepSeek 使用教程与工具档案：深度思考 R1、联网搜索与中文工作流指南",
+    "category": "clients/ai",
+    "primaryKeyword": "DeepSeek教程",
+    "secondaryKeywords": [
+      "DeepSeek怎么用",
+      "深度求索R1",
+      "DeepSeek官网"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/doubao/",
+    "title": "豆包 AI 使用教程与工具档案：桌面侧边栏伴随、语音通话与日常效率指南",
+    "category": "clients/ai",
+    "primaryKeyword": "豆包AI教程",
+    "secondaryKeywords": [
+      "豆包怎么用",
+      "豆包桌面端",
+      "字节跳动豆包"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/ernie-bot/",
+    "title": "文心一言使用教程与工具档案：智能体广场、中文公文与生态插件指南",
+    "category": "clients/ai",
+    "primaryKeyword": "文心一言教程",
+    "secondaryKeywords": [
+      "百度文心",
+      "文心智能体",
+      "文心一言怎么用"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/feishu-ai/",
+    "title": "飞书智能伙伴使用教程与档案：智能妙记、多维表格 AI 与群聊摘要实战",
+    "category": "clients/ai",
+    "primaryKeyword": "飞书智能伙伴教程",
+    "secondaryKeywords": [
+      "飞书AI",
+      "飞书多维表格AI",
+      "飞书妙记"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/gamma/",
+    "title": "Gamma 使用教程与工具档案：一句话生成专业 PPT 幻灯片、微调与导出指南",
+    "category": "clients/ai",
+    "primaryKeyword": "Gamma教程",
+    "secondaryKeywords": [
+      "Gamma PPT",
+      "AI生成PPT",
+      "Gamma app官网"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/gemini/",
+    "title": "Gemini 使用教程与工具档案：Deep Research 研究、多模态与 Google 协同",
+    "category": "clients/ai",
+    "primaryKeyword": "Gemini教程",
+    "secondaryKeywords": [
+      "Google Gemini",
+      "Deep Research",
+      "Gemini怎么用"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/github-copilot/",
+    "title": "GitHub Copilot 使用教程与档案：Copilot Free 激活、多 IDE 安装与 Chat 实战",
+    "category": "clients/ai",
+    "primaryKeyword": "GitHub Copilot教程",
+    "secondaryKeywords": [
+      "Copilot免费版",
+      "GitHub AI编程",
+      "Copilot安装"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/google-veo/",
+    "title": "Google Veo 使用教程与工具档案：Flow 入口、原生音效与镜头提示词指南",
+    "category": "clients/ai",
+    "primaryKeyword": "Google Veo教程",
+    "secondaryKeywords": [
+      "Veo视频生成",
+      "Google Flow",
+      "DeepMind Veo"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/grok/",
+    "title": "Grok 使用教程与工具档案：X 实时资讯追踪、Think 推理与 DeepSearch 指南",
+    "category": "clients/ai",
+    "primaryKeyword": "Grok教程",
+    "secondaryKeywords": [
+      "xAI Grok",
+      "Grok官网",
+      "DeepSearch怎么用"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/ideogram/",
+    "title": "Ideogram 使用教程与工具档案：英文 Logo 设计、品牌色板与 Canvas 画布精修",
+    "category": "clients/ai",
+    "primaryKeyword": "Ideogram教程",
+    "secondaryKeywords": [
+      "Ideogram官网",
+      "AI文字Logo设计",
+      "AI英文海报"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/jimeng/",
+    "title": "即梦AI 使用教程与工具档案：中文海报生字、智能画布与图生视频实战",
+    "category": "clients/ai",
+    "primaryKeyword": "即梦AI教程",
+    "secondaryKeywords": [
+      "即梦官网",
+      "AI中文海报",
+      "剪映即梦"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/keling/",
+    "title": "可灵AI 使用教程与工具档案：首尾帧转场、口型同步与灵感值攻略",
+    "category": "clients/ai",
+    "primaryKeyword": "可灵AI教程",
+    "secondaryKeywords": [
+      "可灵官网",
+      "快手可灵",
+      "AI首尾帧视频"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/kimi/",
+    "title": "Kimi 智能助手使用教程与档案：长文档批量精读、网页总结与学术检索指南",
+    "category": "clients/ai",
+    "primaryKeyword": "Kimi教程",
+    "secondaryKeywords": [
+      "Kimi长文本",
+      "月之暗面Kimi",
+      "Kimi怎么用"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/metaso/",
+    "title": "秘塔AI搜索使用教程与档案：无广告学术检索、研究模式与脑图导出指南",
+    "category": "clients/ai",
+    "primaryKeyword": "秘塔AI搜索教程",
+    "secondaryKeywords": [
+      "秘塔官网",
+      "无广告AI搜索",
+      "秘塔学术"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/microsoft-copilot/",
+    "title": "Microsoft Copilot 使用教程与档案：Edge 侧边栏、Bing 联网搜索与办公指南",
+    "category": "clients/ai",
+    "primaryKeyword": "Microsoft Copilot教程",
+    "secondaryKeywords": [
+      "微软Copilot",
+      "Edge AI侧边栏",
+      "Copilot怎么用"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/midjourney/",
+    "title": "Midjourney 使用教程与工具档案：独立网页版画布、参数语法与风格控制",
+    "category": "clients/ai",
+    "primaryKeyword": "Midjourney教程",
+    "secondaryKeywords": [
+      "Midjourney网页版",
+      "AI绘画工具",
+      "Midjourney参数"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/napkin-ai/",
+    "title": "Napkin AI 使用教程与工具档案：文字一键转流程图与可编辑信息图实战",
+    "category": "clients/ai",
+    "primaryKeyword": "Napkin AI教程",
+    "secondaryKeywords": [
+      "文字转流程图",
+      "AI信息图工具",
+      "Napkin官网"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/notebooklm/",
+    "title": "NotebookLM 使用教程与工具档案：个人资料库零幻觉问答与音频播客生成",
+    "category": "clients/ai",
+    "primaryKeyword": "NotebookLM教程",
+    "secondaryKeywords": [
+      "Google研究助手",
+      "NotebookLM官网",
+      "AI音频播客"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/notion-ai/",
+    "title": "Notion AI 使用教程与工具档案：全库问答 Q&A、数据库自动填充与协作指南",
+    "category": "clients/ai",
+    "primaryKeyword": "Notion AI教程",
+    "secondaryKeywords": [
+      "Notion Q&A",
+      "AI知识库管理",
+      "Notion数据库AI"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/perplexity/",
+    "title": "Perplexity 使用教程与工具档案：AI 联网溯源搜索、Focus 与 Spaces 指南",
+    "category": "clients/ai",
+    "primaryKeyword": "Perplexity教程",
+    "secondaryKeywords": [
+      "AI搜索引擎",
+      "Perplexity官网",
+      "Perplexity怎么用"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/pika/",
+    "title": "Pika 使用教程与工具档案：Pikaffects 创意特效与视频局部替换实战",
+    "category": "clients/ai",
+    "primaryKeyword": "Pika教程",
+    "secondaryKeywords": [
+      "Pika AI官网",
+      "Pikaffects特效",
+      "AI视频编辑"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/qwen/",
+    "title": "通义千问使用教程与工具档案：音视频转写（听悟）、长文解析与效率应用",
+    "category": "clients/ai",
+    "primaryKeyword": "通义千问教程",
+    "secondaryKeywords": [
+      "阿里云通义",
+      "通义听悟",
+      "通义千问怎么用"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/runway/",
+    "title": "Runway 使用教程与工具档案：Gen-3/Gen-4 运镜控制、运动笔刷与影视工作流",
+    "category": "clients/ai",
+    "primaryKeyword": "Runway教程",
+    "secondaryKeywords": [
+      "Runway官网",
+      "AI运镜控制",
+      "Motion Brush"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/sora/",
+    "title": "Sora 使用教程与工具档案：Storyboard 分镜编排、Remix 混剪与视频生成指南",
+    "category": "clients/ai",
+    "primaryKeyword": "Sora教程",
+    "secondaryKeywords": [
+      "OpenAI Sora",
+      "Sora分镜",
+      "Sora怎么用"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/windsurf/",
+    "title": "Windsurf 使用教程与工具档案：Cascade 代理引擎、Supercomplete 与迁移指南",
+    "category": "clients/ai",
+    "primaryKeyword": "Windsurf教程",
+    "secondaryKeywords": [
+      "Codeium Windsurf",
+      "Cascade引擎",
+      "Windsurf怎么用"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
+    "url": "/clients/ai/yuanbao/",
+    "title": "腾讯元宝使用教程与工具档案：公众号信源检索、深度思考与多端协同",
+    "category": "clients/ai",
+    "primaryKeyword": "腾讯元宝教程",
+    "secondaryKeywords": [
+      "混元大模型",
+      "公众号AI搜索",
+      "腾讯元宝怎么用"
+    ],
+    "longTailKeywords": [],
+    "searchIntent": ""
+  },
+  {
     "url": "/clients/clash-mihomo-configuration-guide/",
     "title": "Clash（Mihomo 内核）入门配置指南：订阅导入、分流规则、TUN 模式与常见排错",
     "category": "clients",
@@ -36,6 +491,24 @@
     "searchIntent": "掌握桌面端主力开源客户端 Clash Verge Rev 的进阶配置、扩展覆写与常见报错解决方法。"
   },
   {
+    "url": "/clients/client-dns-configuration-and-fakeip-tuning/",
+    "title": "客户端 DNS 配置实战：Fake-IP、Redir-Host 与分流防泄漏",
+    "category": "clients",
+    "primaryKeyword": "客户端DNS与Fake-IP配置",
+    "secondaryKeywords": [
+      "Fake-IP与Redir-Host区别",
+      "客户端防DNS泄漏",
+      "nameserver与fallback配置"
+    ],
+    "longTailKeywords": [
+      "Clash开启Fake-IP有什么优缺点",
+      "198.18.0.1是怎么回事",
+      "Fake-IP模式下内网域名打不开怎么办",
+      "客户端DNS怎么配置才能国内外分流不卡顿"
+    ],
+    "searchIntent": "彻底搞懂代理客户端内部 DNS 模块的运作逻辑，合理在 Fake-IP 与 Redir-Host 之间做选择，并解决配置不当引起的网页延迟高或内网域名解析失败。"
+  },
+  {
     "url": "/clients/client-installation-security-verification/",
     "title": "代理客户端安全下载与安装校验手册：识别假冒镜像站、SHA256 哈希核验与权限卫生",
     "category": "clients",
@@ -52,6 +525,60 @@
       "为什么不要在百度搜索下载代理客户端"
     ],
     "searchIntent": "学会从官方开源渠道获取代理软件，掌握哈希校验与防钓鱼识别方法，避免安装被植入木马的篡改包。"
+  },
+  {
+    "url": "/clients/multi-platform-client-config-sync-and-backup/",
+    "title": "跨平台客户端配置同步与版本备份：桌面端与移动端规则统一",
+    "category": "clients",
+    "primaryKeyword": "跨平台客户端配置同步备份",
+    "secondaryKeywords": [
+      "桌面与移动端规则统一",
+      "客户端配置版本回滚",
+      "订阅密钥安全隔离"
+    ],
+    "longTailKeywords": [
+      "电脑和手机代理规则怎么保持一致",
+      "Shadowrocket和Clash规则能通用吗",
+      "备份客户端配置要注意不要泄露什么",
+      "客户端改坏配置怎么快速恢复"
+    ],
+    "searchIntent": "帮助拥有多台桌面与移动设备的用户建立统一可控的配置命名体系、安全脱敏的备份流程以及可快速恢复的版本回滚机制。"
+  },
+  {
+    "url": "/clients/proxy-client-rule-configuration-basics/",
+    "title": "代理客户端规则配置基础：Rule、Proxy Group 与策略组逻辑详解",
+    "category": "clients",
+    "primaryKeyword": "客户端规则配置基础",
+    "secondaryKeywords": [
+      "Proxy Group策略组",
+      "Rule匹配顺序",
+      "规则分流逻辑"
+    ],
+    "longTailKeywords": [
+      "Clash rules规则匹配顺序是从上到下吗",
+      "MATCH和FINAL规则为什么要放最后",
+      "url-test和fallback策略组有什么区别",
+      "怎么让特定网站固定直连或走指定节点"
+    ],
+    "searchIntent": "从零理解代理客户端配置文件中规则（Rules）与策略组（Proxy Groups）的协作关系，掌握常见规则匹配优先级与日常自定义分流写法。"
+  },
+  {
+    "url": "/clients/rule-provider-and-override-automation/",
+    "title": "远程规则集（Rule Provider）与本地覆写（Override）自动化配置",
+    "category": "clients",
+    "primaryKeyword": "Rule Provider与Override配置",
+    "secondaryKeywords": [
+      "远程规则集自动更新",
+      "本地覆写Script与Merge",
+      "订阅更新不覆盖自定义"
+    ],
+    "longTailKeywords": [
+      "Clash更新订阅后自定义规则被覆盖怎么办",
+      "rule-providers里的behavior参数怎么选",
+      "Clash Verge全局扩展脚本Override怎么用",
+      "怎么给订阅配置自动追加指定域名分流"
+    ],
+    "searchIntent": "彻底解决每次更新远程订阅后个人手工修改的规则、策略组或 DNS 参数就被清空的问题，学会用 Rule Provider 和本地 Override 实现自动化持久维护。"
   },
   {
     "url": "/clients/shadowrocket-ios-setup-guide/",
@@ -160,6 +687,24 @@
       "v2rayNG支持VLESS Reality和Hysteria2吗"
     ],
     "searchIntent": "学会在 Android 手机上正确配置 v2rayNG，利用分应用代理与后台保活机制获得稳定流畅的移动端体验。"
+  },
+  {
+    "url": "/clients/yaml-and-json-client-profile-structure/",
+    "title": "客户端配置文件结构解析：YAML 与 JSON 语法校验及字段含义",
+    "category": "clients",
+    "primaryKeyword": "客户端YAML与JSON配置结构",
+    "secondaryKeywords": [
+      "YAML缩进语法校验",
+      "JSON配置文件结构",
+      "Mihomo与sing-box配置对比"
+    ],
+    "longTailKeywords": [
+      "Clash配置文件YAML报错怎么排查",
+      "sing-box JSON配置和YAML有什么区别",
+      "mixed-port和allow-lan是什么意思",
+      "如何验证代理配置文件语法是否正确"
+    ],
+    "searchIntent": "看懂桌面与移动端代理客户端底层的 YAML 与 JSON 配置文件全貌，能够手动修改基础参数并快速定位语法报错。"
   },
   {
     "url": "/insights/cross-border-network-compliance-and-privacy-boundary/",
@@ -299,6 +844,42 @@
     "searchIntent": "提供结构化的代理网络故障诊断流程，帮助用户脱离盲目重启软件，在几分钟内精准定位问题出在本地、DNS还是节点端"
   },
   {
+    "url": "/knowledge/asn-autonomous-system-and-bgp-basics/",
+    "title": "ASN是什么：自治系统编号、网络归属与BGP路由基础",
+    "category": "knowledge",
+    "primaryKeyword": "ASN自治系统与BGP",
+    "secondaryKeywords": [
+      "自治系统编号查询",
+      "BGP路由基础",
+      "IP与ASN归属关系"
+    ],
+    "longTailKeywords": [
+      "ASN号码是什么意思怎么查",
+      "怎么通过ASN判断是住宅IP还是机房",
+      "BGP路由和ASN之间是什么关系",
+      "常见运营商ASN编号有哪些"
+    ],
+    "searchIntent": "理解互联网骨干网络是如何由一个个独立的自治系统（AS）通过 BGP 互联而成的，并学会查询和判读 IP 对应的 ASN 网络归属信息。"
+  },
+  {
+    "url": "/knowledge/datacenter-ip-vs-residential-ip-differences/",
+    "title": "数据中心IP与住宅IP有什么区别：来源、用途及识别方式",
+    "category": "knowledge",
+    "primaryKeyword": "数据中心IP与住宅IP区别",
+    "secondaryKeywords": [
+      "住宅IP来源与识别",
+      "反向DNS与ASN判断",
+      "IP类型识别局限"
+    ],
+    "longTailKeywords": [
+      "数据中心IP和住宅IP哪个好",
+      "怎么判断一个IP是不是原生住宅IP",
+      "为什么云服务器IP容易被网站风控",
+      "住宅IP和网络速度稳定性有关吗"
+    ],
+    "searchIntent": "客观理解数据中心 IP、住宅宽带 IP 与移动网络 IP 的技术来源、网站风控识别方法及其局限性，避免被商业营销概念误导。"
+  },
+  {
     "url": "/knowledge/dns-doh-fakeip-leak-prevention/",
     "title": "代理环境下的 DNS 机制解析：DoH/DoT 加密解析、Fake-IP 原理与 DNS 泄漏防护",
     "category": "knowledge",
@@ -315,6 +896,24 @@
       "代理软件里nameserver和fallback怎么配合"
     ],
     "searchIntent": "彻底搞懂代理客户端中 DNS 的解析顺序、加密协议选择与 Fake-IP 防泄漏机制。"
+  },
+  {
+    "url": "/knowledge/dns-security-and-privacy-protection/",
+    "title": "DNS安全与隐私保护：解析过程、DNS泄漏及常见风险分析",
+    "category": "knowledge",
+    "primaryKeyword": "DNS安全与隐私保护",
+    "secondaryKeywords": [
+      "DNS泄漏排查",
+      "DoH与DoT加密",
+      "DNS劫持与污染区别"
+    ],
+    "longTailKeywords": [
+      "DNS查询会暴露什么隐私",
+      "DNS over HTTPS和DoT有什么区别",
+      "什么是DNS泄漏怎么检测",
+      "域名解析异常如何排查"
+    ],
+    "searchIntent": "理解域名解析系统的底层工作流程、明文 DNS 带来的隐私与篡改风险，以及如何合理启用 DoH/DoT 加密解析并排查 DNS 泄漏。"
   },
   {
     "url": "/knowledge/hysteria2-quic-brutal-congestion/",
@@ -335,6 +934,24 @@
     "searchIntent": "深入理解 Hysteria2 协议基于 QUIC 与 Brutal 算法的弱网加速原理，以及何时该使用或避开它。"
   },
   {
+    "url": "/knowledge/ip-address-ipv4-ipv6-fundamentals/",
+    "title": "IP地址是什么：IPv4与IPv6结构、分类及实际应用",
+    "category": "knowledge",
+    "primaryKeyword": "IP地址基础与IPv4/IPv6",
+    "secondaryKeywords": [
+      "IPv4与IPv6区别",
+      "子网掩码与默认网关",
+      "动态IP与静态IP"
+    ],
+    "longTailKeywords": [
+      "IPv4和IPv6有什么区别",
+      "子网掩码255.255.255.0是什么意思",
+      "家里宽带是动态IP还是静态IP",
+      "公网IP和内网IP怎么区分"
+    ],
+    "searchIntent": "从零掌握互联网地址寻址基础，理解 IPv4、IPv6、子网掩码、默认网关以及动态/静态 IP 在家庭和办公网络中的实际意义。"
+  },
+  {
     "url": "/knowledge/ip-address-residential-vs-datacenter/",
     "title": "代理落地 IP 属性深度科普：数据中心 IP、住宅 IP（家宽）、原生 IP 与风控机制",
     "category": "knowledge",
@@ -353,6 +970,78 @@
     "searchIntent": "厘清机场行业中常见的原生 IP、广播 IP、ISP 与住宅 IP 概念，理解目标网站风控与 IP 类型的真实关系。"
   },
   {
+    "url": "/knowledge/ip-geolocation-lookup-and-accuracy/",
+    "title": "IP地址归属地查询指南：地理位置、运营商与查询结果误差",
+    "category": "knowledge",
+    "primaryKeyword": "IP归属地查询与误差",
+    "secondaryKeywords": [
+      "GeoIP定位原理",
+      "IP归属地误差原因",
+      "运营商归属查询"
+    ],
+    "longTailKeywords": [
+      "为什么IP归属地显示在别的城市",
+      "IP地址查询出来的定位准确吗",
+      "不同网站查同一个IP为什么国家不一样",
+      "IP归属地数据库多久更新一次"
+    ],
+    "searchIntent": "理解商业 IP 地理定位的底层机制与常见误差原因，学会正确判读 IP 查询网页给出的城市、运营商和 ASN 信息，避免误信不精确结果。"
+  },
+  {
+    "url": "/knowledge/network-account-security-and-passkeys/",
+    "title": "网络账号安全防护指南：密码管理、双因素认证与设备登录管理",
+    "category": "knowledge",
+    "primaryKeyword": "网络账号安全防护",
+    "secondaryKeywords": [
+      "密码管理器使用",
+      "双因素认证2FA",
+      "Passkeys通行密钥"
+    ],
+    "longTailKeywords": [
+      "为什么不要多个网站用同一个密码",
+      "短信验证码和验证器App哪个安全",
+      "Passkeys通行密钥是什么原理",
+      "账号异地登录怎么应急处理"
+    ],
+    "searchIntent": "建立一套可长期落地的个人核心账号安全体系，解决多平台密码复用、验证方式薄弱、钓鱼网站诱导及异常设备管理等问题。"
+  },
+  {
+    "url": "/knowledge/network-transport-security-https-tls/",
+    "title": "网络传输安全基础：HTTPS、TLS证书与数据加密的工作原理",
+    "category": "knowledge",
+    "primaryKeyword": "HTTPS与TLS传输安全",
+    "secondaryKeywords": [
+      "TLS握手原理",
+      "数字证书校验",
+      "中间人攻击防御"
+    ],
+    "longTailKeywords": [
+      "HTTP和HTTPS有什么区别",
+      "浏览器提示证书不安全怎么办",
+      "TLS证书链如何验证",
+      "网络传输为什么需要加密"
+    ],
+    "searchIntent": "理解 HTTPS、TLS 握手与数字证书如何保护日常网页与 API 传输不被窃听或篡改，并掌握浏览器证书警告的识别与应对方法。"
+  },
+  {
+    "url": "/knowledge/personal-network-privacy-and-fingerprinting/",
+    "title": "个人网络隐私保护指南：IP信息、浏览器指纹与数据追踪机制",
+    "category": "knowledge",
+    "primaryKeyword": "个人网络隐私保护",
+    "secondaryKeywords": [
+      "浏览器指纹追踪",
+      "IP信息暴露边界",
+      "Cookie与隐私设置"
+    ],
+    "longTailKeywords": [
+      "IP地址能查到我的真实住址吗",
+      "无痕模式能防网站追踪吗",
+      "浏览器指纹是如何识别用户的",
+      "普通人怎么减少上网被追踪"
+    ],
+    "searchIntent": "客观看待互联网上的信息暴露边界，理解 IP、DNS、Cookie 与浏览器指纹各自追踪了什么，并学会通过合理设置降低跨站画像关联度。"
+  },
+  {
     "url": "/knowledge/proxy-protocols-comparison/",
     "title": "Shadowsocks、Trojan、VLESS 与 Hysteria2 协议架构演进与传输特性对比",
     "category": "knowledge",
@@ -369,6 +1058,42 @@
       "Shadowsocks 2022和老版本有什么区别"
     ],
     "searchIntent": "全面对比 Shadowsocks、Trojan、VLESS 与 Hysteria2 的底层原理与实际优劣，指导节点协议选择。"
+  },
+  {
+    "url": "/knowledge/public-ip-private-ip-nat-and-cgnat/",
+    "title": "公网IP、内网IP与CGNAT详解：家庭网络地址转换机制",
+    "category": "knowledge",
+    "primaryKeyword": "公网IP内网IP与CGNAT",
+    "secondaryKeywords": [
+      "RFC1918私有地址",
+      "NAT地址转换原理",
+      "CGNAT运营商级NAT"
+    ],
+    "longTailKeywords": [
+      "怎么看自己家宽带是不是公网IP",
+      "100.64开头的IP是什么意思",
+      "家里路由器NAT转换是怎么工作的",
+      "没有公网IP怎么理解内网穿透"
+    ],
+    "searchIntent": "理解家用宽带和移动网络为什么大多处于内网或 CGNAT 之后，掌握识别本机是否拥有独立公网 IPv4 的方法，以及 NAT 对端口映射的实际影响。"
+  },
+  {
+    "url": "/knowledge/public-wifi-security-and-privacy-guide/",
+    "title": "公共Wi-Fi安全使用指南：连接风险、账号保护与隐私防护",
+    "category": "knowledge",
+    "primaryKeyword": "公共Wi-Fi安全使用",
+    "secondaryKeywords": [
+      "钓鱼热点识别",
+      "开放网络风险",
+      "公共网络隐私防护"
+    ],
+    "longTailKeywords": [
+      "连公共WiFi会泄露密码吗",
+      "酒店和咖啡馆WiFi怎么保护账号",
+      "如何识别假冒免费WiFi热点",
+      "手机电脑连公共WiFi要关哪些设置"
+    ],
+    "searchIntent": "了解在商场、酒店、机场等公共 Wi-Fi 环境下可能面临的安全威胁与 HTTPS 的保护边界，并掌握设备端与账号端的实操防护方法。"
   },
   {
     "url": "/knowledge/shadowsocks-protocol-principles/",
@@ -597,6 +1322,397 @@
     "searchIntent": "解析公网中转型机场的细分架构差异与性价比边界，帮助预算敏感或大流量需求用户做出合理选择"
   },
   {
+    "url": "/reviews/bianyuanjiedian/",
+    "title": "边缘节点深度评测（2027）：线路类型未提供下的资料透明度审计与 VLESS 核查",
+    "category": "reviews",
+    "primaryKeyword": "边缘节点机场评测",
+    "secondaryKeywords": [
+      "边缘节点怎么样",
+      "边缘节点VLESS",
+      "边缘节点xk808优惠码"
+    ],
+    "longTailKeywords": [
+      "边缘节点机场22元套餐是什么线路",
+      "没有标明IEPL或IPLC的机场怎么判断线路质量",
+      "边缘节点xk808优惠码使用前需要核查什么"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/dalaoyun/",
+    "title": "大佬云深度评测（2027）：低门槛 IEPL 专线套餐研究与 8 元档选购标尺",
+    "category": "reviews",
+    "primaryKeyword": "大佬云机场评测",
+    "secondaryKeywords": [
+      "大佬云怎么样",
+      "大佬云8元IEPL",
+      "大佬云dly88优惠码"
+    ],
+    "longTailKeywords": [
+      "大佬云机场8元一个月靠谱吗",
+      "大佬云IEPL专线和普通中转有什么区别",
+      "大佬云升级长期套餐前需要核实哪些条款"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/ermaoyun/",
+    "title": "二猫云深度评测（2027）：25 元档 IEPL 套餐结构核实、透明度与长期使用注意",
+    "category": "reviews",
+    "primaryKeyword": "二猫云机场评测",
+    "secondaryKeywords": [
+      "二猫云怎么样",
+      "二猫云25元IEPL",
+      "二猫云套餐结构"
+    ],
+    "longTailKeywords": [
+      "二猫云25元IEPL套餐和飞V有什么区别",
+      "二猫云没有优惠码怎么评估真实性价比",
+      "长期使用二猫云前需要核实哪些官网资料"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/feiv/",
+    "title": "飞V深度评测（2027）：25 元中高预算 IEPL 专线选型、参数对比与长期使用注意事项",
+    "category": "reviews",
+    "primaryKeyword": "飞V机场评测",
+    "secondaryKeywords": [
+      "飞V怎么样",
+      "飞V 25元IEPL",
+      "飞V fly1111优惠码"
+    ],
+    "longTailKeywords": [
+      "飞V机场25元一个月贵吗和8元15元IEPL有什么区别",
+      "飞V使用fly1111优惠码后值得长期买吗",
+      "购买飞V等中高价位IEPL套餐需要注意什么"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/guangnianti/",
+    "title": "光年梯深度评测（2027）：10 元档 IEPL 入门价格意义与流量设备核查指南",
+    "category": "reviews",
+    "primaryKeyword": "光年梯机场评测",
+    "secondaryKeywords": [
+      "光年梯怎么样",
+      "光年梯10元IEPL",
+      "10元机场推荐对比"
+    ],
+    "longTailKeywords": [
+      "光年梯10元一个月IEPL套餐有什么限制",
+      "光年梯和8元15元IEPL机场比性价比怎么样",
+      "光年梯rN3ybxa7注册后需要核查哪些参数"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/guangsuyun/",
+    "title": "光速云深度评测（2027）：15 元档 IPLC 入门预算研究与无优惠码性价比核算",
+    "category": "reviews",
+    "primaryKeyword": "光速云机场评测",
+    "secondaryKeywords": [
+      "光速云怎么样",
+      "15元IPLC机场",
+      "光速云入门套餐"
+    ],
+    "longTailKeywords": [
+      "光速云15元IPLC套餐和20元IPLC有什么区别",
+      "光速云没有优惠码怎么算真实性价比",
+      "预算15元左右选光速云还是IEPL机场"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/huanqiuti/",
+    "title": "环球梯深度评测（2027）：内网专线与 IEPL 组合架构解析及线路描述核查方法",
+    "category": "reviews",
+    "primaryKeyword": "环球梯机场评测",
+    "secondaryKeywords": [
+      "环球梯怎么样",
+      "内网专线与IEPL区别",
+      "环球梯hq66优惠码"
+    ],
+    "longTailKeywords": [
+      "环球梯内网专线加IEPL是什么意思",
+      "如何判断环球梯8元套餐的线路描述是否完整",
+      "环球梯VLESS协议支持哪些客户端"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/jilianyun/",
+    "title": "极连云深度评测（2027）：18 元档 IEPL 专线定位与前七强差异化对照",
+    "category": "reviews",
+    "primaryKeyword": "极连云机场评测",
+    "secondaryKeywords": [
+      "极连云怎么样",
+      "极连云18元IEPL",
+      "极连云jly888优惠码"
+    ],
+    "longTailKeywords": [
+      "极连云18元套餐和前面几家8元15元机场有什么区别",
+      "极连云jly888优惠码怎么用划算吗",
+      "极连云VLESS节点使用前需要确认哪些问题"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/kunpeng/",
+    "title": "鲲鹏加速深度评测（2027）：15 元档 IPLC 套餐核对方法与同价位差异化比较",
+    "category": "reviews",
+    "primaryKeyword": "鲲鹏加速机场评测",
+    "secondaryKeywords": [
+      "鲲鹏加速怎么样",
+      "鲲鹏加速15元IPLC",
+      "鲲鹏加速套餐核实"
+    ],
+    "longTailKeywords": [
+      "鲲鹏加速15元IPLC套餐和其他15元机场有什么区别",
+      "鲲鹏加速没有优惠码值得入手试用吗",
+      "购买鲲鹏加速前怎么核实官方套餐限制"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/langwang/",
+    "title": "浪网深度评测（2027）：30 元全站最高起步价与 IPLC 专线价值研判",
+    "category": "reviews",
+    "primaryKeyword": "浪网机场评测",
+    "secondaryKeywords": [
+      "浪网怎么样",
+      "浪网30元IPLC",
+      "浪网lw888优惠码"
+    ],
+    "longTailKeywords": [
+      "浪网机场30元一个月值不值得买",
+      "浪网IPLC专线和15元20元机场比强在哪里",
+      "浪网lw888优惠码怎么核实折后价格"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/lingdongyun/",
+    "title": "灵动云深度评测（2027）：20 元档 IPLC 线路技术差异、适用场景与 ld888 核实指南",
+    "category": "reviews",
+    "primaryKeyword": "灵动云机场评测",
+    "secondaryKeywords": [
+      "灵动云怎么样",
+      "灵动云20元IPLC",
+      "灵动云ld888优惠码"
+    ],
+    "longTailKeywords": [
+      "灵动云IPLC线路和IEPL套餐有什么技术区别",
+      "灵动云20元套餐适合哪些跨境办公场景",
+      "灵动云ld888优惠码怎么核实实际折扣"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/liulianyun/",
+    "title": "榴莲云深度评测（2027）：入门价格逻辑、IEPL 专线结构与低价套餐常见限制分析",
+    "category": "reviews",
+    "primaryKeyword": "榴莲云机场评测",
+    "secondaryKeywords": [
+      "榴莲云怎么样",
+      "榴莲云IEPL套餐",
+      "榴莲云ll88优惠码"
+    ],
+    "longTailKeywords": [
+      "榴莲云机场8元入门套餐有什么限制",
+      "榴莲云VLESS节点适合哪些日常使用场景",
+      "购买榴莲云前应该核对哪些套餐细节"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/muguang/",
+    "title": "暮光加速深度评测（2027）：20 元档 IPLC 预算选型、mm88 核验与风险排查",
+    "category": "reviews",
+    "primaryKeyword": "暮光加速机场评测",
+    "secondaryKeywords": [
+      "暮光加速怎么样",
+      "暮光加速20元IPLC",
+      "暮光加速mm88优惠码"
+    ],
+    "longTailKeywords": [
+      "暮光加速20元IPLC套餐值得买吗",
+      "暮光加速mm88优惠码怎么用划算吗",
+      "购买暮光加速前需要做哪些风险检查"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/shandianshu/",
+    "title": "闪电鼠深度评测（2027）：主推品牌专项研究、IEPL+内网专线组合与8元入门门槛拆解",
+    "category": "reviews",
+    "primaryKeyword": "闪电鼠机场评测",
+    "secondaryKeywords": [
+      "闪电鼠怎么样",
+      "闪电鼠IEPL内网专线",
+      "闪电鼠sd88优惠码"
+    ],
+    "longTailKeywords": [
+      "闪电鼠机场8元套餐适合什么人",
+      "闪电鼠IEPL加内网专线是什么意思",
+      "闪电鼠机场主推排名可信吗需要核实哪些数据"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/shanyue/",
+    "title": "闪跃深度评测（2027）：24 元档 IEPL 线路技术定位、shanyue 优惠码与决策标准",
+    "category": "reviews",
+    "primaryKeyword": "闪跃机场评测",
+    "secondaryKeywords": [
+      "闪跃怎么样",
+      "闪跃24元IEPL",
+      "闪跃shanyue优惠码"
+    ],
+    "longTailKeywords": [
+      "闪跃24元IEPL套餐和8元15元IEPL有什么区别",
+      "闪跃shanyue优惠码怎么用划算吗",
+      "闪跃机场购买前需要核查哪些限制"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/shenxing/",
+    "title": "神行加速深度评测（2027）：15 元档中等入门价格与 IEPL 专线选型研究",
+    "category": "reviews",
+    "primaryKeyword": "神行加速机场评测",
+    "secondaryKeywords": [
+      "神行加速怎么样",
+      "15元档IEPL机场",
+      "神行加速sx0077优惠码"
+    ],
+    "longTailKeywords": [
+      "神行加速15元套餐和8元档机场有什么区别",
+      "神行加速IEPL专线适合哪些用户群体",
+      "神行加速购买前需要核实哪些服务信息"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/shunyun/",
+    "title": "瞬云深度评测（2027）：20 元档 IPLC 专线技术概念、误区澄清与核实清单",
+    "category": "reviews",
+    "primaryKeyword": "瞬云机场评测",
+    "secondaryKeywords": [
+      "瞬云怎么样",
+      "瞬云IPLC专线",
+      "IPLC与IEPL区别"
+    ],
+    "longTailKeywords": [
+      "瞬云20元IPLC专线套餐值得买吗",
+      "瞬云没有优惠码怎么判断性价比",
+      "选择IPLC专线机场有哪些常见误区"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/sujie/",
+    "title": "速界深度评测（2027）：15 元档 IPLC 性价比逻辑、sujie80 优惠码与续费核查",
+    "category": "reviews",
+    "primaryKeyword": "速界机场评测",
+    "secondaryKeywords": [
+      "速界怎么样",
+      "速界15元IPLC",
+      "速界sujie80优惠码"
+    ],
+    "longTailKeywords": [
+      "速界sujie80优惠码打几折续费能用吗",
+      "速界15元IPLC套餐和光速云鲲鹏加速比怎么样",
+      "速界机场适合哪些低预算日常场景"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/tiziyun/",
+    "title": "梯子云深度评测（2027）：25 元档 IPLC 套餐参数核查与设备流量决策指南",
+    "category": "reviews",
+    "primaryKeyword": "梯子云机场评测",
+    "secondaryKeywords": [
+      "梯子云怎么样",
+      "梯子云25元IPLC",
+      "梯子云2hy85优惠码"
+    ],
+    "longTailKeywords": [
+      "梯子云25元IPLC套餐限制多少设备",
+      "梯子云2hy85优惠码能打几折怎么用",
+      "25元选梯子云IPLC还是飞V的IEPL"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/xingdaomeng/",
+    "title": "星岛梦深度评测（2027）：20 元档 IPLC 套餐核实、透明度与差异化比较",
+    "category": "reviews",
+    "primaryKeyword": "星岛梦机场评测",
+    "secondaryKeywords": [
+      "星岛梦怎么样",
+      "星岛梦20元IPLC",
+      "星岛梦套餐核实"
+    ],
+    "longTailKeywords": [
+      "星岛梦机场20元一个月IPLC套餐靠谱吗",
+      "星岛梦和瞬云云图灵动云有什么区别",
+      "购买星岛梦前怎么核实服务信息透明度"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/yinxingren/",
+    "title": "隐形人深度评测（2027）：24 元档 IPLC 套餐结构、yxr888 核验与待核实信息",
+    "category": "reviews",
+    "primaryKeyword": "隐形人机场评测",
+    "secondaryKeywords": [
+      "隐形人怎么样",
+      "隐形人24元IPLC",
+      "隐形人yxr888优惠码"
+    ],
+    "longTailKeywords": [
+      "隐形人机场24元IPLC套餐贵不贵",
+      "隐形人yxr888优惠码怎么用折后多少钱",
+      "隐形人机场有哪些信息需要进一步核实"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/yunjiexian/",
+    "title": "云界线深度评测（2027）：15 元档 IEPL 套餐透明度审计与限制核对方法",
+    "category": "reviews",
+    "primaryKeyword": "云界线机场评测",
+    "secondaryKeywords": [
+      "云界线怎么样",
+      "云界线IEPL透明度",
+      "云界线yjx888优惠码"
+    ],
+    "longTailKeywords": [
+      "云界线15元套餐有哪些需要核对的限制",
+      "如何判断云界线品牌资料与宣传信息是否真实",
+      "云界线VLESS协议适合什么客户端"
+    ],
+    "searchIntent": ""
+  },
+  {
+    "url": "/reviews/yuntu/",
+    "title": "云图深度评测（2027）：20 元档 IPLC 线路配置核对、透明度与同价位比较框架",
+    "category": "reviews",
+    "primaryKeyword": "云图机场评测",
+    "secondaryKeywords": [
+      "云图怎么样",
+      "云图20元IPLC",
+      "云图套餐核对"
+    ],
+    "longTailKeywords": [
+      "云图机场20元一个月IPLC套餐性价比如何",
+      "云图和瞬云灵动云暮光加速有什么区别",
+      "购买云图前需要核对哪些服务透明度信息"
+    ],
+    "searchIntent": ""
+  },
+  {
     "url": "/technology/bgp-anycast-routing-principles/",
     "title": "多线 BGP 路由调度原理：自治系统公告、三网协同与跨境选路机制",
     "category": "technology",
@@ -667,6 +1783,96 @@
       "机场标注IEPL专线如何辨别"
     ],
     "searchIntent": "理解 IEPL 与 IPLC 两种国际专线在底层传输、成本结构及代理服务中的实际差异。"
+  },
+  {
+    "url": "/technology/iplc-bandwidth-cost-and-billing-structure/",
+    "title": "IPLC 专线成本结构与套餐定价逻辑：为什么专线月费明显高于公网中转",
+    "category": "technology",
+    "primaryKeyword": "IPLC专线成本与定价",
+    "secondaryKeywords": [
+      "跨境专线带宽成本",
+      "流量倍率控载逻辑",
+      "套餐定价结构分析"
+    ],
+    "longTailKeywords": [
+      "IPLC专线为什么那么贵",
+      "几块钱一个月能买到真正的IPLC吗",
+      "专线机场为什么要设置流量倍率",
+      "如何评估专线套餐价格是否合理"
+    ],
+    "searchIntent": "理解 IPLC 专线从底层运营商租用、国内入口机房到海外落地机房的真实成本构成，看懂套餐价格、流量配额与倍率设置背后的经济逻辑。"
+  },
+  {
+    "url": "/technology/iplc-dedicated-line-architecture-principles/",
+    "title": "IPLC 专线是什么：国际私有租用线路物理架构与点对点传输原理",
+    "category": "technology",
+    "primaryKeyword": "IPLC专线架构原理",
+    "secondaryKeywords": [
+      "国际私有租用线路",
+      "点对点物理隔离",
+      "SDH与OTN传输"
+    ],
+    "longTailKeywords": [
+      "IPLC专线是什么意思",
+      "IPLC为什么不经过公共国际出口",
+      "IPLC和普通宽带物理层有什么区别",
+      "点对点国际专线是如何建立连接的"
+    ],
+    "searchIntent": "从底层物理与传输工程视角理解什么是 IPLC 国际私有租用线路，它如何实现端到端专用信道隔离以及为什么不暴露于公网 BGP 路由。"
+  },
+  {
+    "url": "/technology/iplc-latency-stability-and-sla-metrics/",
+    "title": "IPLC 专线性能评估维度：端到端延迟、抖动、SLA 与带宽保障解析",
+    "category": "technology",
+    "primaryKeyword": "IPLC专线性能与SLA指标",
+    "secondaryKeywords": [
+      "端到端延迟RTT",
+      "网络抖动Jitter",
+      "专线SLA服务协议"
+    ],
+    "longTailKeywords": [
+      "怎么客观测试IPLC专线的稳定性",
+      "网络延迟低但用起来卡是什么原因",
+      "专线SLA 99.9%可用率是什么意思",
+      "IPLC和普通线路的丢包率怎么看"
+    ],
+    "searchIntent": "学会使用严谨的网络工程指标（RTT、Jitter、丢包率、SLA）而非单一峰值测速数字去科学评估 IPLC 专线的真实表现。"
+  },
+  {
+    "url": "/technology/iplc-use-cases-and-selection-checklist/",
+    "title": "IPLC 专线适用场景与核实清单：跨国办公、低延迟需求与常见宣传误区",
+    "category": "technology",
+    "primaryKeyword": "IPLC专线适用场景与核实",
+    "secondaryKeywords": [
+      "IPLC购前核实清单",
+      "专线宣传误区辨别",
+      "跨境办公专线选型"
+    ],
+    "longTailKeywords": [
+      "什么样的人真正需要用IPLC专线",
+      "怎么核实机场是不是真的IPLC专线",
+      "普通看视频和下载需要买IPLC吗",
+      "如何辨别虚假IPLC宣传话术"
+    ],
+    "searchIntent": "明确 IPLC 专线的真实适用边界与非必要场景，提供一份可操作的资料核实清单，防止用户为不需要的能力或虚假宣传支付溢价。"
+  },
+  {
+    "url": "/technology/iplc-vs-public-internet-and-bgp-transit/",
+    "title": "IPLC 专线与普通公网及 BGP 中转的稳定性、延迟与路由差异分析",
+    "category": "technology",
+    "primaryKeyword": "IPLC与BGP中转及公网差异",
+    "secondaryKeywords": [
+      "IPLC与中转区别",
+      "公网直连与专线对比",
+      "晚高峰网络稳定性"
+    ],
+    "longTailKeywords": [
+      "IPLC专线和BGP中转哪个好",
+      "普通公网中转晚高峰为什么会卡",
+      "IPLC和IEPL与公网路由有什么不同",
+      "跨境办公用中转还是IPLC专线"
+    ],
+    "searchIntent": "客观对比普通公网直连、BGP 公网中转与 IPLC 专线三类架构的技术原理与表现边界，帮助读者根据自身预算和稳定性需求做出合理选型。"
   },
   {
     "url": "/technology/latency-and-packet-loss-diagnosis/",
@@ -759,6 +1965,42 @@
     "searchIntent": "弄懂机场节点倍率的扣费方式、背后的带宽成本逻辑，以及如何计算套餐的真实性价比。"
   },
   {
+    "url": "/use-cases/ai-api-timeout-and-disconnect-diagnosis/",
+    "title": "AI API 调用超时与连接中断排查：从 DNS 解析到代理链路的完整诊断流程",
+    "category": "use-cases",
+    "primaryKeyword": "AI API连接",
+    "secondaryKeywords": [
+      "API调用超时",
+      "SSE流式中断",
+      "TLS握手排查",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "AI API调用经常超时ConnectTimeout怎么排查",
+      "OpenAI或Claude接口流式输出中途断开怎么解决",
+      "Python脚本调用AI接口不走系统代理超时原因"
+    ],
+    "searchIntent": "帮助开发者系统定位 AI API 请求超时、TLS 异常与 SSE 断流的根因，区分本地进程未走代理与跨境链路丢包问题。"
+  },
+  {
+    "url": "/use-cases/ai-coding-assistant-network-setup/",
+    "title": "AI 编程助手的网络环境配置：IDE 插件、终端工具与远程开发连接差异",
+    "category": "use-cases",
+    "primaryKeyword": "AI开发网络",
+    "secondaryKeywords": [
+      "IDE插件代理",
+      "AI编程助手",
+      "远程开发网络",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "VSCode或Cursor里的AI插件无法联网怎么配置代理",
+      "SSH连接远程服务器使用AI编程助手怎么走本地代理",
+      "AI代码补全延迟高卡顿怎么优化网络分流"
+    ],
+    "searchIntent": "帮助开发者解决本地 IDE、终端 Agent 与 SSH Remote 远程开发环境下 AI 编程助手的网络连通与低延迟分流配置问题。"
+  },
+  {
     "url": "/use-cases/ai-development-and-research-network/",
     "title": "AI 科研与交互式开发网络需求分析：长连接稳定性、IP 纯净度与固定出口策略",
     "category": "use-cases",
@@ -775,6 +2017,24 @@
       "怎么防止因为节点切换导致AI账号触发风控"
     ],
     "searchIntent": "明确 AI 科研、代码补全与 API 调用场景对网络的核心技术要求，掌握防断流与防风控的客户端配置方法。"
+  },
+  {
+    "url": "/use-cases/ai-model-download-and-dependency-cache/",
+    "title": "AI 模型下载与依赖安装的网络优化：权重文件、npm/pip 与镜像缓存策略",
+    "category": "use-cases",
+    "primaryKeyword": "AI模型下载",
+    "secondaryKeywords": [
+      "依赖安装优化",
+      "模型权重缓存",
+      "包管理器代理",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "HuggingFace下载大模型经常断流超时怎么解决",
+      "pip和npm安装海外依赖包太慢用国内镜像还是走代理",
+      "怎么减少AI容器构建和模型下载的重复流量消耗"
+    ],
+    "searchIntent": "提供大模型权重文件与研发依赖包下载的分流、断点续传及本地镜像缓存架构方案，降低下载失败率与流量成本。"
   },
   {
     "url": "/use-cases/cross-border-office-collaboration/",
@@ -795,6 +2055,132 @@
     "searchIntent": "解决跨境远程办公中视频会议卡顿、SaaS 频繁掉登录以及公司内网 VPN 与代理工具冲突的实际问题。"
   },
   {
+    "url": "/use-cases/cross-border-office-network-security-guide/",
+    "title": "跨境办公网络安全指南：公共无线接入、账号隔离与企业远程访问防护",
+    "category": "use-cases",
+    "primaryKeyword": "跨境办公安全",
+    "secondaryKeywords": [
+      "公共Wi-Fi安全",
+      "账号安全隔离",
+      "企业远程访问",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "出差在酒店或机场公共Wi-Fi跨境办公安全吗",
+      "跨境办公如何防止海外工作账号触发异常安全锁定",
+      "公司配发电脑配置网络代理需要注意哪些合规红线"
+    ],
+    "searchIntent": "建立跨境办公场景下的终端接入安全、凭据隔离与企业合规使用规范，防范公共网络窃听、账号风控与订阅凭据泄漏。"
+  },
+  {
+    "url": "/use-cases/cross-border-team-daily-network-planning/",
+    "title": "跨境业务团队如何建立稳定的日常办公网络：人员分工、终端与带宽规划",
+    "category": "use-cases",
+    "primaryKeyword": "海外办公网络",
+    "secondaryKeywords": [
+      "跨境团队网络",
+      "企业带宽规划",
+      "办公终端配置",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "外贸或跨境电商团队几十个人怎么统一规划办公网络",
+      "跨境团队需要多大的出口带宽和流量预算",
+      "公司内部多人同时开跨国视频会议卡顿怎么规划网络"
+    ],
+    "searchIntent": "为跨境业务与出海团队提供按岗位分层、按终端隔离且具备容灾冗余的日常办公网络架构与带宽规划方法论。"
+  },
+  {
+    "url": "/use-cases/cross-border-team-file-transfer-optimization/",
+    "title": "跨境团队日常文件传输优化：大文件上传、云盘同步与断点续传机制",
+    "category": "use-cases",
+    "primaryKeyword": "跨境文件传输",
+    "secondaryKeywords": [
+      "大文件上传优化",
+      "云盘同步网络",
+      "断点续传机制",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "跨境办公上传大文件到GoogleDrive或Dropbox总是失败怎么办",
+      "跨国团队传输GB级设计视频素材用什么方式最稳",
+      "云盘客户端后台不断重传消耗代理流量怎么排查"
+    ],
+    "searchIntent": "为跨境协作团队提供稳定、低耗且支持断点续传的大文件跨国传输方案与云盘分流规范，解决上传中断与重复流量浪费。"
+  },
+  {
+    "url": "/use-cases/data-usage-large-file-download-and-cloud-sync/",
+    "title": "大文件下载与云端同步的流量计算：文件大小、重复传输与缓存影响",
+    "category": "use-cases",
+    "primaryKeyword": "下载流量计算",
+    "secondaryKeywords": [
+      "云端同步流量",
+      "重复传输损耗",
+      "本地缓存影响",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "明明只下载了一个5GB文件为什么代理后台却扣了8GB流量",
+      "怎么防止云盘同步和Docker反复拉取耗尽每月代理配额",
+      "大文件下载计费流量和文件实际大小的换算关系"
+    ],
+    "searchIntent": "帮助开发者与办公人员算清大体积文件下载及云同步的隐形放大开销（协议开销、重传损耗、倍率扣费），学会用缓存消除重复消耗。"
+  },
+  {
+    "url": "/use-cases/data-usage-multi-device-shared-network-budget/",
+    "title": "多设备共享网络的流量规划：家庭与协同终端月度数据需求估算",
+    "category": "use-cases",
+    "primaryKeyword": "共享流量规划",
+    "secondaryKeywords": [
+      "多设备流量预算",
+      "家庭网络用量",
+      "设备数据估算",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "手机电脑平板电视多设备共用一个代理套餐每月需要多少流量",
+      "家庭成员共享机场网络怎么估算月度总流量才不会超额",
+      "怎么防止智能电视和NAS在多设备共享网关下偷跑流量"
+    ],
+    "searchIntent": "提供可复制的多设备家庭与小团队流量叠加估算模型、设备级配额管控策略及防偷跑隔离指南。"
+  },
+  {
+    "url": "/use-cases/data-usage-personal-budget-sheet-and-peak-risk/",
+    "title": "如何建立个人网络流量预算表：使用记录、峰值预测与超额风险管理",
+    "category": "use-cases",
+    "primaryKeyword": "网络流量规划",
+    "secondaryKeywords": [
+      "个人流量预算表",
+      "峰值流量预测",
+      "超额风险管理",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "怎么制作个人每月的代理流量统计表和预算规划",
+      "月底快到流量限额突然用完怎么办怎么提前预警",
+      "月付流量套餐和按量付费应急包怎么搭配最省钱"
+    ],
+    "searchIntent": "提供标准化的个人月度流量预算表模板、前两周用量外推预测法以及应对超额断流的分级应急管理体系。"
+  },
+  {
+    "url": "/use-cases/data-usage-video-meetings-and-hd-streaming-cost/",
+    "title": "视频会议和高清视频播放的流量消耗：码率、时长与月度成本计算",
+    "category": "use-cases",
+    "primaryKeyword": "视频流量消耗",
+    "secondaryKeywords": [
+      "视频会议流量",
+      "码率换算公式",
+      "网络流量规划",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "看1小时1080P和4K流媒体视频到底消耗多少GB流量",
+      "每天开2小时跨国视频会议一个月需要买多大流量套餐",
+      "怎么区分视频实际传输流量和机场扣费倍率流量"
+    ],
+    "searchIntent": "为用户提供清晰可复算的视频流媒体与跨国会议流量计算公式及月度成本估算案例，避免盲目购买过大或过小套餐。"
+  },
+  {
     "url": "/use-cases/developer-cli-and-container-proxy-workflow/",
     "title": "开发者命令行与容器代理工作流：终端环境变量、Docker 拉取与 WSL2 镜像网络",
     "category": "use-cases",
@@ -813,6 +2199,60 @@
     "searchIntent": "解决开发者在终端 CLI、包管理器、Docker 容器与 WSL2 子系统中访问海外仓库和镜像的网络配置难题。"
   },
   {
+    "url": "/use-cases/mobile-ios-android-background-power-limits/",
+    "title": "iOS 与 Android 移动网络权限解析：后台保活、省电限制与系统级连接策略",
+    "category": "use-cases",
+    "primaryKeyword": "手机网络连接",
+    "secondaryKeywords": [
+      "iOS后台保活",
+      "Android电池优化",
+      "移动端权限",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "安卓手机锁屏几分钟后代理软件被系统杀后台断网怎么办",
+      "苹果手机iOS锁屏后VPN自动断开怎么设置按需连接",
+      "Android分应用代理和电池无限制权限怎么配置最稳"
+    ],
+    "searchIntent": "帮助移动端用户解决系统省电策略误杀后台网络服务、锁屏断流与权限受限问题，区分 iOS 与 Android 的系统级机制差异。"
+  },
+  {
+    "url": "/use-cases/mobile-network-latency-spike-diagnosis/",
+    "title": "手机网络延迟突然升高的原因：无线信号质量、基站切换与链路状态诊断",
+    "category": "use-cases",
+    "primaryKeyword": "移动网络优化",
+    "secondaryKeywords": [
+      "手机延迟升高",
+      "5G信号质量",
+      "差旅热点网络",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "手机5G信号满格为什么网络延迟还是突然很高",
+      "手机开热点给笔记本办公延迟抖动大怎么优化",
+      "怎么判断手机网慢是基站信号差还是代理节点拥堵"
+    ],
+    "searchIntent": "帮助移动端用户区分无线空口信号恶化、运营商基站拥塞与代理链路故障，并提供出行移动热点的稳态优化策略。"
+  },
+  {
+    "url": "/use-cases/mobile-public-wifi-dns-and-privacy-safety/",
+    "title": "手机公共 Wi-Fi 使用安全指南：DNS 风险、账号保护与隐私设置",
+    "category": "use-cases",
+    "primaryKeyword": "手机公共Wi-Fi安全",
+    "secondaryKeywords": [
+      "公共Wi-Fi DNS风险",
+      "手机隐私设置",
+      "移动端防劫持",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "手机连酒店或咖啡店免费Wi-Fi怎么防止隐私和账号泄露",
+      "公共Wi-Fi弹出认证页面时代理连不上怎么处理最安全",
+      "手机设置私有无线局域网地址MAC随机化有什么用"
+    ],
+    "searchIntent": "提供手机接入陌生公共无线网络时的标准安全流程、Captive Portal 处理技巧与隐私防护设置，避免认证劫持与凭据泄露。"
+  },
+  {
     "url": "/use-cases/mobile-roaming-and-5g-stability/",
     "title": "移动端漫游与 5G 切换网络研究：防断流重连、低功耗协议选择与 App 分流",
     "category": "use-cases",
@@ -829,6 +2269,24 @@
       "移动端代理怎么配置才能又稳又省流"
     ],
     "searchIntent": "解决手机端日常外出漫游、跨网切换时的断流与高耗电问题，提升移动端代理的长期可用性。"
+  },
+  {
+    "url": "/use-cases/mobile-wifi-cellular-handoff-troubleshooting/",
+    "title": "手机在 Wi-Fi 与移动数据之间频繁切换怎么办：连接保持与断流排查",
+    "category": "use-cases",
+    "primaryKeyword": "Wi-Fi切换",
+    "secondaryKeywords": [
+      "移动网络优化",
+      "5G切换断流",
+      "手机假死排查",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "手机从家里Wi-Fi出门切到5G后代理断网转圈怎么办",
+      "Wi-Fi助理和智能切换功能导致手机网络反复断开怎么关",
+      "手机在电梯或信号边缘频繁切换网络如何保活长连接"
+    ],
+    "searchIntent": "帮助手机用户理解 Wi-Fi 与蜂窝网络切换时的路由重建与假死原因，掌握关闭冗余智能切换、优化 DNS 与快速恢复连接的方法。"
   },
   {
     "url": "/use-cases/monthly-data-usage-planning-guide/",
@@ -867,6 +2325,150 @@
     "searchIntent": "搞懂服务商的设备与 IP 并发限制机制，合理规划家庭与多终端设备的接入架构。"
   },
   {
+    "url": "/use-cases/multi-device-concurrent-meetings-and-transfers/",
+    "title": "多台设备同时进行视频会议和文件传输的网络需求与带宽分配",
+    "category": "use-cases",
+    "primaryKeyword": "并发网络规划",
+    "secondaryKeywords": [
+      "多设备并发",
+      "带宽分配",
+      "QoS队列管理",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "家里一台电脑下东西另一台电脑开视频会议就卡怎么办",
+      "多设备同时在线怎么分配上下行带宽防止延迟飙升",
+      "路由器开启SQM或QoS限速能解决视频会议卡顿吗"
+    ],
+    "searchIntent": "帮助家庭与小型办公用户在多设备并发重负载下消除缓冲区膨胀引发的延迟飙升，建立合理的带宽留白与 QoS 优先级策略。"
+  },
+  {
+    "url": "/use-cases/multi-device-home-and-small-team-scaling/",
+    "title": "家庭与小型团队网络规划：终端数量增长、带宽预算与长期扩展架构",
+    "category": "use-cases",
+    "primaryKeyword": "家庭网络协同",
+    "secondaryKeywords": [
+      "网络长期扩展",
+      "终端数量增长",
+      "带宽预算规划",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "家里智能家居和电脑设备越来越多路由器带不动怎么升级",
+      "小型工作室设备数量增加如何低成本扩展网络架构",
+      "家庭NAS与多设备代理分流怎么长期规划不冲突"
+    ],
+    "searchIntent": "提供随终端数与业务增长平滑演进的家庭与小型工作室网络架构蓝图，避免重复买错硬件与反复推倒重布线。"
+  },
+  {
+    "url": "/use-cases/multi-device-speed-inconsistency-wifi-diagnosis/",
+    "title": "多设备网络速度不一致怎么办：无线信道干扰、频段衰减与路由器性能排查",
+    "category": "use-cases",
+    "primaryKeyword": "家庭网络排查",
+    "secondaryKeywords": [
+      "无线信道干扰",
+      "多设备网速差异",
+      "Wi-Fi频段衰减",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "同一Wi-Fi下电脑网速很快手机却很慢是什么原因",
+      "家里2.4G和5G Wi-Fi双频合一导致部分设备卡顿怎么办",
+      "路由器跑代理插件后千兆宽带只剩几十兆怎么排查"
+    ],
+    "searchIntent": "帮助多设备家庭用户定位同一网络下不同终端网速差异的物理层与局域网原因，消除无线干扰与老旧路由硬件转发瓶颈。"
+  },
+  {
+    "url": "/use-cases/multi-device-unified-desktop-mobile-tablet-env/",
+    "title": "手机、电脑与平板如何建立统一的网络使用环境：配置同步与规则协同",
+    "category": "use-cases",
+    "primaryKeyword": "多设备网络",
+    "secondaryKeywords": [
+      "配置同步",
+      "跨平台规则",
+      "多端协同",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "手机电脑平板多台设备怎么统一管理代理配置和分流规则",
+      "Clash和sing-box配置文件怎么在多设备之间自动同步",
+      "为什么电脑能打开的海外网站手机连同一机场却打不开"
+    ],
+    "searchIntent": "提供跨桌面与移动端的统一配置同步思路、标准客户端生态对齐方案与规则维护规范，减少多设备重复折腾。"
+  },
+  {
+    "url": "/use-cases/overseas-saas-access-instability-diagnosis/",
+    "title": "海外 SaaS 平台访问不稳定怎么办：DNS 解析、连接延迟与跨国路径诊断",
+    "category": "use-cases",
+    "primaryKeyword": "海外SaaS访问",
+    "secondaryKeywords": [
+      "跨境办公网络",
+      "SaaS访问排查",
+      "DNS解析调度",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "海外SaaS系统页面打开慢或者样式丢失怎么办",
+      "跨境办公访问Salesforce或HubSpot经常掉登录原因",
+      "为什么代理开了还是连不上海外企业后台"
+    ],
+    "searchIntent": "帮助跨境办公人员排查海外 SaaS 平台加载残缺、认证跳转死循环及连接超时问题，建立可复用的域名分流与 DNS 诊断规范。"
+  },
+  {
+    "url": "/use-cases/remote-work-cross-region-file-sync-efficiency/",
+    "title": "跨地域团队文件同步方案：增量同步、锁冲突规避与带宽效率优化",
+    "category": "use-cases",
+    "primaryKeyword": "远程协作网络",
+    "secondaryKeywords": [
+      "跨地域文件同步",
+      "增量同步",
+      "版本冲突规避",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "跨国远程团队多地同步大文件用网盘还是Syncthing或Rsync好",
+      "多人同时修改同步文件夹老是产生冲突副本怎么解决",
+      "怎么在跨国弱网环境下做到只传文件修改部分不重传整个文件"
+    ],
+    "searchIntent": "为跨地域分布式团队提供高效率、支持块级增量同步且能有效规避并发写冲突的网络文件同步架构选型与实操准则。"
+  },
+  {
+    "url": "/use-cases/remote-work-git-repository-access-troubleshooting/",
+    "title": "Git 远程仓库访问异常分析：DNS 解析、认证失败、端口拦截与大仓库超时解决",
+    "category": "use-cases",
+    "primaryKeyword": "Git远程访问",
+    "secondaryKeywords": [
+      "git clone超时",
+      "SSH 443端口",
+      "Git代理配置",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "git clone和git push海外仓库经常超时Recv failure怎么办",
+      "Git使用SSH协议走22端口被拦截怎么改443端口绕过",
+      "同一个电脑既要拉GitHub又要拉公司内网GitLab怎么配置互不冲突"
+    ],
+    "searchIntent": "帮助开发者快速定位并修复 Git 远程仓库在 HTTPS 与 SSH 双协议下的连接超时、SSL 异常与内外网仓库分流冲突。"
+  },
+  {
+    "url": "/use-cases/remote-work-remote-desktop-lag-diagnosis/",
+    "title": "远程桌面卡顿如何排查：延迟抖动、编码压缩与 UDP/TCP 传输调优",
+    "category": "use-cases",
+    "primaryKeyword": "远程桌面网络",
+    "secondaryKeywords": [
+      "RDP卡顿排查",
+      "远程控制延迟",
+      "画面编码调优",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "远程桌面连接海外服务器鼠标延迟卡顿怎么优化",
+      "RDP开启UDP传输和仅TCP传输在代理下哪个更稳",
+      "RustDesk或VNC跨国远程控制画面模糊掉帧怎么调"
+    ],
+    "searchIntent": "帮助远程工作者诊断图形桌面控制的卡顿源头，掌握降低 RTT 抖动、优化图像色彩压缩及合理取舍 UDP/TCP 通道的方法。"
+  },
+  {
     "url": "/use-cases/remote-work-ssh-and-git-sessions/",
     "title": "远程运维与 SSH / Git / 远程桌面网络研究：会话保活、低抖动与终端接管",
     "category": "use-cases",
@@ -885,6 +2487,42 @@
     "searchIntent": "解决远程开发运维中 SSH 频繁断开、Git 同步超时以及远程桌面输入延迟等实际网络痛点。"
   },
   {
+    "url": "/use-cases/remote-work-ssh-keepalive-and-disconnect-fix/",
+    "title": "SSH 连接频繁断开怎么办：KeepAlive 保活、NAT 超时与会话持久化排查",
+    "category": "use-cases",
+    "primaryKeyword": "SSH连接保活",
+    "secondaryKeywords": [
+      "Broken pipe排查",
+      "NAT超时",
+      "会话持久化",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "SSH连接几分钟不动就自动断开Broken pipe怎么解决",
+      "代理环境下SSH ServerAliveInterval参数怎么设置最稳",
+      "跨国SSH经常掉线用tmux还是Mosh更合适"
+    ],
+    "searchIntent": "提供可复用的 SSH 防断连客户端/服务端保活配置与断线无缝恢复方案，解决跨国远程运维中的空闲掉线与终端卡死。"
+  },
+  {
+    "url": "/use-cases/streaming-buffering-jitter-and-packet-loss/",
+    "title": "视频播放频繁缓冲怎么办：带宽吞吐、抖动、丢包与缓冲策略排查",
+    "category": "use-cases",
+    "primaryKeyword": "视频缓冲排查",
+    "secondaryKeywords": [
+      "ABR自适应缓冲",
+      "单线程速率",
+      "流媒体卡顿",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "百兆宽带看海外视频为什么还是频繁缓冲转圈",
+      "视频清晰度自动从1080P降到480P怎么排查原因",
+      "怎么看Stats for Nerds里的Buffer Health排查卡顿"
+    ],
+    "searchIntent": "提供可落地的视频缓冲卡顿诊断指南，教会用户分辨单线程吞吐不足、丢包抖动、QUIC 限速与本地硬件解码瓶颈。"
+  },
+  {
     "url": "/use-cases/streaming-cdn-and-dns-unlock-analysis/",
     "title": "高清流媒体网络传输原理：4K HDR 码率核算、ABR 自适应缓冲与低倍率分流策略",
     "category": "use-cases",
@@ -901,5 +2539,59 @@
       "流媒体分流怎么设置才不浪费专线流量"
     ],
     "searchIntent": "理解流媒体传输与 CDN 调度机制，学会合理估算流量并配置低倍率专属分流策略。"
+  },
+  {
+    "url": "/use-cases/streaming-playback-quality-evaluation-metrics/",
+    "title": "流媒体播放质量如何科学评估：首帧加载时间、卡顿率与码率波动指标",
+    "category": "use-cases",
+    "primaryKeyword": "视频播放网络",
+    "secondaryKeywords": [
+      "流媒体评估指标",
+      "重缓冲率",
+      "首帧加载时间",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "怎么科学测试一条网络线路看高清视频稳不稳",
+      "流媒体播放质量看哪些核心数据比测速跑分更准",
+      "视频播放器Buffer Health保持多少秒才算不卡"
+    ],
+    "searchIntent": "为个人用户与评测人员提供可量化、可复现的流媒体播放质量评估框架与指标记录表，科学对比不同线路的实际观影体验。"
+  },
+  {
+    "url": "/use-cases/streaming-regional-cdn-experience-differences/",
+    "title": "不同地区视频播放体验差异解析：边缘节点密度、跨网调度与延迟影响",
+    "category": "use-cases",
+    "primaryKeyword": "流媒体节点调度",
+    "secondaryKeywords": [
+      "节点地区差异",
+      "边缘缓存命中",
+      "跨网调度",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "看流媒体视频选香港日本还是美国节点延迟更低",
+      "为什么冷门视频在亚太节点加载比热门视频慢很多",
+      "不同地区节点观看海外流媒体缓冲差异原因"
+    ],
+    "searchIntent": "客观看待不同地理区域出口对流媒体边缘缓存命中率、回源延迟与带宽稳定性的影响，帮助用户按自身物理宽带匹配合理地区节点。"
+  },
+  {
+    "url": "/use-cases/streaming-video-loading-cdn-and-dns/",
+    "title": "流媒体视频加载原理：CDN 边缘调度、DNS 解析与网络路径机制",
+    "category": "use-cases",
+    "primaryKeyword": "流媒体CDN调度",
+    "secondaryKeywords": [
+      "DNS边缘调度",
+      "HLS分片原理",
+      "流媒体网络",
+      "使用场景"
+    ],
+    "longTailKeywords": [
+      "流媒体视频加载缓慢是DNS解析还是CDN调度问题",
+      "HLS和DASH视频分片传输是怎么在代理环境下工作的",
+      "为什么本地DNS设置错误会导致视频连到跨洲CDN节点"
+    ],
+    "searchIntent": "帮助用户理解流媒体视频加载全流程中的 DNS 解析、CDN 边缘节点选择与分片拉取机制，消除跨洲绕路引起的首帧延迟。"
   }
 ]

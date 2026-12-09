@@ -72,7 +72,7 @@ faqs:
 
 1. **核对架构与官方来源**：前往 `clash-verge-rev/clash-verge-rev` 官方 GitHub Releases 页面，Windows 64 位通常选择 `x64-setup.exe`，苹果 M 系列芯片选择 `aarch64.dmg`；
 2. **首次启动后的语言与端口设置**：进入“设置（Settings）”，确认混合端口（Mixed Port，默认 `7897`）未被本地其他开发服务占用；
-3. **安装服务模式以启用 TUN**：
+3. **安装服务模式以启用 [TUN](/knowledge/tun-mode-virtual-nic-principles/)**：
    - 在设置页面找到 **服务模式（Service Mode）** 右侧的盾牌/设置图标；
    - 点击 **安装（Install）**，在系统弹出的管理员权限窗口（UAC）中点击“是”；
    - 安装成功后盾牌图标变为激活状态，此时即可直接一键开启下方的 **虚拟网卡模式（TUN Mode）**，无需每次以管理员身份右键启动软件。
@@ -81,7 +81,7 @@ faqs:
 
 ## 三、核心进阶功能：全局扩展覆写（Merge & Script）
 
-这是 Clash Verge Rev 最具工程价值的功能。它的执行逻辑是：**先拉取机场原始订阅 → 再按顺序合并你的“全局扩展配置（YAML Merge）” → 最后执行“全局扩展脚本（JavaScript Script）”**，最终生成一份合并后的配置喂给 Mihomo 内核。
+这是 Clash Verge Rev 最具工程价值的功能。它的执行逻辑是：**先拉取机场原始订阅 → 再按顺序合并你的“全局扩展配置（YAML Merge）” → 最后执行“全局扩展脚本（JavaScript Script）”**，最终生成一份合并后的配置喂给 [Mihomo](/clients/clash-mihomo-configuration-guide/) 内核。
 
 ### 1. 使用全局扩展配置（Merge）安全追加规则
 
@@ -124,7 +124,7 @@ function main(config) {
    - 原因：客户端未正常退出，Windows 注册表中的“使用代理服务器”开关仍残留在 `127.0.0.1:7897`；
    - 解决：打开 Windows 设置 → 网络和 Internet → 代理 → 手动关闭“使用代理服务器”，或重新打开 Clash Verge Rev 后正常点击退出。
 2. **macOS 上提示“已损坏，无法打开”或无网络权限**：
-   - 若确认安装包来自官方 Releases 且校验 SHA256 无误，可在终端执行 `xattr -cr /Applications/Clash\ Verge.app` 清除隔离属性，并在系统隐私设置中允许其网络扩展权限。
+   - 若确认安装包来自官方 Releases 且校验 [SHA256](/clients/client-installation-security-verification/) 无误，可在终端执行 `xattr -cr /Applications/Clash\ Verge.app` 清除隔离属性，并在系统隐私设置中允许其网络扩展权限。
 3. **升级版本后 TUN 模式突然失效**：
    - 大版本升级有时会更新服务模式守护进程协议；进入设置 → 服务模式 → 先点击卸载（Uninstall），再重新点击安装（Install）即可恢复。
 
@@ -161,7 +161,7 @@ function main(config) {
 - **Q2：为什么点击安装服务模式（Service Mode）后提示权限不足或安装失败？**
   Windows 下常因未以管理员权限授权 UAC、旧版残留服务未卸载或第三方杀毒软件拦截系统服务注册所致。可先以管理员身份运行客户端，卸载旧服务后重启再重新安装。
 - **Q3：订阅每次自动更新都会把我自己改的规则覆盖掉，怎么办？**
-  不要直接编辑下载下来的订阅源文件！应当在“配置（Profiles）”界面右键或使用“全局扩展配置（Merge）”与“全局扩展脚本（Script）”，这样每次订阅更新后都会自动叠加你的自定义规则，永久不被覆盖。
+  不要直接编辑下载下来的订阅源文件！应当在“配置（Profiles）”界面右键或使用“全局扩展配置（Merge）”与“全局扩展脚本（Script）”，这样每次[订阅更新](/clients/subscription-management-and-conversion/)后都会自动叠加你的自定义规则，永久不被覆盖。
 - **Q4：内核选择里的 Mihomo 和 Mihomo Alpha 有什么区别？**
   Mihomo 为稳定发行版内核，适合日常生产与办公；Mihomo Alpha 为开发测试分支，包含最新实验特性但可能存在未知 Bug，普通用户建议保持使用稳定版 Mihomo。
 
@@ -169,4 +169,4 @@ function main(config) {
 
 ## 七、总结与延伸阅读
 
-Clash Verge Rev 凭借干净的开源代码、稳定的服务模式管理与非侵入式的扩展覆写体系，已经成为桌面端 Mihomo 用户构建长期稳定网络环境的首选载体。建议配合本站的 TUN 模式底层原理与分流路由规则专题，进一步掌握高阶规则编排与防 DNS 泄漏技巧，确保桌面全应用在任何网络环境下都能稳定、可控地运行，同时定期更新客户端与内置内核以获取最新安全修复。
+Clash Verge Rev 凭借干净的开源代码、稳定的服务模式管理与非侵入式的扩展覆写体系，已经成为桌面端 Mihomo 用户构建长期稳定网络环境的首选载体。建议配合本站的 TUN 模式底层原理与分流路由规则专题，进一步掌握高阶规则编排与防 [DNS 泄漏](/knowledge/dns-doh-fakeip-leak-prevention/)技巧，确保桌面全应用在任何网络环境下都能稳定、可控地运行，同时定期更新客户端与内置内核以获取最新安全修复。

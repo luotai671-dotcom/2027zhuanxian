@@ -1,7 +1,7 @@
 ---
 import { ExternalLink, FileText, ShieldAlert, Tag, Cpu, Network, Sparkles } from 'lucide-astro';
 import type { BrandService } from '@/utils/services';
-import { getBrandProfileUrl, getBrandReviewUrl } from '@/utils/services';
+import { getBrandGoUrl, getBrandProfileUrl, getBrandReviewUrl } from '@/utils/services';
 
 export interface Props {
   brand: BrandService;
@@ -12,6 +12,7 @@ const { brand, variant = brand.rank === 1 && brand.featured ? 'featured' : 'stan
 const isFeatured = variant === 'featured';
 const profileUrl = getBrandProfileUrl(brand.id);
 const reviewUrl = getBrandReviewUrl(brand.id);
+const goUrl = getBrandGoUrl(brand.id);
 const hasCoupon = Boolean(brand.coupon_code && brand.coupon_code.trim().length > 0);
 ---
 
@@ -54,7 +55,7 @@ const hasCoupon = Boolean(brand.coupon_code && brand.coupon_code.trim().length >
             {isFeatured && (
               <span class="inline-flex items-center gap-1 rounded-full bg-[#0d9488]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#0d9488] dark:text-teal-300">
                 <Sparkles class="h-3 w-3" />
-                固定主推
+                重点推荐
               </span>
             )}
           </div>
@@ -130,7 +131,7 @@ const hasCoupon = Boolean(brand.coupon_code && brand.coupon_code.trim().length >
         深度评测
       </a>
       <a
-        href={brand.official_url}
+        href={goUrl}
         target="_blank"
         rel="nofollow sponsored noopener noreferrer"
         class:list={[

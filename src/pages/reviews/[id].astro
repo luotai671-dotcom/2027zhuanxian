@@ -1,15 +1,19 @@
 ---
+import { getEntry, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PromotionDisclosure from '@/components/PromotionDisclosure.astro';
 import BrandCard from '@/components/BrandCard.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
 import {
   ALL_BRANDS,
+  getBrandGoUrl,
   getBrandProfileUrl,
   getBrandReviewUrl,
   getRelatedBrands,
   type BrandService,
 } from '@/utils/services';
-import { ExternalLink, AlertTriangle, CheckCircle2, HelpCircle } from 'lucide-astro';
+import { getAllPublishedArticles } from '@/utils/content';
+import { ExternalLink, AlertTriangle, ListOrdered, CheckCircle2 } from 'lucide-astro';
 
 export async function getStaticPaths() {
   return ALL_BRANDS.map((brand) => ({
@@ -23,8 +27,31 @@ interface Props {
 }
 
 const { brand } = Astro.props;
+const reviewEntry = await getEntry('reviews', brand.id);
+const rendered = reviewEntry ? await render(reviewEntry) : null;
+const Content = rendered ? rendered.Content : null;
+const headings = rendered ? rendered.headings.filter((h) => h.depth === 2 || h.depth === 3) : [];
+
 const relatedBrands = getRelatedBrands(brand, 2);
 const hasCoupon = Boolean(brand.coupon_code && brand.coupon_code.trim().length > 0);
+
+const allArticles = await getAllPublishedArticles();
+const targetRelatedSlugs = reviewEntry?.data.relatedArticles ?? [
+  'technology/iepl-vs-iplc-architecture',
+  'knowledge/vless-reality-xtls-architecture',
+  'providers/provider-evaluation-methodology',
+];
+const relatedReading = allArticles
+  .filter((a) => targetRelatedSlugs.includes(`${a.data.category}/${a.slug}`))
+  .slice(0, 4);
+
+const pageTitle =
+  reviewEntry?.data.title ??
+  `${brand.name}深度评测（2027）：十维结构化评估、资料缺口与实测待核实清单`;
+const pageDescription =
+  reviewEntry?.data.description ??
+  `${brand.name}独立深度评测：基于 services.json 客观拆解其 ${brand.starting_price} 起步价、${brand.line_type}、${brand.protocol} 协议及待核实项。`;
+const faqs = reviewEntry?.data.faqs ?? [];
 
 const breadcrumbs = [
   { name: '首页', url: '/' },
@@ -32,64 +59,22 @@ const breadcrumbs = [
   { name: `${brand.name}档案`, url: getBrandProfileUrl(brand.id) },
   { name: `${brand.name}深度评测`, url: getBrandReviewUrl(brand.id) },
 ];
-
-const evaluationDimensions = [
-  {
-    dimension: '1. 套餐价格门槛',
-    known: `公开起步价 ${brand.starting_price}${hasCoupon ? `（支持优惠码 ${brand.coupon_code}）` : '（暂无公开优惠码）'}`,
-    status: '已录入基础起步价',
-    gap: '各档位具体月费阶梯、季付/年付折扣及是否支持按量计费待核实。',
-  },
-  {
-    dimension: '2. 线路类型构成',
-    known: brand.line_type,
-    status: brand.line_type === '未提供线路类型' ? '待核实' : '已录入标称线路',
-    gap: '国内入口城市 BGP 覆盖、专线真实带宽冗余与晚高峰路由稳定性待实测。',
-  },
-  {
-    dimension: '3. 协议兼容性',
-    known: brand.protocol,
-    status: '已录入主协议',
-    gap: '是否同时提供 Shadowsocks / Trojan / Hysteria2 备用协议及原生订阅转换待核实。',
-  },
-  {
-    dimension: '4. 流量限制与倍率',
-    known: '暂无公开数据',
-    status: '待核实',
-    gap: '起步档流量总额（GB）、重置周期及核心港/日/新节点流量倍率系数待核实。',
-  },
-  {
-    dimension: '5. 设备并发限制',
-    known: '暂无公开数据',
-    status: '待核实',
-    gap: '同时在线设备数 / IP 并发上限及是否支持家庭软路由网关接入待核实。',
-  },
-  {
-    dimension: '6. 晚高峰实测指标',
-    known: '延迟 / 丢包率 / 下载速率：待实测',
-    status: '待实测',
-    gap: '禁止虚构 21:00 晚高峰 P95 延迟、单线程吞吐及流媒体/AI 实际解锁表现。',
-  },
-  {
-    dimension: '7. 服务支持与透明度',
-    known: `商业推广关系已披露（邀请码 ${brand.invite_code}）`,
-    status: '部分公开',
-    gap: '工单平均响应时长、备用域名防失联机制及退款条款待核实。',
-  },
-];
 ---
 
 <BaseLayout
-  title={`${brand.name}深度评测（2027）：十维结构化评估、资料缺口与实测待核实清单`}
-  description={`${brand.name}独立深度评测框架页：基于 services.json 客观拆解其 ${brand.starting_price} 起步价、${brand.line_type}、${brand.protocol} 协议及十项评测维度的已知资料与待核实项。`}
+  title={pageTitle}
+  description={pageDescription}
   ogType="article"
   schemaType="Article"
-  publishedAt={new Date(brand.updated_at)}
-  updatedAt={new Date(brand.updated_at)}
-  tags={[brand.name, '深度评测', brand.line_type, brand.protocol]}
+  publishedAt={reviewEntry?.data.publishedAt ?? new Date(brand.updated_at)}
+  updatedAt={reviewEntry?.data.updatedAt ?? new Date(brand.updated_at)}
+  tags={reviewEntry?.data.tags ?? [brand.name, '深度评测', brand.line_type, brand.protocol]}
   breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  allowFaqSchema={faqs.length > 0}
 >
   <article class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
+    <!-- 顶部面包屑与标题区 -->
     <header class="space-y-4">
       <nav aria-label="面包屑导航" class="text-xs text-stone-500 dark:text-stone-400">
         <a href="/" class="hover:text-[#0f2942] dark:hover:text-stone-200">首页</a>
@@ -105,135 +90,180 @@ const evaluationDimensions = [
         <span class="rounded-md bg-[#0f2942] px-2.5 py-1 text-xs font-bold text-white dark:bg-[#1d4ed8]">
           榜单第 {brand.rank} 名
         </span>
+        {brand.featured && (
+          <span class="rounded-md bg-[#0d9488]/15 px-2.5 py-1 text-xs font-bold text-[#0d9488] dark:text-teal-300">
+            固定主推品牌
+          </span>
+        )}
+        {reviewEntry?.data.focusArea && (
+          <span class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-stone-700 dark:text-stone-300">
+            研究方向：{reviewEntry.data.focusArea}
+          </span>
+        )}
         <span class="rounded-md bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">
-          实测状态：待实测 / 持续核实中
+          实测指标：待实测 / 暂无公开数据
         </span>
       </div>
 
       <h1 class="text-2xl font-extrabold tracking-tight text-[#0f2942] sm:text-4xl dark:text-stone-100">
-        {brand.name} 深度评测分析（2027）：已知参数核验与风险缺口评估
+        {pageTitle}
       </h1>
       <p class="text-base leading-relaxed text-stone-600 dark:text-stone-300">
-        本评测页与 <a href={getBrandProfileUrl(brand.id)} class="text-[#1d4ed8] hover:underline">{brand.name}基础档案</a> 分离设立，专注于按十大行业评测维度审视该品牌的公开透明度、适用条件及尚待实测的数据缺口。<strong>本站绝不伪造延迟、丢包率、节点数量或虚假用户好评。</strong>
+        {pageDescription}
       </p>
     </header>
 
-    <PromotionDisclosure />
+    <!-- 核心结论卡 -->
+    {reviewEntry?.data.coreConclusion && (
+      <section class="research-card border-l-4 border-l-[#0d9488] p-5 sm:p-6 space-y-2">
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0d9488]">
+          <CheckCircle2 class="h-4 w-4" />
+          核心研究结论
+        </div>
+        <p class="text-sm sm:text-base leading-relaxed text-stone-700 dark:text-stone-200">
+          {reviewEntry.data.coreConclusion}
+        </p>
+      </section>
+    )}
 
-    <!-- Quick Facts Summary -->
-    <section class="research-card p-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-sm">
-      <div>
-        <span class="text-xs text-stone-500 dark:text-stone-400">起步价格</span>
-        <p class="mt-1 font-bold text-[#0f2942] dark:text-teal-300">{brand.starting_price}</p>
-      </div>
-      <div>
-        <span class="text-xs text-stone-500 dark:text-stone-400">标称线路</span>
-        <p class="mt-1 font-bold text-[#0f2942] dark:text-stone-100">{brand.line_type}</p>
-      </div>
-      <div>
-        <span class="text-xs text-stone-500 dark:text-stone-400">协议支持</span>
-        <p class="mt-1 font-bold text-[#0f2942] dark:text-stone-100">{brand.protocol}</p>
-      </div>
-      <div>
-        <span class="text-xs text-stone-500 dark:text-stone-400">晚高峰实测</span>
-        <p class="mt-1 font-bold text-amber-700 dark:text-amber-300">待实测（暂无数据）</p>
-      </div>
-    </section>
-
-    <!-- 10-Dimension Structured Evaluation Table -->
-    <section class="research-card overflow-hidden">
-      <div class="border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/60 px-5 py-4">
-        <h2 class="text-lg font-bold text-[#0f2942] dark:text-stone-100">
-          {brand.name} 核心维度客观评估表
-        </h2>
-      </div>
-      <div class="table-scroll">
-        <table class="w-full min-w-[680px] text-left text-xs sm:text-sm">
-          <thead class="border-b border-[var(--border-subtle)] bg-stone-100/80 dark:bg-stone-900/60">
-            <tr>
-              <th class="px-4 py-3 font-semibold">评测维度</th>
-              <th class="px-4 py-3 font-semibold">当前已知资料</th>
-              <th class="px-4 py-3 font-semibold">核实状态</th>
-              <th class="px-4 py-3 font-semibold">资料缺口与下一步验证项</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-[var(--border-subtle)]">
-            {evaluationDimensions.map((row) => (
-              <tr class="hover:bg-stone-50/70 dark:hover:bg-stone-900/30">
-                <td class="px-4 py-3 font-semibold text-[#0f2942] dark:text-stone-100">{row.dimension}</td>
-                <td class="px-4 py-3 text-stone-700 dark:text-stone-200">{row.known}</td>
-                <td class="px-4 py-3">
-                  <span
-                    class:list={[
-                      'inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-medium',
-                      row.status.includes('待')
-                        ? 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200'
-                        : 'bg-teal-100 text-teal-900 dark:bg-teal-900/40 dark:text-teal-200',
-                    ]}
-                  >
-                    {row.status.includes('待') ? <HelpCircle class="h-3 w-3" /> : <CheckCircle2 class="h-3 w-3" />}
-                    {row.status}
-                  </span>
-                </td>
-                <td class="px-4 py-3 text-stone-600 dark:text-stone-300">{row.gap}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Editorial Analysis -->
-    <section class="prose prose-stone max-w-none dark:prose-invert space-y-6">
-      <h2>评测结论与适用条件判断</h2>
-      <p>
-        基于当前掌握的客观资料，<strong>{brand.name}</strong> 以 <strong>{brand.starting_price}</strong> 的月付起步价切入市场，并公开声明支持 <strong>{brand.protocol}</strong> 协议与 <strong>{brand.line_type}</strong>。
-        {brand.line_type === '未提供线路类型'
-          ? '由于其暂未公开具体跨境线路架构，现阶段评测透明度尚不完整，用户在考虑购买前应通过官方客服或小额月付实测确认入口路由属性。'
-          : '在同协议与同线路标称的竞品中，其定价门槛处于可按月低成本试错区间；但最终是否适合您的长期主力使用，仍取决于晚高峰实际丢包率、单线程吞吐以及本地宽带运营商兼容度。'}
-      </p>
-
-      <div class="not-prose rounded-xl border border-amber-500/30 bg-amber-50/60 p-4 text-sm text-stone-700 dark:bg-amber-950/20 dark:text-stone-300">
-        <div class="flex items-start gap-2.5">
-          <AlertTriangle class="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
-          <div>
-            <strong>独立实测声明：</strong>在未完成标准化的多运营商晚高峰（20:30–22:30）采样之前，本页不给出任何星级评分或“跑满千兆”结论。欢迎参考本站<a href="/providers/provider-evaluation-methodology/" class="text-[#1d4ed8] hover:underline">《机场服务深度评测方法论》</a>自行完成购买后 24 小时验证。
-          </div>
+    <!-- 品牌资料摘要（读取自 services.json） -->
+    <section class="research-card p-5 sm:p-6 space-y-4" aria-label="品牌基础资料摘要">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 text-sm">
+        <div>
+          <span class="text-xs text-stone-500 dark:text-stone-400">起步价格</span>
+          <p class="mt-1 font-bold text-[#0f2942] dark:text-teal-300">{brand.starting_price}</p>
+        </div>
+        <div>
+          <span class="text-xs text-stone-500 dark:text-stone-400">已提供线路</span>
+          <p class="mt-1 font-bold text-[#0f2942] dark:text-stone-100">{brand.line_type}</p>
+        </div>
+        <div>
+          <span class="text-xs text-stone-500 dark:text-stone-400">支持协议</span>
+          <p class="mt-1 font-bold text-[#0f2942] dark:text-stone-100">{brand.protocol}</p>
+        </div>
+        <div>
+          <span class="text-xs text-stone-500 dark:text-stone-400">优惠码</span>
+          <p class="mt-1 font-bold text-[#0f2942] dark:text-stone-100">
+            {hasCoupon ? brand.coupon_code : '暂无公开优惠码'}
+          </p>
+        </div>
+        <div>
+          <span class="text-xs text-stone-500 dark:text-stone-400">晚高峰实测</span>
+          <p class="mt-1 font-bold text-amber-700 dark:text-amber-300">待实测</p>
         </div>
       </div>
 
-      <div class="not-prose flex flex-wrap items-center gap-3 pt-2">
+      <div class="flex flex-wrap items-center gap-3 border-t border-[var(--border-subtle)] pt-4">
         <a
-          href={brand.official_url}
+          href={getBrandGoUrl(brand.id)}
           target="_blank"
           rel="nofollow sponsored noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-lg bg-[#0d9488] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0f766e]"
+          class="inline-flex items-center gap-2 rounded-lg bg-[#0d9488] px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#0f766e]"
         >
-          前往 {brand.name} 官网核实细则
+          前往 {brand.name} 官网
           <ExternalLink class="h-4 w-4" />
         </a>
         <a
           href={getBrandProfileUrl(brand.id)}
-          class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2.5 text-sm font-semibold text-[#0f2942] dark:text-stone-100"
+          class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 py-2 text-xs sm:text-sm font-semibold text-[#0f2942] hover:border-[#1d4ed8]/40 dark:text-stone-100"
         >
-          返回 {brand.name} 基础档案
+          返回 {brand.name} 品牌档案
         </a>
         <a
           href="/compare/"
-          class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2.5 text-sm font-semibold text-stone-700 dark:text-stone-200"
+          class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 py-2 text-xs sm:text-sm font-semibold text-stone-700 hover:border-[#1d4ed8]/40 dark:text-stone-200"
         >
-          与其他品牌横向对比
+          加入 23 家横向对比
         </a>
       </div>
     </section>
 
+    <PromotionDisclosure />
+
+    <!-- 正文目录 -->
+    {headings.length > 0 && (
+      <nav class="research-card p-5" aria-label="深度评测正文目录">
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+          <ListOrdered class="h-4 w-4 text-[#0d9488]" />
+          正文目录
+        </div>
+        <ul class="mt-3 grid gap-1.5 sm:grid-cols-2 text-xs sm:text-sm">
+          {headings.map((h) => (
+            <li class={h.depth === 3 ? 'pl-4 text-stone-500 dark:text-stone-400' : 'font-medium text-[#0f2942] dark:text-stone-200'}>
+              <a href={`#${h.slug}`} class="hover:text-[#1d4ed8] hover:underline dark:hover:text-teal-300">
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    <!-- 深度分析正文（2500-3000 汉字独立研究） -->
+    {Content ? (
+      <div class="prose prose-stone max-w-none dark:prose-invert research-card p-6 sm:p-8">
+        <Content />
+      </div>
+    ) : (
+      <section class="research-card border-amber-500/40 bg-amber-50/50 p-6 text-sm text-amber-900 dark:bg-amber-950/20 dark:text-amber-200">
+        该品牌深度测评正文正在编制中（当前仅展示基础资料摘要）。
+      </section>
+    )}
+
+    <!-- 风险与客观声明 -->
+    <section class="rounded-xl border border-amber-500/30 bg-amber-50/60 p-4 text-xs sm:text-sm text-stone-700 dark:bg-amber-950/20 dark:text-stone-300">
+      <div class="flex items-start gap-2.5">
+        <AlertTriangle class="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+        <div>
+          <strong>实测与数据边界提示：</strong>本文严格区分“已提供的品牌资料”、“通用技术原理”与“待核实/待实测项目”。任何未标注公开来源的延迟、丢包率、节点数量、设备上限与用户评价均按“暂无公开数据 / 待实测”处理。
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    {faqs.length > 0 && (
+      <section class="space-y-4" aria-label="常见问题">
+        <h2 class="text-xl font-bold text-[#0f2942] dark:text-stone-100">
+          {brand.name} 常见问题（FAQ）
+        </h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          {faqs.map((item) => (
+            <div class="research-card p-5">
+              <h3 class="text-sm font-bold text-[#0f2942] dark:text-stone-100">{item.question}</h3>
+              <p class="mt-2 text-xs sm:text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+                {item.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- 相关品牌 -->
     <section class="space-y-4">
-      <h2 class="text-xl font-bold text-[#0f2942] dark:text-stone-100">同类型参考品牌</h2>
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold text-[#0f2942] dark:text-stone-100">同榜单参考品牌</h2>
+        <a href={getBrandProfileUrl(brand.id)} class="text-sm font-semibold text-[#1d4ed8] hover:underline">
+          返回 {brand.name} 品牌档案 →
+        </a>
+      </div>
       <div class="grid gap-5 md:grid-cols-2">
         {relatedBrands.map((rb) => (
           <BrandCard brand={rb} variant="standard" />
         ))}
       </div>
     </section>
+
+    <!-- 相关阅读 -->
+    {relatedReading.length > 0 && (
+      <section class="space-y-4">
+        <h2 class="text-xl font-bold text-[#0f2942] dark:text-stone-100">延伸技术与客户端阅读</h2>
+        <div class="grid gap-5 md:grid-cols-2">
+          {relatedReading.map((article) => (
+            <ArticleCard article={article} />
+          ))}
+        </div>
+      </section>
+    )}
   </article>
 </BaseLayout>

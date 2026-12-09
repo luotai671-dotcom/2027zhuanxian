@@ -107,7 +107,7 @@ faqs:
 
 ### 第五层：目标站特定报错与 SSL 证书链异常
 
-- **特定站点报 403 / Access Denied**：节点本身链路完全正常，单纯是该出口 IP 被目标网站风控屏蔽，手动切换到另一个国家或冷门节点即可。
+- **特定站点报 403 / Access Denied**：节点本身链路完全正常，单纯是该[出口 IP](/knowledge/ip-address-residential-vs-datacenter/) 被目标网站风控屏蔽，手动切换到另一个国家或冷门节点即可。
 - **终端报 `unable to verify the first certificate`**：通常因公司内网安全网关或错误开启了某些软件的 HTTPS 流量解密扫描所致，代理工具本身应保持纯流量透明转发。
 
 ---

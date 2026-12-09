@@ -48,6 +48,10 @@ export function getBrandReviewUrl(id: string): string {
   return `/reviews/${id}/`;
 }
 
+export function getBrandGoUrl(id: string): string {
+  return `/go.html?id=${id}`;
+}
+
 export function getRelatedBrands(brand: BrandService, limit = 4): BrandService[] {
   const isIepl = brand.line_type.includes('IEPL');
   const isIplc = brand.line_type.includes('IPLC');

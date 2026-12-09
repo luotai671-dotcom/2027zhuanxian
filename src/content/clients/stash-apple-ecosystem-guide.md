@@ -54,7 +54,7 @@ faqs:
 
 > **研究结论**：**Stash** 是苹果全生态（iPhone / iPad / Mac / Apple TV）中最接近桌面端 Clash 体验的原生客户端。它的核心价值在于**原生兼容 Clash YAML 订阅语法、内置非侵入式覆写（Override）以及通过 iCloud 一键打通 Apple TV 客厅流媒体与桌面/移动端的统一管理**。
 
-在苹果生态中，许多用户在电脑上习惯了 Clash（Mihomo）清晰的策略组与 YAML 规则体系，但到了 iPhone 或 Apple TV 上却经常因为格式不兼容而被迫重新学习另一套工具。Stash 正是为了填补“Clash 生态与苹果全设备体验”之间的这一空白而设计的。
+在苹果生态中，许多用户在电脑上习惯了 Clash（[Mihomo](/clients/clash-mihomo-configuration-guide/)）清晰的策略组与 YAML 规则体系，但到了 iPhone 或 Apple TV 上却经常因为格式不兼容而被迫重新学习另一套工具。Stash 正是为了填补“Clash 生态与苹果全设备体验”之间的这一空白而设计的。
 
 ---
 
@@ -75,9 +75,9 @@ faqs:
 ### 1. 直接复用机场 Clash 订阅
 
 1. 从海外区 App Store 下载并安装 Stash；
-2. 复制机场后台提供的 **Clash 专用订阅链接**；
+2. 复制机场后台提供的 **Clash 专用[订阅链接](/clients/subscription-management-and-conversion/)**；
 3. 打开 Stash → 点击顶部的当前配置名称 → 选择 **“从 URL 下载配置”**，粘贴链接并命名保存；
-4. 返回首页点击 **“启动”** 并授权系统添加 VPN 配置，即可直接沿用机场编排好的全套策略组与分流规则。
+4. 返回首页点击 **“启动”** 并授权系统添加 VPN 配置，即可直接沿用机场编排好的全套策略组与[分流规则](/knowledge/routing/)。
 
 ### 2. 配置覆写（Override）实现个性化增强
 
@@ -117,7 +117,7 @@ rules:
 3. **苹果系统休眠唤醒后短暂无网**：
    - 检查网络切换后的 DNS 缓存刷新，或在首页点击重新测速/刷新配置即可恢复。
 4. **macOS 桌面端 Stash 与浏览器/终端工具的协同**：
-   - 在 macOS 上，Stash 同样支持同时开启 HTTP/SOCKS5 本地代理端口与 TUN 虚拟网卡模式。对于开发者而言，开启 TUN 模式后无需再在终端 `.zshrc` 中手动导出 `http_proxy` 环境变量，Git、Homebrew 与 Docker 等命令行工具即可直接走规则分流；若同时需要连接公司内网 VPN，可在 Stash 的覆写配置中通过 `skip-proxy` 与路由排除网段将公司内网 IP 放行直连，避免路由冲突。
+   - 在 macOS 上，Stash 同样支持同时开启 HTTP/SOCKS5 本地代理端口与 TUN 虚拟网卡模式。对于开发者而言，开启 [TUN 模式](/knowledge/tun-mode-virtual-nic-principles/)后无需再在终端 `.zshrc` 中手动导出 `http_proxy` 环境变量，Git、Homebrew 与 Docker 等命令行工具即可直接走规则分流；若同时需要连接公司内网 VPN，可在 Stash 的覆写配置中通过 `skip-proxy` 与路由排除网段将公司内网 IP 放行直连，避免路由冲突。
 5. **利用 Stash 的请求瀑布流与 DNS 查询视图排查疑难网站**：
    - 相比传统客户端只能看纯文本滚动日志，Stash 在 iOS 与 macOS 端内置了非常直观的网络请求监视器。当你发现某个海外科研网站或流媒体 App 一直加载转圈时，可以直接打开 Stash 的“请求记录”，按域名过滤后即可一眼看清该请求到底命中了哪一条规则、使用了哪个 DNS 服务器解析、最终落到了哪个节点上，甚至能看到具体的 TLS 握手耗时与上下行字节数。这对于定位“规则漏配”或“DNS 调度偏差”极为高效。
 6. **苹果端内存控制与 Rule-Provider 更新策略**：
@@ -131,7 +131,7 @@ rules:
 
 ## 五、常见问题（FAQ）
 
-- **Q1：我已经有了 Shadowrocket，还有必要使用 Stash 吗？**
+- **Q1：我已经有了 [Shadowrocket](/clients/shadowrocket-ios-setup-guide/)，还有必要使用 Stash 吗？**
   取决于你的配置习惯。如果你平时主要用机场的 Clash YAML 订阅，或者你在电脑上习惯使用 Clash Verge Rev 的策略组与覆写语法，Stash 能让你在 iPhone、Mac 和 Apple TV 上零转换直接复用同一套 Clash 生态配置；如果只追求极简轻便，Shadowrocket 已经足够。
 - **Q2：Stash 支持哪些最新的代理协议？**
   新版 Stash 已广泛兼容 Shadowsocks（含 2022）、Trojan、VMess、VLESS（含 Vision / Reality）、Hysteria2、TUIC 与 WireGuard 等主流现代协议。

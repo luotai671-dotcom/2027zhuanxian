@@ -54,18 +54,18 @@ faqs:
 
 > **研究结论**：**v2rayN** 是 Windows（现已通过 Avalonia 框架扩展至跨平台）生态中最具灵活性的开源多内核代理管理器。它的核心优势在于**同一界面无缝调度 Xray-core、sing-box 与 Mihomo 内核**，尤其适合同时使用自建 VLESS-Reality/Hysteria2 节点与常规机场订阅的技术用户。
 
-相比专注于 Clash YAML 规则体系的 Clash Verge Rev，v2rayN 最初以管理和编辑单条节点链接（`vless://`、`trojan://`、`ss://`、`hysteria2://`）见长，同时又能直接导入机场订阅并按预设路由集分流，在 Windows 装机与开发者群体中拥有极高的使用率。
+相比专注于 Clash YAML 规则体系的 [Clash Verge Rev](/clients/clash-verge-rev-desktop-guide/)，v2rayN 最初以管理和编辑单条节点链接（`vless://`、`trojan://`、`ss://`、`hysteria2://`）见长，同时又能直接导入机场订阅并按预设路由集分流，在 Windows 装机与开发者群体中拥有极高的使用率。
 
 ---
 
 ## 一、架构特点与多内核调度逻辑
 
 理解 v2rayN 的关键在于分清“前端界面”与“底层内核”：
-- **Xray-core 内核**：v2rayN 的传统默认主力，对 **VLESS + XTLS-Vision + Reality** 的支持最原汁原味，适合个人自建直连或标准单节点订阅；
-- **sing-box 内核**：现代高性能通用内核，v2rayN 在启用 **Tun 模式** 以及处理 **Hysteria2 / TUIC / Clash 混合订阅** 时，底层默认或推荐交由 sing-box 接管；
-- **Mihomo 内核**：当你需要直接运行复杂的 Clash YAML 配置文件时，v2rayN 也支持在内核类型中切换调用 Mihomo。
+- **Xray-core 内核**：v2rayN 的传统默认主力，对 **[VLESS](/knowledge/vless-reality-xtls-architecture/) + XTLS-Vision + Reality** 的支持最原汁原味，适合个人自建直连或标准单节点订阅；
+- **sing-box 内核**：现代高性能通用内核，v2rayN 在启用 **Tun 模式** 以及处理 **[Hysteria2](/knowledge/hysteria2-quic-brutal-congestion/) / TUIC / Clash 混合订阅** 时，底层默认或推荐交由 sing-box 接管；
+- **[Mihomo](/clients/clash-mihomo-configuration-guide/) 内核**：当你需要直接运行复杂的 Clash YAML 配置文件时，v2rayN 也支持在内核类型中切换调用 Mihomo。
 
-用户可在软件菜单 **“检查更新 → 检查更新 Xray / sing-box / GeoFiles”** 中一键保持内核与分流数据库同步，避免因内核过旧导致新协议解析失败。
+用户可在软件菜单 **“检查更新 → 检查更新 Xray / [sing-box](/clients/sing-box-universal-client-guide/) / GeoFiles”** 中一键保持内核与分流数据库同步，避免因内核过旧导致新协议解析失败。
 
 ---
 

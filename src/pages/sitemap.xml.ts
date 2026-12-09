@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { PILLARS, SITE_CONFIG } from '@/config/site';
 import { getAllPublishedArticles, getArticleUrl } from '@/utils/content';
 import { ALL_BRANDS, BEST_TOPICS, getBrandProfileUrl, getBrandReviewUrl } from '@/utils/services';
+import { ALL_AI_TOOLS, getAiToolUrl } from '@/utils/aiTools';
 
 export const prerender = true;
 
@@ -98,6 +99,23 @@ export const GET: APIRoute = async () => {
         priority: '0.75',
       }
     );
+  }
+
+  // AI 工具导航对比页及 35 个主流 AI 工具独立档案与图文教程页
+  entries.push({
+    loc: `${siteBase}/clients/ai/compare/`,
+    lastmod: latestDate,
+    changefreq: 'weekly',
+    priority: '0.8',
+  });
+
+  for (const tool of ALL_AI_TOOLS) {
+    entries.push({
+      loc: `${siteBase}${getAiToolUrl(tool.slug)}`,
+      lastmod: tool.lastVerified,
+      changefreq: 'weekly',
+      priority: '0.8',
+    });
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

@@ -1,0 +1,493 @@
+---
+import { getCollection } from 'astro:content';
+import {
+  ChevronRight,
+  ChevronLeft,
+  Search,
+  Sparkles,
+  ExternalLink,
+  BookOpen,
+  Scale,
+  Wrench,
+  Layers,
+  ShieldCheck,
+} from 'lucide-astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import AiToolBadge from '@/components/AiToolBadge.astro';
+import { PILLAR_MAP } from '@/config/site';
+import { getArticlesByCategory } from '@/utils/content';
+import {
+  AI_TOOL_CATEGORIES,
+  ALL_AI_TOOLS,
+  getAiToolsByCategory,
+  getAiToolUrl,
+} from '@/utils/aiTools';
+
+const aiGuides = await getCollection('aiGuides');
+const clientArticles = await getArticlesByCategory('clients');
+const clientPillar = PILLAR_MAP['clients'];
+
+const popularTools = ALL_AI_TOOLS.filter((t) => t.popular);
+const latestDate = ALL_AI_TOOLS.reduce(
+  (max, t) => (t.lastVerified > max ? t.lastVerified : max),
+  '2026-12-09'
+);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: 'AI工具与客户端中心', url: '/clients/' },
+];
+
+const itemList = ALL_AI_TOOLS.map((t) => ({
+  name: `${t.name}（${t.categoryName}）`,
+  url: getAiToolUrl(t.slug),
+}));
+---
+
+<BaseLayout
+  title="AI工具与网络客户端使用教程｜安装、配置与操作指南"
+  description="汇集主流AI对话、智能搜索、编程开发、图像生成、视频创作与办公效率工具，支持横向滑动浏览、多维筛选对比，并提供独立工具档案与完整图文操作教程。"
+  schemaType="CollectionPage"
+  breadcrumbs={breadcrumbs}
+  itemList={itemList}
+>
+  <!-- 1. 首屏看板 -->
+  <section class="border-b border-[var(--border-subtle)] bg-[#f3ede2]/70 py-10 sm:py-12 dark:bg-[#1a1714]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="面包屑导航" class="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-stone-500 sm:text-sm dark:text-stone-400">
+        <a href="/" class="hover:text-[#1d4ed8] dark:hover:text-sky-400">首页</a>
+        <ChevronRight class="h-3.5 w-3.5" />
+        <span class="font-medium text-[#0f2942] dark:text-stone-200">AI工具与客户端中心</span>
+      </nav>
+
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-[#0d9488]/30 bg-[#0d9488]/10 px-3 py-1 text-xs font-semibold text-[#0d9488] dark:text-teal-300">
+            <Sparkles class="h-3.5 w-3.5" />
+            AI TOOLS DIRECTORY & ILLUSTRATED GUIDES
+          </span>
+          <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-[#0f2942] sm:text-4xl dark:text-stone-100">
+            AI工具导航与使用教程中心
+          </h1>
+          <p class="mt-3 text-base leading-relaxed text-stone-600 dark:text-stone-300">
+            汇集主流AI对话、智能搜索、编程开发、图像生成、视频创作与办公效率工具，提供独立工具介绍及图文操作教程。同时完整保留网络代理客户端实验室教程入口。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a
+            href="/clients/ai/compare/"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-[#0f2942] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8] dark:bg-[#1d4ed8]"
+          >
+            <Scale class="h-4 w-4" />
+            AI工具横向对比
+          </a>
+          <a
+            href="#proxy-clients-lab"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2.5 text-sm font-semibold text-[#0f2942] transition-colors hover:border-[#0d9488]/50 dark:text-stone-200"
+          >
+            <Wrench class="h-4 w-4 text-[#0d9488]" />
+            网络客户端教程
+          </a>
+        </div>
+      </div>
+
+      <!-- 动态统计信息 -->
+      <dl class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <div class="research-card p-4">
+          <dt class="text-xs font-medium text-stone-500 dark:text-stone-400">收录 AI 工具总数</dt>
+          <dd class="mt-1 text-2xl font-extrabold text-[#0f2942] dark:text-stone-100">
+            {ALL_AI_TOOLS.length} <span class="text-sm font-semibold text-stone-500">款</span>
+          </dd>
+        </div>
+        <div class="research-card p-4">
+          <dt class="text-xs font-medium text-stone-500 dark:text-stone-400">核心工具分类</dt>
+          <dd class="mt-1 text-2xl font-extrabold text-[#0f2942] dark:text-stone-100">
+            {AI_TOOL_CATEGORIES.length} <span class="text-sm font-semibold text-stone-500">大类</span>
+          </dd>
+        </div>
+        <div class="research-card p-4">
+          <dt class="text-xs font-medium text-stone-500 dark:text-stone-400">独立图文教程</dt>
+          <dd class="mt-1 text-2xl font-extrabold text-[#0d9488] dark:text-teal-300">
+            {aiGuides.length} <span class="text-sm font-semibold text-stone-500">篇</span>
+          </dd>
+        </div>
+        <div class="research-card p-4">
+          <dt class="text-xs font-medium text-stone-500 dark:text-stone-400">最近核实更新</dt>
+          <dd class="mt-1 text-xl font-extrabold text-[#0f2942] dark:text-stone-100">
+            {latestDate}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 2. 搜索与分类筛选栏 -->
+  <section class="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+    <div class="research-card p-4 sm:p-5">
+      <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div class="relative flex-1">
+          <Search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+          <input
+            id="ai-tool-search"
+            type="search"
+            placeholder="搜索 AI 工具名称、功能或提供方（如：ChatGPT、Cursor、可灵、Midjourney）..."
+            class="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] py-2 pl-9 pr-3 text-sm text-[#0f2942] placeholder:text-stone-400 focus:border-[#1d4ed8] focus:outline-none dark:text-stone-100"
+          />
+        </div>
+        <div class="text-xs font-medium text-stone-500 dark:text-stone-400 shrink-0">
+          当前显示：<strong id="ai-visible-count" class="text-[#0f2942] dark:text-teal-300">{ALL_AI_TOOLS.length}</strong> / {ALL_AI_TOOLS.length} 款工具
+        </div>
+      </div>
+
+      <div id="ai-cat-filters" class="mt-3 flex flex-wrap gap-2" role="group" aria-label="AI工具分类筛选">
+        <button
+          type="button"
+          data-cat="all"
+          class="ai-cat-pill rounded-lg border border-[#0f2942] bg-[#0f2942] px-3 py-1.5 text-xs font-semibold text-white transition-colors dark:border-[#1d4ed8] dark:bg-[#1d4ed8]"
+        >
+          全部AI工具 ({ALL_AI_TOOLS.length})
+        </button>
+        {AI_TOOL_CATEGORIES.map((cat) => (
+          <button
+            type="button"
+            data-cat={cat.id}
+            class="ai-cat-pill rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-[#1d4ed8]/40 dark:text-stone-300"
+          >
+            {cat.shortName} ({getAiToolsByCategory(cat.id).length})
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 编辑精选热门工具入口（非虚构热度） -->
+  <section class="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <h2 class="flex items-center gap-2 text-lg font-extrabold text-[#0f2942] dark:text-stone-100">
+        <Sparkles class="h-4 w-4 text-[#0d9488]" />
+        编辑精选常用 AI 工具快速直达
+      </h2>
+      <span class="text-xs text-stone-500 dark:text-stone-400">
+        依据行业通用度与场景代表性精选展示，非商业排名或用户数量统计
+      </span>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      {popularTools.map((t) => (
+        <a
+          href={getAiToolUrl(t.slug)}
+          class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-semibold text-[#0f2942] transition-colors hover:border-[#0d9488] hover:text-[#0d9488] dark:text-stone-200"
+        >
+          <span>{t.name}</span>
+          <span class="text-[10px] text-stone-400">{t.categoryName.replace('AI', '')}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. 六大分类横向滑动展示区（核心交互模块） -->
+  <section id="ai-carousels-container" class="mx-auto max-w-7xl space-y-10 overflow-x-hidden px-4 py-8 sm:px-6 lg:px-8">
+    {AI_TOOL_CATEGORIES.map((cat) => {
+      const catTools = getAiToolsByCategory(cat.id);
+      return (
+        <div class="ai-category-section" data-category={cat.id}>
+          <div class="mb-4 flex items-end justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-[#0f2942] sm:text-2xl dark:text-stone-100">
+                {cat.name}
+                <span class="ml-2 text-sm font-semibold text-[#0d9488]">({catTools.length})</span>
+              </h2>
+              <p class="mt-1 text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+                {cat.description}
+              </p>
+            </div>
+
+            <!-- PC端左右箭头控制滑动 -->
+            <div class="hidden sm:flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                data-dir="prev"
+                data-target={`track-${cat.id}`}
+                aria-label={`向左滑动查看${cat.name}`}
+                class="carousel-arrow inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[#0f2942] transition-colors hover:border-[#0d9488] hover:text-[#0d9488] dark:text-stone-200"
+              >
+                <ChevronLeft class="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                data-dir="next"
+                data-target={`track-${cat.id}`}
+                aria-label={`向右滑动查看${cat.name}`}
+                class="carousel-arrow inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[#0f2942] transition-colors hover:border-[#0d9488] hover:text-[#0d9488] dark:text-stone-200"
+              >
+                <ChevronRight class="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          <!-- 横向滚动轨道：支持触控板、鼠标拖动、键盘方向键与手机单手 Scroll Snap 吸附 -->
+          <div
+            id={`track-${cat.id}`}
+            tabindex="0"
+            role="region"
+            aria-label={`${cat.name}横向工具列表`}
+            class="ai-carousel-track flex gap-4 overflow-x-auto pb-3 scroll-smooth snap-x snap-mandatory select-none cursor-grab active:cursor-grabbing focus:outline-none focus:ring-2 focus:ring-[#0d9488]/40 rounded-xl"
+          >
+            {catTools.map((tool) => (
+              <article
+                class="ai-tool-card research-card snap-start shrink-0 w-[82%] sm:w-[46%] md:w-[31%] lg:w-[23.5%] flex flex-col justify-between p-4 transition-all hover:border-[#0d9488]/60"
+                data-name={tool.name.toLowerCase()}
+                data-desc={tool.description.toLowerCase()}
+                data-provider={tool.provider.toLowerCase()}
+                data-cat={tool.category}
+              >
+                <div>
+                  <div class="flex items-start justify-between gap-2.5">
+                    <a href={getAiToolUrl(tool.slug)} class="flex items-center gap-2.5 group">
+                      <AiToolBadge slug={tool.slug} name={tool.name} category={tool.category} />
+                      <div>
+                        <h3 class="text-base font-extrabold text-[#0f2942] group-hover:text-[#0d9488] transition-colors dark:text-stone-100">
+                          {tool.name}
+                        </h3>
+                        <span class="block text-[11px] font-medium text-stone-500 dark:text-stone-400">
+                          {tool.provider}
+                        </span>
+                      </div>
+                    </a>
+                    <span class="shrink-0 rounded-md bg-[#1d4ed8]/10 px-2 py-0.5 text-[10px] font-bold text-[#1d4ed8] dark:bg-sky-900/40 dark:text-sky-300">
+                      {cat.shortName}
+                    </span>
+                  </div>
+
+                  <p class="mt-3 text-xs leading-relaxed text-stone-600 line-clamp-2 dark:text-stone-300">
+                    {tool.description}
+                  </p>
+
+                  <div class="mt-2.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-page)]/70 px-2.5 py-1.5 text-[11px] text-stone-600 dark:text-stone-400">
+                    <p class="truncate">
+                      <strong class="text-[#0f2942] dark:text-stone-200">适用：</strong>
+                      {tool.suitableUsers}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="mt-4 flex items-center gap-2 border-t border-[var(--border-subtle)] pt-3">
+                  <a
+                    href={getAiToolUrl(tool.slug)}
+                    class="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-[#0d9488] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#0f766e]"
+                  >
+                    <BookOpen class="h-3.5 w-3.5" />
+                    图文教程
+                  </a>
+                  <a
+                    href={tool.officialUrl}
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-2.5 py-1.5 text-xs font-semibold text-[#0f2942] transition-colors hover:border-[#1d4ed8]/50 dark:text-stone-200"
+                  >
+                    官网
+                    <ExternalLink class="h-3 w-3" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      );
+    })}
+
+    <div
+      id="ai-empty-state"
+      class="hidden rounded-xl border border-dashed border-[var(--border-subtle)] p-8 text-center text-sm text-stone-500 dark:text-stone-400"
+    >
+      未找到符合关键词的 AI 工具，请尝试更换搜索词或切换回「全部AI工具」。
+    </div>
+  </section>
+
+  <!-- 5. 保留并展示原有：网络代理客户端实验室（绝不破坏原有页面与入口） -->
+  <section id="proxy-clients-lab" class="border-t border-[var(--border-subtle)] bg-[#f3ede2]/55 py-10 dark:bg-[#161412]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1d4ed8] dark:text-sky-400">
+            <Layers class="h-4 w-4" />
+            PROXY CLIENT LAB & SUBTOPICS
+          </span>
+          <h2 class="mt-1 text-2xl font-extrabold text-[#0f2942] dark:text-stone-100">
+            网络代理客户端配置教程与专题（原有栏目完整保留）
+          </h2>
+          <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">
+            如在使用海外 AI 工具前需要先配置本地代理客户端或排查网络连通性，可直接查阅以下独立客户端教程：
+          </p>
+        </div>
+        <a
+          href="/use-cases/ai-work/"
+          class="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#0d9488] hover:underline dark:text-teal-300"
+        >
+          前往「AI科研与开发」网络需求专题 →
+        </a>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-2">
+        {clientPillar.subTopics.map((sub) => (
+          <a
+            href={`/clients/${sub.slug}/`}
+            class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-stone-700 hover:border-[#1d4ed8] hover:text-[#1d4ed8] dark:text-stone-300"
+          >
+            {sub.label}
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {clientArticles.map((article) => (
+          <ArticleCard article={article} />
+        ))}
+      </div>
+
+      <div class="mt-8 flex items-start gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 text-xs leading-relaxed text-stone-600 dark:text-stone-300">
+        <ShieldCheck class="mt-0.5 h-4 w-4 shrink-0 text-[#0d9488]" />
+        <span>
+          <strong>真实性与更新机制说明：</strong>所有 AI 工具的官网地址、免费/订阅方案及可用状态均以官方公开说明为唯一依据，并标注最后核实日期（{latestDate}）。本站不伪造产品截图、不虚构用户数，若遇工具更名或停服将在原页面明确公告并给出可核实的替代工具。
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .ai-carousel-track {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(13, 148, 136, 0.35) transparent;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ai-carousel-track::-webkit-scrollbar {
+      height: 6px;
+    }
+    .ai-carousel-track::-webkit-scrollbar-thumb {
+      background: rgba(13, 148, 136, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+
+  <script is:inline>
+    (function () {
+      // 1. 横向轨道：箭头按钮 + 鼠标拖动 + 键盘方向键
+      const tracks = document.querySelectorAll('.ai-carousel-track');
+      tracks.forEach((track) => {
+        let isDown = false;
+        let startX = 0;
+        let scrollLeft = 0;
+        let dragged = false;
+
+        track.addEventListener('mousedown', (e) => {
+          if (e.button !== 0) return;
+          isDown = true;
+          dragged = false;
+          startX = e.pageX - track.offsetLeft;
+          scrollLeft = track.scrollLeft;
+        });
+
+        window.addEventListener('mouseup', () => {
+          isDown = false;
+        });
+
+        track.addEventListener('mousemove', (e) => {
+          if (!isDown) return;
+          const x = e.pageX - track.offsetLeft;
+          const walk = x - startX;
+          if (Math.abs(walk) > 6) {
+            dragged = true;
+            e.preventDefault();
+            track.scrollLeft = scrollLeft - walk * 1.2;
+          }
+        });
+
+        // 防止鼠标拖动松手时误触卡片链接跳转
+        track.addEventListener(
+          'click',
+          (e) => {
+            if (dragged) {
+              e.preventDefault();
+              e.stopPropagation();
+              dragged = false;
+            }
+          },
+          true
+        );
+
+        track.addEventListener('keydown', (e) => {
+          const step = Math.max(280, Math.round(track.clientWidth * 0.65));
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            track.scrollBy({ left: step, behavior: 'smooth' });
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            track.scrollBy({ left: -step, behavior: 'smooth' });
+          }
+        });
+      });
+
+      document.querySelectorAll('.carousel-arrow').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.target;
+          const dir = btn.dataset.dir;
+          const track = targetId ? document.getElementById(targetId) : null;
+          if (!track) return;
+          const step = Math.max(300, Math.round(track.clientWidth * 0.72));
+          track.scrollBy({ left: dir === 'next' ? step : -step, behavior: 'smooth' });
+        });
+      });
+
+      // 2. 分类筛选与关键词搜索
+      const searchEl = document.getElementById('ai-tool-search');
+      const pills = document.querySelectorAll('#ai-cat-filters .ai-cat-pill');
+      const sections = Array.from(document.querySelectorAll('.ai-category-section'));
+      const countEl = document.getElementById('ai-visible-count');
+      const emptyEl = document.getElementById('ai-empty-state');
+      let activeCat = 'all';
+
+      function applyFilter() {
+        const q = (searchEl && searchEl.value ? searchEl.value : '').trim().toLowerCase();
+        let totalVisible = 0;
+
+        sections.forEach((sec) => {
+          const secCat = sec.dataset.category;
+          const catMatch = activeCat === 'all' || secCat === activeCat;
+          const cards = Array.from(sec.querySelectorAll('.ai-tool-card'));
+          let secVisible = 0;
+
+          cards.forEach((card) => {
+            const hay = `${card.dataset.name} ${card.dataset.desc} ${card.dataset.provider}`.toLowerCase();
+            const show = catMatch && (!q || hay.includes(q));
+            card.style.display = show ? '' : 'none';
+            if (show) {
+              secVisible += 1;
+              totalVisible += 1;
+            }
+          });
+
+          sec.style.display = secVisible > 0 ? '' : 'none';
+        });
+
+        if (countEl) countEl.textContent = String(totalVisible);
+        if (emptyEl) emptyEl.classList.toggle('hidden', totalVisible > 0);
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeCat = pill.dataset.cat || 'all';
+          pills.forEach((p) => {
+            const sel = p === pill;
+            p.className = sel
+              ? 'ai-cat-pill rounded-lg border border-[#0f2942] bg-[#0f2942] px-3 py-1.5 text-xs font-semibold text-white transition-colors dark:border-[#1d4ed8] dark:bg-[#1d4ed8]'
+              : 'ai-cat-pill rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-[#1d4ed8]/40 dark:text-stone-300';
+          });
+          applyFilter();
+        });
+      });
+
+      if (searchEl) searchEl.addEventListener('input', applyFilter);
+    })();
+  </script>
+</BaseLayout>

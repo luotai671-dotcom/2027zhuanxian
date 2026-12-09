@@ -87,20 +87,25 @@ export function resolveRelatedArticles(
     if (result.length >= limit) return result;
   }
 
-  // 2. 基于标签与同分类相关性自动补齐
+  // 2. 基于子专题、标签、二级关键词与同分类相关性自动补齐
   const currentTags = new Set(current.data.tags);
+  const currentSecondary = new Set(current.data.secondaryKeywords || []);
   const candidates = allArticles
-    .filter((item) => !seen.has(getArticleKey(item)))
+    .filter((item) => !seen.has(getArticleKey(item)) && !item.data.draft)
     .map((item) => {
       let score = 0;
+      if (current.data.subTopic && item.data.subTopic === current.data.subTopic) score += 5;
       if (item.data.category === current.data.category) score += 2;
       for (const tag of item.data.tags) {
         if (currentTags.has(tag)) score += 3;
       }
+      for (const kw of item.data.secondaryKeywords || []) {
+        if (currentSecondary.has(kw)) score += 2;
+      }
       if (item.data.primaryKeyword === current.data.primaryKeyword) score += 2;
       return { item, score };
     })
-    .filter((c) => c.score > 0)
+    .filter((c) => c.score >= 2)
     .sort((a, b) => b.score - a.score);
 
   for (const c of candidates) {

@@ -118,7 +118,8 @@ import { ALL_BRANDS } from '@/utils/services';
             fn: (b) => {
               const pUrl = '/' + 'brands/' + encodeURIComponent(b.id) + '/';
               const rUrl = '/' + 'reviews/' + encodeURIComponent(b.id) + '/';
-              return `<div class="flex flex-wrap gap-2"><a href="${pUrl}" class="text-[#1d4ed8] hover:underline dark:text-blue-400">品牌档案</a><a href="${rUrl}" class="text-[#0d9488] hover:underline">深度评测</a><a href="${escapeHtml(b.official_url)}" target="_blank" rel="nofollow sponsored noopener noreferrer" class="font-semibold text-[#0f2942] hover:underline dark:text-teal-300">官网</a></div>`;
+              const gUrl = '/go.html?id=' + encodeURIComponent(b.id);
+              return `<div class="flex flex-wrap gap-2"><a href="${pUrl}" class="text-[#1d4ed8] hover:underline dark:text-blue-400">品牌档案</a><a href="${rUrl}" class="text-[#0d9488] hover:underline">深度评测</a><a href="${gUrl}" target="_blank" rel="nofollow sponsored noopener noreferrer" class="font-semibold text-[#0f2942] hover:underline dark:text-teal-300">官网</a></div>`;
             },
           },
         ];

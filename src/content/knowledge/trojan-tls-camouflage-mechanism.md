@@ -54,7 +54,7 @@ faqs:
 
 > **研究结论**：Trojan 的核心设计哲学是**“与其发明复杂的随机加密去伪装成未知流量，不如直接把自己变成一台真正的 HTTPS Web 服务器”**。它通过标准 **TLS 1.3 加密 + 合法域名证书 + Fallback 网页回落** 成功抵御了早期主动探测，但在纯公网直连环境下仍存在 **TLS-in-TLS 嵌套特征** 与必须维护域名的门槛。
 
-在 Shadowsocks 早期纯随机流特征逐渐容易被统计识别后，Trojan 提出了一种极具工程美感的解决思路：利用互联网上占流量绝对主导地位的 HTTPS（443 端口）作为天然掩护。
+在 [Shadowsocks](/knowledge/shadowsocks-protocol-principles/) 早期纯随机流特征逐渐容易被统计识别后，Trojan 提出了一种极具工程美感的解决思路：利用互联网上占流量绝对主导地位的 HTTPS（443 端口）作为天然掩护。
 
 ---
 
@@ -90,7 +90,7 @@ TLS 加密通道建立后，Trojan 客户端会在发送的第一个加密应用
 
 ### 核心优势
 
-1. **全平台生态兼容性极佳**：几乎所有仍在维护或半维护的客户端（Clash/Mihomo、sing-box、Shadowrocket、Stash、v2rayN、v2rayNG）均原生支持标准 Trojan 协议；
+1. **全平台生态兼容性极佳**：几乎所有仍在维护或半维护的客户端（Clash/[Mihomo](/clients/clash-mihomo-configuration-guide/)、sing-box、Shadowrocket、Stash、v2rayN、v2rayNG）均原生支持标准 Trojan 协议；
 2. **协议本身极度精简**：相比早期 VMess 复杂的动态时间戳与指令集，Trojan 自身几乎没有额外加解密开销（加密全权交给成熟的 OpenSSL/BoringSSL/Go TLS 库处理）；
 3. **支持 UDP 转发**：通过专门的 UDP 包封装格式，能够稳定承载 DNS 与常规 UDP 业务。
 
@@ -134,14 +134,14 @@ TLS 加密通道建立后，Trojan 客户端会在发送的第一个加密应用
 - **Q2：在客户端开启跳过证书验证（skip-cert-verify: true）有什么风险？**
   除了破坏与真实 HTTPS 网站的握手一致性外，关闭证书校验还会使连接面临中间人攻击（MITM）风险，攻击者可伪造证书截获你的代理密码与流量。
 - **Q3：Trojan 为什么在机场生态里非常常见？**
-  因为 Trojan 同时兼顾了较好的抗探测伪装能力、极高的全平台客户端兼容度（Clash、Shadowrocket、v2rayN、Stash 全支持）以及适中的服务端资源开销。
+  因为 Trojan 同时兼顾了较好的抗探测伪装能力、极高的全平台客户端兼容度（Clash、[Shadowrocket](/clients/shadowrocket-ios-setup-guide/)、v2rayN、Stash 全支持）以及适中的服务端资源开销。
 - **Q4：Trojan-Go 和原版 Trojan 有什么区别？**
-  Trojan-Go 在原版协议基础上扩展了 WebSocket 传输、Mux 多路复用与路由分流等特性，但部分扩展特性与纯原版客户端并不完全互通；目前主流服务端多采用 Xray-core 或 sing-box 统一实现核心 Trojan 协议。
+  Trojan-Go 在原版协议基础上扩展了 WebSocket 传输、Mux 多路复用与[路由分流](/knowledge/routing/)等特性，但部分扩展特性与纯原版客户端并不完全互通；目前主流服务端多采用 Xray-core 或 sing-box 统一实现核心 Trojan 协议。
 
 ---
 
 ## 五、总结与延伸阅读
 
-Trojan 用“复用 HTTPS 基础设施 + 流量回落”的思路，成功解决了第一代代理协议特征明显的问题。虽然在极高强度的公网直连对抗中，新一代 **VLESS + Vision/Reality** 进一步补齐了“嵌套 TLS”与“免域名证书”两块短板，但凭借卓越的客户端兼容度与稳定的工程实现，Trojan 依然是机场与自建生态中最可靠的主力协议之一。用户在日常使用中只需注意保持证书校验开启与真实指纹配置，即可兼顾安全性与全平台稳定性；若发现所处网络对长连接并发 TLS 会话敏感，则可进一步对照本站的 VLESS-Reality 专题了解更现代的流控优化方案。
+Trojan 用“复用 HTTPS 基础设施 + 流量回落”的思路，成功解决了第一代代理协议特征明显的问题。虽然在极高强度的公网直连对抗中，新一代 **[VLESS](/knowledge/vless-reality-xtls-architecture/) + Vision/Reality** 进一步补齐了“嵌套 TLS”与“免域名证书”两块短板，但凭借卓越的客户端兼容度与稳定的工程实现，Trojan 依然是机场与自建生态中最可靠的主力协议之一。用户在日常使用中只需注意保持证书校验开启与真实指纹配置，即可兼顾安全性与全平台稳定性；若发现所处网络对长连接并发 TLS 会话敏感，则可进一步对照本站的 VLESS-Reality 专题了解更现代的流控优化方案。
 
 对于正在运维或评估机场节点的用户而言，判断一个 Trojan 节点是否规范，最直观的自检方式就是观察其订阅配置中是否强制要求开启 `skip-cert-verify: true`——规范的商业服务与个人节点应当始终使用有效 CA 证书并通过完整的域名验证流程，同时配合健康的回落网站内容，才能在长期运行中保持极高的稳定性与抗探测可信度，避免因证书或指纹配置疏忽引发非预期断流，并定期检查域名解析与证书自动续期日志。
